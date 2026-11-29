@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "security": {
+      "times_one": "{{count}} 次",
+      "times_other": "{{count}} 次",
+      "minutes_one": "{{count}} 分钟",
+      "minutes_other": "{{count}} 分钟"
+    }
+  }
+}

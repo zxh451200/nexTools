@@ -1,0 +1,22 @@
+{
+  "share": {
+    "menu": "Share",
+    "description": "Manage share",
+    "searchPlaceholder": "Search keyword",
+    "empty": "No data yet",
+    "action": {
+      "add": "Add share",
+      "edit": "Edit share"
+    },
+    "field": {
+      "code": "Code",
+      "kind": "Kind",
+      "tool": "Source tool",
+      "payload": "Payload",
+      "hits": "Hits"
+    },
+    "validation": {
+      "codeRequired": "Code is required"
+    }
+  }
+}

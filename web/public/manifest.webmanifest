@@ -1,0 +1,18 @@
+{
+  "name": "NexTools — 你的全能工具箱",
+  "short_name": "NexTools",
+  "description": "200+ 免费在线工具：图片压缩、PDF 处理、JSON 格式化、AI 写作等。无需登录，本地优先处理。",
+  "id": "/tools.html",
+  "start_url": "/tools.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#168cff",
+  "background_color": "#f3f7ff",
+  "lang": "zh-CN",
+  "categories": ["utilities", "productivity", "developer tools"],
+  "icons": [
+    { "src": "/nextools-icon.svg", "sizes": "192x192 512x512", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/nextools-icon-maskable.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

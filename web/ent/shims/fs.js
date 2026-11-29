@@ -1,0 +1,1 @@
+export const existsSync=()=>false;export const readFileSync=()=>{throw new Error('浏览器里没有文件系统：请用粘贴或上传文件的方式提供文档')};export const writeFileSync=()=>{throw new Error('浏览器里没有文件系统')};export default {existsSync,readFileSync,writeFileSync};

@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="26 字符 ULID：48bit 时间 + Crockford Base32，带解回自检。ULID 生成器，本地优先处理，无需登录。"><meta property="og:title" content="ULID 生成器 - NexTools 在线工具"><meta property="og:description" content="26 字符 ULID：48bit 时间 + Crockford Base32，带解回自检"><meta property="og:type" content="website"><meta name="theme-color" content="#168cff"><meta name="color-scheme" content="light dark"><title>ULID 生成器 - NexTools 在线工具</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/nextools-icon.svg">
+<link rel="apple-touch-icon" href="/nextools-icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NexTools">
+<meta name="mobile-web-app-capable" content="yes">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NexTools","alternateName":"NexTools 全能工具箱","url":"/tools.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Requires a modern browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"免费在线工具集：图片压缩、PDF 处理、JSON 格式化、编码转换、单位换算、AI 写作等。无需登录，本地优先处理。","featureList":["JSON 格式化","Base64 编解码","图片压缩 / 裁剪 / 水印","PDF 合并 / 拆分 / 转 Word","Markdown 编辑器","正则测试","文本 Diff","二维码 / 条形码生成","AI 写作 / 文案 / 绘图","颜色转换 / WCAG 对比度","单位换算","JWT 解码","Slug 生成","ZIP 打包","CSV 工具"]}
+</script>
+<style>
+:root{--ink:#092b66;--muted:#46658f;--blue:#168cff;--violet:#8a58ff;--line:rgba(255,255,255,.82);--glass:rgba(255,255,255,.64);--shadow:0 14px 42px rgba(40,103,201,.12);--anim-speed:0.3s;--anim-easing:cubic-bezier(0.4,0,0.2,1)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:transform 0.1s ease-out;background:radial-gradient(ellipse at 75% 5%,#c6dfff 0,transparent 35%),radial-gradient(ellipse at 15% 28%,#e8f5ff 0,transparent 42%),linear-gradient(135deg,#d9eaff,#f3f7ff 50%,#d8e6ff);min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 85% 32%,rgba(172,127,255,.24),transparent 24%),radial-gradient(circle at 32% 78%,rgba(68,190,255,.18),transparent 26%)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:198px;padding:22px 14px 16px;background:linear-gradient(180deg,rgba(9,40,88,.98),rgba(11,50,106,.94));color:#dcecff;border-right:1px solid rgba(135,203,255,.55);box-shadow:12px 0 45px rgba(25,91,171,.12);display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.5px;padding:0 10px 28px;color:white}.brandmark{width:31px;height:31px;border-radius:11px;background:linear-gradient(145deg,#8be8ff,#1879ff 52%,#9657ff);box-shadow:0 0 22px #429dff;display:grid;place-items:center;color:white;font-size:18px}.nav{display:grid;gap:7px;flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;scrollbar-width:thin}.nav button{display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;color:#b9d1f1;text-align:left;padding:11px 13px;border-radius:13px;font-size:13px;transition:.25s}.nav button:hover,.nav button.active{background:linear-gradient(100deg,rgba(0,129,255,.7),rgba(47,117,255,.14));border-color:rgba(88,188,255,.45);color:white;box-shadow:inset 0 0 18px rgba(54,159,255,.14)}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;flex-shrink:0;border:1px solid rgba(98,186,255,.48);border-radius:22px;padding:18px 14px;background:radial-gradient(circle at 80% 0%,rgba(83,153,255,.55),transparent 50%),linear-gradient(145deg,rgba(13,71,151,.8),rgba(9,35,85,.82));position:relative;overflow:hidden}.side-bottom:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #68baff;border-radius:50%;right:-80px;top:-38px;box-shadow:0 0 25px #3a9cff}.side-bottom strong{font-size:29px;display:block;color:white}.side-bottom p{font-size:12px;line-height:1.7;color:#b8d9ff;margin:6px 0 14px}.pill-btn{border:0;border-radius:30px;padding:9px 14px;background:linear-gradient(100deg,#fff,#b8e8ff);color:#1262bb;font-size:12px;font-weight:700;box-shadow:0 4px 18px #48aaff55}.main{margin-left:198px;padding:18px 24px 28px;max-width:1900px}.topbar{height:52px;border:1px solid var(--line);background:rgba(255,255,255,.45);backdrop-filter:blur(24px);border-radius:30px;display:flex;align-items:center;padding:7px 14px;gap:14px;box-shadow:0 8px 28px rgba(59,116,195,.07);position:relative;z-index:10}.mobile-brand{display:none}.top-search{height:36px;width:min(460px,48vw);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:0 13px;color:#6d8db8}.top-search input{border:0;outline:0;background:transparent;min-width:0;flex:1;color:var(--ink);font-size:12px}.shortcut{font-size:10px;border:1px solid #d6e6ff;border-radius:6px;padding:3px 5px}.top-actions{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:12px;color:#5475a7}.top-actions button{border:0;background:none;color:inherit;padding:4px}.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#c3e9ff,#7c8eff);display:grid;place-items:center;color:#fff;font-weight:800}.hero{position:relative;margin-top:16px;overflow:hidden;isolate:isolate;} .hero-canvas{position:absolute;inset:0;pointer-events:none;z-index:-3} @keyframes gradient-flow{0%{background-position:0% center}50%{background-position:100% center}100%{background-position:0% center}} .animated-title{display:inline-block;background:linear-gradient(90deg,#092d68,#167cff,#8a58ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient-flow 3s linear infinite}min-height:310px;padding:40px 42px 27px;border:1px solid rgba(255,255,255,.88);border-radius:26px;overflow:hidden;background:linear-gradient(105deg,rgba(241,249,255,.78) 0%,rgba(211,231,255,.58) 45%,rgba(180,200,255,.3) 100%);box-shadow:var(--shadow);isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 82% 25%,rgba(255,255,255,.95),transparent 20%),radial-gradient(ellipse at 79% 56%,rgba(143,103,255,.38),transparent 29%),radial-gradient(ellipse at 65% 70%,rgba(34,175,255,.32),transparent 30%),linear-gradient(110deg,transparent 50%,rgba(107,165,255,.14))}.hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:30%;background:linear-gradient(0deg,rgba(80,166,255,.22),transparent);clip-path:polygon(0 68%,12% 40%,23% 72%,38% 27%,51% 64%,67% 10%,82% 70%,100% 35%,100% 100%,0 100%)}.eyebrow{font-size:11px;letter-spacing:2px;color:#167cff;font-weight:800}.hero h1{font-size:clamp(30px,3.2vw,48px);line-height:1.2;letter-spacing:-1.7px;margin:12px 0 12px;max-width:650px;color:#092d68}.hero p{font-size:14px;line-height:1.8;color:#456caa;margin:0;max-width:580px}.hero-search{display:flex;align-items:center;gap:10px;max-width:570px;margin-top:23px;height:49px;border:1px solid rgba(255,255,255,.98);border-radius:28px;padding:5px 6px 5px 17px;background:rgba(255,255,255,.78);box-shadow:0 10px 30px rgba(70,137,220,.13)}.hero-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.round-action{width:37px;height:37px;border:0;border-radius:50%;color:white;font-size:20px;background:linear-gradient(145deg,#53d2ff,#1476ff 70%);box-shadow:0 5px 15px #218bff66;transition:.25s}.round-action:hover{transform:translateX(3px) scale(1.05)}.hot-queries{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#5276a8}.hot-queries button{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.38);border-radius:20px;padding:6px 11px;color:#315d9b;font-size:11px}.orbital{position:absolute;right:10%;top:9%;width:250px;height:235px;display:grid;place-items:center;pointer-events:none;animation:float 7s ease-in-out infinite}.orb{width:150px;height:150px;border-radius:45% 55% 53% 47%;transform:rotate(25deg);background:radial-gradient(circle at 29% 22%,#fff 0 5%,#b4f5ff 13%,#51aaff 35%,#6b6aff 58%,#dbb9ff 75%,rgba(255,255,255,.55) 100%);box-shadow:inset -12px -15px 26px #5e63d966,inset 10px 9px 22px #ffffffd9,0 0 40px #7c9dff99;filter:saturate(1.12)}.orbit{position:absolute;width:245px;height:120px;border:2px solid rgba(255,255,255,.75);border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 15px #a9aaff66,inset 0 0 12px #fff8}.orbit.two{width:205px;height:255px;transform:rotate(48deg);border-color:#c6baff88}.mini-planet{position:absolute;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#72d8ff 40%,#8e70ff 75%);box-shadow:0 0 22px #a4d6ff;top:4%;right:5%;animation:float 5s ease-in-out infinite reverse}.mini-planet.p2{width:15px;height:15px;top:70%;left:0;animation-delay:-2s}.hero-stats{display:flex;gap:18px;margin-top:17px;font-size:11px;color:#5575a4}.hero-stats span{display:flex;gap:5px;align-items:center}.hero-stats b{color:#1e83ff}.categories{margin-top:15px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);backdrop-filter:blur(20px);border-radius:22px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:14px 10px;box-shadow:var(--shadow)}.category{position:relative;min-width:0;text-align:center;border:0;border-right:1px solid rgba(127,170,230,.22);background:transparent;padding:5px 4px;color:#173c7c;transition:.22s}.category:last-child{border-right:0}.category:hover{transform:translateY(-4px)}.category .cat-icon{width:42px;height:42px;margin:0 auto 7px;border-radius:15px;display:grid;place-items:center;font-size:19px;color:#147fff;background:linear-gradient(145deg,#fff,#c7e5ff);box-shadow:0 5px 16px #8cbcff55;border:1px solid #fff}.category:nth-child(3n) .cat-icon{color:#8b56ff;background:linear-gradient(145deg,#fff,#e3d6ff)}.category:nth-child(4n) .cat-icon{color:#00a9be;background:linear-gradient(145deg,#fff,#c9f9ff)}.category b{display:block;font-size:12px}.category small{display:block;font-size:11px;color:#5b7899;margin-top:4px;white-space:nowrap}.content-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,.95fr) minmax(220px,.83fr);gap:14px;margin-top:17px;align-items:stretch}.glass-panel{border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.68);backdrop-filter:blur(22px);box-shadow:var(--shadow);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 19px 8px}.panel-head h2{margin:0;font-size:16px;letter-spacing:-.3px}.panel-head a,.panel-head button{border:0;background:transparent;color:#5482c1;text-decoration:none;font-size:11px}.popular-list{display:grid;grid-template-columns:1fr 1fr;padding:0 12px 10px}.tool-row{display:flex;gap:11px;align-items:center;padding:13px 9px;border-bottom:1px solid rgba(135,175,230,.18);min-width:0;text-align:left;border-left:0;border-right:0;border-top:0;background:transparent;color:inherit;transition:.2s}.tool-row:nth-child(odd){margin-right:8px}.tool-row:hover{transform:scale(1.02) translateX(5px);box-shadow:0 8px 24px rgba(22,124,255,.18)}.tool-icon{flex:none;width:35px;height:35px;border-radius:11px;display:grid;place-items:center;color:white;font-weight:800;font-size:15px;background:linear-gradient(145deg,#35c9ff,#146bff);box-shadow:0 5px 12px #318dff33}.tool-icon.pink{background:linear-gradient(145deg,#ff86d5,#ed397f)}.tool-icon.violet{background:linear-gradient(145deg,#c58aff,#6b48ff)}.tool-icon.green{background:linear-gradient(145deg,#52e3be,#00a889)}.tool-icon.orange{background:linear-gradient(145deg,#ffc36b,#ff7b4d)}.tool-copy{min-width:0;flex:1}.tool-copy b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tool-copy small{display:block;color:#5b7899;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tool-arrow{color:#7da3d6;font-size:17px}.middle-stack{display:grid;grid-template-rows:auto 1fr;gap:14px}.ai-promo{min-height:175px;padding:18px;position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(90,91,255,.96),rgba(114,153,255,.82) 55%,rgba(198,222,255,.8));color:white}.ai-promo:after{content:"✦";position:absolute;right:18px;top:16px;font-size:100px;color:#ffffff38;transform:rotate(18deg)}.ai-promo h2{font-size:18px;margin:0 0 7px;position:relative;z-index:1}.ai-promo p{font-size:11px;line-height:1.7;color:#e3eaff;max-width:230px;position:relative;z-index:1}.ai-promo button{position:relative;z-index:1;border:0;border-radius:22px;padding:9px 14px;color:#2257c8;background:#fff;font-size:11px;font-weight:800;box-shadow:0 5px 16px #2937b944}.ai-glow{position:absolute;right:20px;bottom:-24px;width:110px;height:110px;border-radius:40%;background:radial-gradient(circle at 30% 25%,#fff,#8be9ff 30%,#6b71ff 65%,#f7c4ff);filter:blur(.2px);box-shadow:0 0 35px #c8d9ff;opacity:.85;transform:rotate(25deg)}.update-list{padding:0 14px 12px}.update-row{display:flex;align-items:center;gap:10px;padding:9px 3px;border-bottom:1px solid rgba(135,175,230,.18)}.update-row:last-child{border-bottom:0}.update-row .tool-icon{width:29px;height:29px;border-radius:9px;font-size:12px}.update-row b{font-size:11px;display:block}.update-row small{font-size:11px;color:#5b7899}.date{margin-left:auto;font-size:9px;color:#88a3c8}.feature-list{padding:0 16px 12px}.feature{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(135,175,230,.18)}.feature:last-child{border-bottom:0}.feature .tool-icon{width:32px;height:32px}.feature b{display:block;font-size:11px}.feature small{font-size:10px;color:#7893bc;display:block;margin-top:3px}.bottom-banner{margin-top:15px;display:flex;align-items:center;gap:20px;padding:17px 25px;border:1px solid #fff;border-radius:22px;background:linear-gradient(100deg,rgba(34,119,255,.93),rgba(101,152,255,.78) 45%,rgba(220,239,255,.86));box-shadow:var(--shadow);color:white;position:relative;overflow:hidden}.bottom-banner:after{content:"✧  ◈  ✦";position:absolute;left:42%;top:-15px;font-size:70px;letter-spacing:20px;color:#fff5;transform:rotate(-8deg)}.bottom-banner h2{margin:0 0 5px;font-size:16px}.bottom-banner p{margin:0;color:#e0efff;font-size:11px}.bottom-banner button{margin-top:10px;border:0;border-radius:20px;padding:7px 12px;color:#2169d5;background:#fff;font-size:11px;position:relative;z-index:1}.benefits{margin-left:auto;display:flex;gap:20px;position:relative;z-index:1}.benefits span{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}.benefits i{font-style:normal;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;background:#ffffff35;border:1px solid #ffffff6b}
+.subpage{display:none;margin-top:16px}.subpage.active{display:block;animation:fadein .35s ease}.view-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:22px 4px}.view-heading h1{font-size:30px;margin:0 0 7px}.view-heading p{margin:0;color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.filters button,.filters select{border:1px solid #fff;background:#ffffff91;color:#3d639a;border-radius:20px;padding:9px 14px;font-size:12px}.filters button.active{background:linear-gradient(100deg,#238bff,#6e69ff);color:white}.directory-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px}.directory-side{padding:17px}.directory-side h3{font-size:13px;margin:0 0 13px}.directory-side button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border:0;border-radius:10px;background:transparent;color:#5578aa;text-align:left;font-size:12px}.directory-side button.active,.directory-side button:hover{background:#dcecff;color:#1769d5}.directory-results{padding:16px}.directory-toolbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}.directory-toolbar strong{font-size:14px}.directory-toolbar input{border:1px solid #e0ebff;background:#fff9;border-radius:20px;padding:10px 14px;min-width:200px;outline:none}.directory-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.directory-items .tool-row{border-bottom:1px solid #d9e8fa}.detail-top{display:flex;gap:16px;align-items:center;padding:24px}.detail-top .tool-icon{width:58px;height:58px;border-radius:18px;font-size:24px}.detail-top h1{font-size:28px;margin:0 0 8px}.detail-top p{font-size:13px;color:#6e8bb6;margin:0}.detail-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:15px;margin-top:15px}.workbench{padding:22px}.workbench h2{font-size:16px;margin:0 0 15px}.dropzone{border:1.5px dashed #8cbcff;border-radius:18px;background:linear-gradient(145deg,#f8fcffb8,#eaf3ffb8);min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:9px;padding:20px;transition:.2s}.dropzone.drag{background:#dceaff;border-color:#2788ff}.upload-symbol{font-size:35px;color:#228bff}.dropzone b{font-size:14px}.dropzone p{font-size:11px;color:#7d98bd;margin:0}.primary{border:0;border-radius:24px;background:linear-gradient(100deg,#218cff,#2f7bff);color:#fff;font-weight:700;padding:12px 20px;box-shadow:0 8px 18px #318aff38}.settings{padding:20px}.settings h3{margin:0 0 17px;font-size:15px}.setting{margin-bottom:19px}.setting label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;color:#3c6399}.setting input[type=range]{width:100%;accent-color:#277fff}.segmented{display:flex;gap:6px}.segmented button{flex:1;border:1px solid #d9e8ff;background:#f7fbff;color:#6888b4;padding:9px 4px;border-radius:9px;font-size:11px}.segmented button.active{background:#287dff;color:white}.result{margin-top:16px;padding:15px;border-radius:15px;background:#eff7ff;border:1px solid #d7eaff;display:none}.result.show{display:block;animation:fadein .3s}.result strong{font-size:13px}.result p{font-size:11px;color:#6587b3}.result .primary{padding:8px 13px;font-size:11px}.detail-side{display:grid;gap:15px;align-content:start}.info-panel{padding:19px}.info-panel h3{margin:0 0 13px;font-size:14px}.info-panel p,.info-panel li{font-size:12px;line-height:1.8;color:#4f6d92}.info-panel ul{padding-left:17px;margin:0}.related{display:grid;gap:4px}.related button{display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:8px 0;color:#315b96;font-size:12px}.related .tool-icon{width:29px;height:29px;border-radius:9px}
+/* real tools UI */
+.tool-in{width:100%;border:1px solid #d9e8ff;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink);background:#f8fcff;resize:vertical}
+.tool-in:focus{outline:0;border-color:#168cff;box-shadow:0 0 0 3px rgba(22,140,255,.14)}
+.tool-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#3c6399}
+.tool-lbl{display:flex;gap:6px;align-items:center;color:#3c6399}
+.tool-sel,.tool-kind,.tool-f,.tool-t,.tool-fmt{border:1px solid #d9e8ff;border-radius:8px;padding:6px 10px;background:#fff;font-size:12px;color:var(--ink)}
+.tool-num,.tool-hex,.tool-len,.tool-n{border:1px solid #d9e8ff;border-radius:8px;padding:6px 10px;background:#fff;font-size:12px;color:var(--ink);width:100px}
+.tool-color{width:44px;height:44px;border:1px solid #d9e8ff;border-radius:10px;background:#fff;padding:2px;cursor:pointer}
+.tool-copy,.tool-now{background:#eff7ff;color:#1262bb;border:1px solid #d7eaff;border-radius:22px;padding:9px 16px;font-size:12px;font-weight:700}
+.tool-out{margin-top:14px;padding:14px;border-radius:12px;background:#eff7ff;border:1px solid #d7eaff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--ink);white-space:pre-wrap;word-break:break-all;min-height:60px;max-height:420px;overflow:auto}
+.tool-swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #d9e8ff;vertical-align:-2px;margin-right:6px}
+.md-split{display:grid;grid-template-columns:1fr;gap:12px}
+.md-out{border:1px solid #d9e8ff;border-radius:12px;padding:14px;background:#fff;font-size:13px;line-height:1.65;color:var(--ink);max-height:420px;overflow:auto}
+.md-out h1,.md-out h2,.md-out h3,.md-out h4{margin:12px 0 8px;font-weight:800;color:var(--ink);line-height:1.3}
+.md-out h1{font-size:20px}.md-out h2{font-size:17px}.md-out h3{font-size:14px}
+.md-out p{margin:0 0 8px}
+.md-out ul,.md-out ol{padding-left:22px;margin:0 0 8px}
+.md-out code{background:#f0f5ff;padding:2px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#1262bb}
+.md-out pre{background:#f0f5ff;padding:12px;border-radius:8px;overflow:auto;margin:8px 0}
+.md-out pre code{background:none;padding:0;color:var(--ink)}
+.md-out a{color:#168cff;text-decoration:underline}
+.md-out table{border-collapse:collapse;margin:8px 0;font-size:12px}
+.md-out td,.md-out th{border:1px solid #d9e8ff;padding:6px 10px}
+.md-out blockquote{margin:8px 0;padding:6px 12px;border-inline-start:3px solid #8cbcff;color:#456caa;background:#f7fbff;border-radius:0 8px 8px 0}
+.md-out img{max-width:100%}
+.md-out hr{border:0;border-top:1px solid #d9e8ff;margin:12px 0}
+@media(min-width:760px){.md-split{grid-template-columns:1fr 1fr}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-inner{position:relative;background:#fff;border-radius:22px;max-width:min(560px,92vw);width:100%;max-height:80vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.modal-inner h3{margin:0 0 14px;font-size:16px}
+.modal-close{position:absolute;top:12px;right:12px;border:0;background:none;font-size:22px;color:#7d98bd;cursor:pointer;line-height:1}
+.modal-actions{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.modal-actions button{border:0;border-radius:20px;padding:7px 14px;font-size:11px;font-weight:700}
+.modal-actions .ghost{background:#eff7ff;color:#1262bb;border:1px solid #d7eaff}
+.modal-actions .solid{background:linear-gradient(100deg,#218cff,#2f7bff);color:#fff}
+.his-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d9e8fa}
+.his-row:last-child{border-bottom:0}
+.his-item{border:0;background:none;text-align:left;font-size:13px;color:#315b96;cursor:pointer;padding:2px 0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.his-item:hover{text-decoration:underline}
+.his-at{font-size:10px;color:#88a3c8;white-space:nowrap}
+.empty{text-align:center;color:#88a3c8;font-size:12px;padding:22px 0}
+.toast{position:fixed;z-index:100;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(8,42,99,.95);color:white;padding:12px 18px;border-radius:30px;backdrop-filter:blur(12px);box-shadow:0 10px 30px #183c7855;font-size:12px;transition:var(--anim-speed), opacity 0.3s,scale 0.3s;transform-origin:center bottom;will-change:transform,opacity}.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}.toast-clickable{cursor:pointer}.toast-dismiss{float:right;margin-left:12px;font-size:14px;opacity:.6}.toast-dismiss:hover{opacity:1}
+.topbar{position:sticky;top:9px;z-index:15}
+#toTop{position:fixed;right:20px;bottom:100px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #d9e8ff;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);box-shadow:0 6px 20px rgba(40,103,201,.15);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:18px;color:#168cff}
+#toTop.show{display:flex}.mobile-bottom{display:none}@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(4deg)}}@keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1250px){.main{padding:15px}.sidebar{width:175px}.main{margin-left:175px}.orbital{right:5%;transform:scale(.82)}.content-grid{grid-template-columns:minmax(0,1.5fr) minmax(230px,.9fr)}.content-grid>.glass-panel:last-child{grid-column:1/-1}.feature-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.feature{border:0}.categories{grid-template-columns:repeat(9,minmax(74px,1fr));overflow-x:auto}.benefits{gap:10px}}
+@media(max-width:760px){body{background:radial-gradient(ellipse at 85% 0%,#c4d9ff,transparent 40%),linear-gradient(150deg,#e8f4ff,#f6f7ff 65%,#e1eaff)}.sidebar{display:none}.main{margin:0;padding:0 13px 88px}.topbar{height:55px;margin:9px 0 0;padding:6px 10px;border-radius:18px;gap:9px}.mobile-brand{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;white-space:nowrap}.mobile-brand .brandmark{width:27px;height:27px;border-radius:9px;font-size:14px}.top-search{width:auto;flex:1;height:35px;padding:0 10px}.top-search input{font-size:11px}.shortcut,.top-actions .desktop-action,.top-actions .avatar{display:none}.top-actions{gap:3px}.top-actions button{font-size:17px}.hero{margin-top:12px;padding:24px 19px 20px;min-height:385px;border-radius:23px}.hero h1{font-size:30px;max-width:320px;letter-spacing:-1px;margin-top:12px}.hero p{font-size:12px;max-width:310px;line-height:1.8}.eyebrow{font-size:9px}.orbital{width:140px;height:130px;right:-5px;top:7px;opacity:.65;transform:scale(.7);transform-origin:top right}.orb{width:100px;height:100px}.orbit{width:155px;height:75px}.orbit.two{width:125px;height:160px}.hero-search{height:47px;margin-top:20px;position:relative;z-index:2}.hero-search input{font-size:12px}.hot-queries{gap:6px;position:relative;z-index:2}.hot-queries button{padding:5px 8px;font-size:10px}.hero-stats{gap:11px;flex-wrap:wrap;font-size:10px}.categories{display:flex;gap:2px;margin-top:12px;padding:11px 7px;border-radius:17px;overflow-x:auto;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.category{flex:0 0 78px;border-right:0;padding:4px 2px}.category .cat-icon{width:37px;height:37px;border-radius:13px;font-size:17px}.category b{font-size:11px}.category small{font-size:9px}.content-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px}.glass-panel{border-radius:18px}.panel-head{padding:15px 15px 6px}.panel-head h2{font-size:15px}.popular-list{padding:0 10px 9px;grid-template-columns:1fr}.tool-row{padding:11px 5px;gap:10px}.tool-row:nth-child(odd){margin-right:0}.tool-icon{width:34px;height:34px}.tool-copy b{font-size:12px}.tool-copy small{font-size:11px}.popular-list .tool-row:nth-child(n+5){display:none}.middle-stack{display:grid;grid-template-columns:1fr;gap:12px}.ai-promo{min-height:145px;border-radius:18px}.ai-promo h2{font-size:17px}.ai-promo p{max-width:230px}.ai-glow{right:25px;width:90px;height:90px}.update-list{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.update-row{gap:8px}.update-row .tool-icon{width:28px;height:28px}.date{display:none}.content-grid>.glass-panel:last-child{grid-column:auto}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.feature{padding:10px 0}.bottom-banner{margin-top:12px;padding:17px;border-radius:18px;display:block}.bottom-banner h2{font-size:15px}.bottom-banner p{max-width:260px;line-height:1.7}.bottom-banner:after{left:45%;font-size:42px}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:17px 0 0}.benefits span{font-size:9px;white-space:normal;gap:5px;flex-direction:column;align-items:flex-start}.benefits i{width:28px;height:28px}.mobile-bottom{position:fixed;z-index:30;display:flex;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));height:61px;border:1px solid #ffffffdb;border-radius:20px;background:rgba(246,251,255,.88);backdrop-filter:blur(24px);box-shadow:0 8px 30px #456db52b;justify-content:space-around;align-items:center}.mobile-bottom button{border:0;background:transparent;color:#7892b6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.mobile-bottom button span{font-size:19px}.mobile-bottom button.active{color:#197dff;font-weight:700}.view-heading{margin:22px 2px 16px;align-items:start;flex-direction:column}.view-heading h1{font-size:25px}.directory-layout{display:flex;flex-direction:column;gap:10px}.directory-side{padding:10px;display:flex;overflow-x:auto;gap:5px;scrollbar-width:none}.directory-side h3{display:none}.directory-side button{flex:none;width:auto;white-space:nowrap;padding:9px 12px}.directory-results{padding:12px}.directory-toolbar{align-items:flex-start;flex-direction:column}.directory-toolbar input{width:100%;min-width:0}.directory-items{grid-template-columns:1fr}.directory-items .tool-row{padding:12px 5px}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.filters button{white-space:nowrap}.detail-top{padding:18px;align-items:flex-start}.detail-top .tool-icon{width:49px;height:49px}.detail-top h1{font-size:22px}.detail-top p{line-height:1.7}.detail-layout{display:flex;flex-direction:column}.workbench{padding:15px}.dropzone{min-height:185px}.settings{padding:17px}.detail-side{grid-template-columns:1fr}.toast{width:max-content;max-width:90%;text-align:center}}
+
+.skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% auto;height:16px;border-radius:4px;width:100%;margin-bottom:12px;animation:skeleton-pulse 1.5s ease-in-out infinite}
+@keyframes skeleton-pulse{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* 分组工具（tools-x/*.js）自带的控件类名不在本表内，统一给一套与 .tool-num/.tool-sel 同源的样式，
+ * 否则新工具的输入框会退化成浏览器默认外观。写在 .real-body 作用域内，不影响框架页面。 */
+.real-body select,.real-body textarea:not(.tool-in),.real-body input:not(.tool-in):not([type=file]):not([type=color]):not([type=checkbox]):not([type=radio]){border:1px solid #d9e8ff;border-radius:8px;padding:6px 10px;background:#fff;font-size:12px;color:var(--ink);font-family:inherit}
+.real-body input[type=checkbox],.real-body input[type=radio]{width:20px;height:20px;accent-color:#168cff;cursor:pointer}
+.real-body button:not(.primary):not(.ghost){border:1px solid #d9e8ff;border-radius:8px;padding:8px 12px;background:#fff;font-size:12px;color:var(--ink);cursor:pointer;min-height:36px}
+@media(max-height:700px){.side-bottom{display:none}}.update-row,.feature{cursor:pointer;border-radius:10px;transition:background .2s,transform .2s}.update-row:hover,.feature:hover{background:rgba(220,236,255,.55);transform:translateX(2px)}.real-body .tool-lbl{white-space:nowrap}.real-body .tool-lbl > .tool-in,.real-body .tool-lbl > .tool-sel,.real-body .tool-lbl > textarea{flex:1 1 auto;min-width:0;width:auto}.tool-out:empty::after{content:"运行后结果会显示在这里";color:#9db4d3;font-family:Inter,-apple-system,"PingFang SC",sans-serif}.real-body input[type=file]{width:100%;border:1.5px dashed #8fc0ff;border-radius:14px;background:linear-gradient(145deg,#f8fcff,#eef6ff);padding:12px;color:#587bac;font-size:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.real-body input[type=file]:hover{border-color:#2788ff;background:#eaf4ff}
+.real-body input[type=file]::file-selector-button{border:0;border-radius:20px;padding:9px 18px;margin:0 12px 0 0;background:linear-gradient(100deg,#218cff,#2f7bff);color:#fff;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 6px 16px rgba(49,138,255,.22);transition:filter .2s}
+.real-body input[type=file]::file-selector-button:hover{filter:brightness(1.06)}.real-body .tool-bar button{white-space:nowrap;flex:0 0 auto;min-width:auto}
+.real-body .tool-bar{row-gap:8px}html.dark body{background:radial-gradient(ellipse at 75% 5%,#16223a 0,transparent 35%),radial-gradient(ellipse at 15% 28%,#101a2c 0,transparent 42%),linear-gradient(135deg,#0b1220,#0d1728 50%,#0a1526);color:#dbe7f7}
+html.dark body:before{background:radial-gradient(circle at 85% 32%,rgba(90,120,220,.18),transparent 24%),radial-gradient(circle at 32% 78%,rgba(40,120,200,.14),transparent 26%)}
+html.dark .topbar,html.dark .glass-panel,html.dark .hero,html.dark .categories,html.dark .bottom-banner{background:rgba(18,30,48,.74);border-color:rgba(120,160,220,.22)}
+html.dark .hero h1,html.dark .hero p,html.dark .panel-head h2,html.dark .view-heading h1{color:#e6eefc}
+html.dark .hero p,html.dark .tool-copy small,html.dark .info-panel li,html.dark .info-panel p,html.dark .hero-stats{color:#9fb4cf}
+html.dark .tool-row:hover{background:rgba(40,60,90,.5)}
+html.dark .tool-in,html.dark .tool-sel,html.dark .tool-num,html.dark .real-body select,html.dark .real-body textarea,html.dark .real-body input:not([type=file]){background:#0f1a28;color:#dbe7f7;border-color:#24384f}
+html.dark .tool-out{background:#0e1826;border-color:#22344a;color:#dbe7f7}
+html.dark .modal-inner{background:#101b2b;color:#dbe7f7}
+html.dark .his-item{color:#a9c0dc}
+html.dark .filters button,html.dark .filters select{background:rgba(30,45,66,.8);color:#b9cde6;border-color:#24384f}
+html.dark .filters button.active{background:linear-gradient(100deg,#238bff,#2f7bff);color:#fff}
+html.dark .tool-copy,html.dark .tool-now{background:#16283c;color:#9fc6ff;border-color:#26405c}
+html.dark .real-body input[type=file]{background:linear-gradient(145deg,#0f1a28,#122033);border-color:#2a4460;color:#9fb4cf}
+html.dark .sidebar{background:linear-gradient(180deg,rgba(5,10,20,.98),rgba(6,14,28,.96))}
+html.dark .nav button{color:#8fa8c7}
+html.dark .nav button.active,html.dark .nav button:hover{color:#eaf2ff}
+html.dark .side-bottom{background:linear-gradient(145deg,rgba(10,30,58,.9),rgba(6,16,32,.9))}
+html.dark #toTop{background:rgba(18,30,48,.9);color:#9fc6ff;border-color:#24384f}
+html.dark .search input,html.dark .top-search input{color:#dbe7f7}
+.mc{display:none}
+@media(max-width:760px){.mc{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}.mc::-webkit-scrollbar{display:none}.mc button{flex:none;white-space:nowrap}}</style><script>try{if(localStorage.getItem('nex_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><link rel="canonical" href="/tools/ulid-sheng-cheng-qi.html">
+<script>window.__autoTool="ULID 生成器";</script>
+</head>
+<body><a href="#mainContent" style="position:absolute;left:-9999px;top:8px;z-index:200;background:#092b66;color:#fff;padding:10px 16px;border-radius:12px;font-size:12px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">跳到主内容</a><div class="app">
+<aside class="sidebar"><div class="brand" data-view="home" role="button" tabindex="0" aria-label="回到首页" style="cursor:pointer"><span class="brandmark">✦</span>NexTools</div><nav class="nav" id="sideNav"><button class="active" data-view="home"><span class="ico">⌂</span>首页</button><button data-view="directory"><span class="ico">⠿</span>全部工具</button><button data-cat="AI 工具"><span class="ico">✧</span>AI 工具</button><button data-cat="图像处理"><span class="ico">▧</span>图像处理</button><button data-cat="文档处理"><span class="ico">▣</span>文档处理</button><button data-cat="音视频处理"><span class="ico">♫</span>音视频处理</button><button data-cat="开发工具"><span class="ico">⌘</span>开发工具</button><button data-cat="计算转换"><span class="ico">∑</span>计算转换</button><button data-cat="设计工具"><span class="ico">✎</span>设计工具</button><button data-cat="办公工具"><span class="ico">▤</span>办公工具</button><button data-cat="生活工具"><span class="ico">♧</span>生活工具</button></nav><div class="side-bottom"><strong data-toolcount>274+</strong><p>实用在线工具<br>让工作更高效</p><button class="pill-btn" data-view="directory">探索全部工具　→</button></div></aside>
+<main class="main" id="mainContent"><header class="topbar"><div class="mobile-brand" data-view="home" role="button" tabindex="0" aria-label="回到首页"><span class="brandmark">✦</span>NexTools</div><label class="top-search"><span>⌕</span><input id="globalSearch" placeholder="搜索工具或说出目标：图片变小、PDF 拆分、生成二维码" aria-label="搜索工具"><span class="shortcut">Ctrl K</span></label><div class="top-actions"><button class="desktop-action" id="btnInstallPWA" style="display:none" aria-label="安装应用">📲 安装</button><button class="desktop-action" id="btnFavList">☆ 收藏</button><button class="desktop-action" id="btnHistory">◷ 历史</button><button id="themeBtn" aria-label="切换主题">☼</button><button aria-label="通知" data-toast="暂无新通知">♧</button><span class="avatar">N</span></div></header>
+<section id="homeView"><section class="hero"><div class="eyebrow">TOOLS THAT MAKE LIFE EASIER</div><h1>NexTools · 你的全能工具箱</h1><p><b data-toolcount>274+</b> 在线工具，覆盖 AI、图像、文档、音视频、开发、设计、办公、生活等多个场景<br>让每一个想法都能快速找到合适的解决方案。</p><div class="hot-queries"><b>🔥 热门搜索：</b><button data-search="图片压缩">图片压缩</button><button data-search="PDF">PDF转Word</button><button data-search="JSON">JSON格式化</button><button data-search="视频剪辑">视频剪辑</button><button data-search="二维码">二维码生成</button></div><div class="hero-stats"><span>◉ <b data-toolcount>274+</b> 实用工具</span><span>▣ 即开即用</span><span>◇ 本地优先处理</span></div><div class="orbital"><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div><i class="mini-planet"></i><i class="mini-planet p2"></i></div></section>
+
+<section class="glass-panel" id="recentPanel" style="display:none;margin-top:12px"><div class="panel-head"><h2>◷ 最近使用</h2><button data-view="directory">全部工具 →</button></div><div class="popular-list" id="recentList"></div></section>
+<div class="content-grid"><section class="glass-panel"><div class="panel-head"><h2>🔥 热门工具</h2><button data-view="directory">查看更多 →</button></div><div class="popular-list" id="popularList"></div></section><div class="middle-stack"><section class="glass-panel ai-promo"><h2>AI 智能工具专区</h2><p>体验最新的 AI 工具，让工作更智能、更高效！</p><button data-cat="AI 工具">立即体验 →</button><div class="ai-glow"></div></section><section class="glass-panel"><div class="panel-head"><h2>最近更新</h2><button data-view="directory">更多 →</button></div><div class="update-list" id="updateList"></div></section></div><section class="glass-panel"><div class="panel-head"><h2>✦ 工具推荐</h2><button id="refreshRecommend">换一批 ↻</button></div><div class="feature-list" id="recommendList"></div></section></div>
+<section class="bottom-banner"><div><h2>探索更多实用工具</h2><p><b data-toolcount>274+</b> 个工具、9 大分类，覆盖日常工作、学习和生活中的常见场景。</p><button data-view="directory">浏览全部工具 →</button></div><div class="benefits"><span><i>✚</i>无需安装</span><span><i>◇</i>安全可靠</span><span><i>✦</i>持续更新</span></div></section></section>
+<section class="subpage" id="directoryView"><div class="view-heading"><div><div class="eyebrow">EXPLORE TOOLBOX</div><h1>全部工具</h1><p>按分类探索工具，或直接搜索你要解决的问题。</p></div><button class="primary" data-view="home">← 返回首页</button></div><div class="filters mc" id="mobileCats" aria-label="分类筛选"></div><section class="glass-panel directory-results"><div class="directory-toolbar"><strong id="resultCount">全部工具 · 24</strong><input id="directorySearch" placeholder="搜索名称或用途，试着说：图片变小、把 PDF 拆开"></div><div class="directory-items" id="directoryItems"></div></section></section>
+<section class="subpage" id="detailView"><div class="view-heading"><div><div class="eyebrow">TOOL WORKSPACE</div><p><a href="#" data-view="home">首页</a>　/　<a href="#" data-view="directory">全部工具</a>　/　<span id="detailCrumb">图片压缩</span></p></div><button class="primary" data-view="directory">← 返回工具目录</button></div><section class="glass-panel detail-top"><div class="tool-icon green" id="detailIcon">▧</div><div><h1 id="detailTitle">图片压缩</h1><p id="detailDescription">压缩 JPG、PNG、WebP 图片，减小体积并尽量保持清晰。</p></div><button class="pill-btn" id="btnFavDetail" style="margin-left:auto">☆ 收藏</button><button class="pill-btn" id="btnShareTool" aria-label="复制此工具深链">🔗 分享</button></section><div class="detail-layout"><section class="glass-panel workbench" id="workbench"><h2>开始使用</h2><div class="real-body" id="realBody"></div></section><aside class="detail-side"><section class="glass-panel info-panel"><h3>使用说明</h3><ul><li>选择或拖入需要处理的文件。</li><li>按需调整质量、格式和处理模式。</li><li>点击开始处理查看演示结果。</li><li>正式业务处理需接入对应工具模块。</li></ul></section><section class="glass-panel info-panel"><h3>相关工具</h3><div class="related" id="relatedTools"></div></section></aside></div></section>
+</main><nav class="mobile-bottom"><button class="active" data-view="home"><span>⌂</span>首页</button><button data-view="directory"><span>⠿</span>全部工具</button><button data-cat="AI 工具"><span>✧</span>AI 工具</button><button id="btnHistoryMobile"><span>◷</span>历史</button></nav><div class="toast" id="toast"></div><button id="toTop" aria-label="返回顶部" title="返回顶部">↑</button>
+<div class="modal" id="hisModal" role="dialog" aria-modal="true" aria-labelledby="hisTitle"><div class="modal-inner"><button class="modal-close" data-close="hisModal" aria-label="关闭">×</button><h3 id="hisTitle">最近使用</h3><div id="hisList"></div><div class="modal-actions"><button class="ghost" id="btnClearHis">清空</button><button class="solid" data-close="hisModal">关闭</button></div></div></div>
+<div class="modal" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favTitle"><div class="modal-inner"><button class="modal-close" data-close="favModal" aria-label="关闭">×</button><h3 id="favTitle">我的收藏</h3><div id="favList"></div><div class="modal-actions"><button class="solid" data-close="favModal">关闭</button></div></div></div>
+</div>
+<!-- Particle Animation & Enhanced UI -->
+<script>
+// ========== Particle Background Effect ==========
+(function(){var c=document.createElement("canvas");c.className="hero-canvas";document.querySelector(".hero")?.insertBefore(c,document.querySelector(".orbital"));if(!c)return;const cx=c.getContext("2d");let ps=[],W=c.width=900,H=c.height=600;class P{constructor(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-0.5)*0.5;this.vy=(Math.random()-0.5)*0.5;this.s=Math.random()*2+1}update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W)this.vx*=-1;if(this.y<0||this.y>H)this.vy*=-1}draw(){cx.fillStyle="#4a90e2aa";cx.beginPath();cx.arc(this.x,this.y,this.s,0,Math.PI*2);cx.fill()}}
+function init(n=50){ps=[];for(let i=0;i<n;i++)ps.push(new P())}
+function loop(){cx.clearRect(0,0,W,H);ps.forEach(p=>{p.update();p.draw()});cx.strokeStyle="#4a90e20a";cx.lineWidth=1;for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<150)cx.beginPath(),cx.moveTo(ps[i].x,ps[i].y),cx.lineTo(ps[j].x,ps[j].y),cx.stroke()}requestAnimationFrame(loop)}init();loop();document.querySelector(".hero")?.addEventListener("mousemove",e=>{const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;c.style.transform="translate("+(x*8)+"px,"+(y*8)+"px)"})})();
+</script>
+<script src="/tools-x/_core.js"></script>
+<script src="/tools-index.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Wave 5: 云端协作/SEO/设计工具分组 -->
+
+
+
+<!-- 后续新工具继续按分类追加在这里 -->
+<script>
+// ---------- Vendor 懒加载（把 950 KB ExcelJS + 743 KB docx 挪到点击时拉）----------
+const _loaders = {};
+function loadVendor(url, globalName) {
+  if (_loaders[url]) return _loaders[url];
+  _loaders[url] = new Promise((resolve, reject) => {
+    if (typeof window[globalName] !== 'undefined') { resolve(window[globalName]); return }
+    const s = document.createElement('script');
+    s.src = url.charAt(0) === '/' ? url : '/' + url; s.async = true;
+    s.onload = () => resolve(window[globalName]);
+    s.onerror = () => { delete _loaders[url]; reject(new Error('加载 ' + url + ' 失败')) };
+    document.head.appendChild(s);
+  });
+  return _loaders[url];
+}
+
+// ---------- 数据 ----------
+const tools=[
+['AI 写作助手','AI 工具','生成文案、文章、邮件，提升写作效率','✧','blue','1'],['图片压缩','图像处理','无损压缩图片，支持多种格式','▧','green','2'],['PDF 合并','文档处理','多个 PDF 文件合并为一个文件','▣','pink','3'],['视频转音频','音视频处理','一键提取视频中的音频文件','▶','violet','4'],['JSON 格式化','开发工具','美化、压缩、校验 JSON 数据','{}','blue','5'],['二维码生成','设计工具','快速生成自定义二维码','▦','green','6'],['图片去水印','图像处理','框选区域后用覆盖/像素化/模糊去掉水印','◈','violet','7'],['Excel 转 PDF','办公工具','将 Excel 文件转换为 PDF','▤','green','8'],['Base64 编码','开发工具','文本与图片 Base64 编码转换','64','orange','9'],['字数统计','文档处理','统计字数、字符数和阅读时间','Aa','blue','10'],['图片格式转换','图像处理','PNG、JPG、WebP 格式互转','▧','green','11'],['PDF 转 Word','文档处理','将 PDF 内容转换为可编辑文档','P','pink','12'],['AI 绘图','AI 工具','根据描述生成创意图片','✧','violet','13'],['AI 文案生成','AI 工具','快速生成营销文案和内容','✎','blue','14'],['单位换算','计算转换','常见长度、重量、温度单位换算','∑','orange','15'],['颜色选择器','设计工具','提取颜色并生成调色方案','◉','pink','16'],['Markdown 编辑器','开发工具','实时预览 Markdown 文档','M','violet','17'],['图片裁剪','图像处理','在线裁剪和调整图片尺寸','▣','blue','18'],['屏幕尺寸检测','生活工具','查看设备屏幕与视口信息','▤','green','19'],['时间戳转换','开发工具','Unix 时间戳与日期互转','◷','orange','20'],['PPT 转 PDF','办公工具','将演示文稿导出为 PDF','▧','pink','21'],['音频格式转换','音视频处理','常见音频格式快速转换','♫','violet','22'],['思维导图','办公工具','梳理思路并组织知识结构','⌘','blue','23'],['密码生成器','生活工具','生成高强度随机密码','◇','green','24'],['正则测试','开发工具','匹配、替换、捕获组实时预览','RE','blue','25'],['文本 Diff','开发工具','两段文本 / 代码逐字逐行对比','±','violet','26'],['UUID 生成器','开发工具','v4 / v7 随机 UUID 批量生成','ID','blue','27'],['CSV 工具','办公工具','CSV ↔ JSON / 二维数组互转',',','green','28'],['短 ID 生成','开发工具','Nanoid 风格短随机串','#','orange','29'],['图片转 PDF','文档处理','多张图片合入一个 PDF','⇪','pink','30'],['PDF 拆分','文档处理','按页拆分 / 提取 PDF 页','✂','pink','31'],['EXIF 查看','图像处理','读取图片 EXIF 元数据 GPS 相机','E','green','32'],['HTML 转 Markdown','开发工具','HTML 粘贴转 Markdown','H↓','violet','33'],['ZIP 打包','办公工具','多文件打包 / ZIP 浏览','⌸','blue','34'],['JWT 解码','开发工具','JWT 头 / 载荷解析（不验签）','J','violet','35'],['URL 解析','开发工具','URL 各段 + 查询参数拆解','U','blue','36'],['图片转 Base64','开发工具','图片 → DataURI / Base64','B','orange','37'],['Slug 生成','开发工具','标题 → URL 友好串','S','green','38'],['条形码生成','设计工具','CODE128/EAN/UPC 条形码','||','pink','39'],['图片加水印','图像处理','Canvas 文字 / 平铺水印','◈','green','40'],['Lorem Ipsum','开发工具','生成占位文本段落 / 句 / 词','∅','blue','41'],['颜色对比度','设计工具','WCAG 2.1 AA/AAA 检查','◐','violet','42'],['JSON Schema','开发工具','从示例 JSON 反推 Schema','⊙','blue','43'],['HTML 实体','开发工具','字符 ↔ HTML 实体编解码','&','orange','44'],['JSON ↔ XML','开发工具','JSON 与 XML 双向互转','</>','violet','45'],['Base32 编码','开发工具','RFC 4648 Base32 双向','32','orange','46'],['ROT13 凯撒','生活工具','字母表位移加密','R','violet','47'],['摩斯电码','生活工具','文本 ↔ 摩斯码','·-·','green','48'],['MD 表格生成','办公工具','CSV / JSON → Markdown 表格','▦','blue','49']];
+
+// ---------- 工具函数 ----------
+let currentView='home',currentCat='全部工具',selectedFile=null,curTool=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// 小文件用 MB 两位小数只会显示 0.00，统一按量级选单位
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':Math.round(b)+' B';
+// 浏览器抛的 DOMException 只有英文名，直接贴给用户等于没说：统一转成「结论→动作→原文」三层
+function errText(e){const h=window.__nexH;return h&&h.errText?h.errText(e):((e&&e.message)||String(e))}
+// 「填入示例」对多字段工具要逐个填：只填第一个框会让用户点运行后撞上「缺少必填项」，等于按钮骗人。
+// 分组定义可用 samples 数组（按 DOM 顺序）或 samples 对象（按 data-k 键）声明。
+function fillSample(name){
+  const box=document.querySelector('#realBody');if(!box)return;
+  const set=(n,v)=>{if(n&&v!=null){n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
+  // 下拉框按 option 的 value 或可见文字匹配；先切模式再灌文本，因为有些工具切换类型会重建字段
+  const setSel=(n,v)=>{if(!n||v==null)return;const want=String(v).trim();const o=[...n.options].find(x=>x.value===want||x.textContent.trim()===want||x.textContent.includes(want));if(o){n.value=o.value;n.dispatchEvent(new Event('change',{bubbles:true}))}};
+  const ss=realTools[name]&&realTools[name].sampleSel;
+  if(Array.isArray(ss))[...box.querySelectorAll('select')].forEach((n,i)=>setSel(n,ss[i]));
+  const sp=realTools[name]&&realTools[name].samples;
+  // 少数老工具的第二输入框用了自定义类名（如 .tool-re/.tool-rp），samples 的位置对不上，
+  // 这类工具自己声明 sampleFill(box) 来填，免得「填入示例」只填一半、点运行撞上校验。
+  const fn=realTools[name]&&realTools[name].sampleFill;
+  if(typeof fn==='function'){try{fn(box)}catch(e){}return}
+  if(sp&&!Array.isArray(sp)){for(const k in sp)set(box.querySelector('[data-k="'+k+'"]'),sp[k]);return}
+  if(Array.isArray(sp)){const ins=[...box.querySelectorAll('textarea.tool-in, input.tool-in, input.tool-num')];sp.forEach((v,i)=>set(ins[i],v));return}
+  // 单个 sample 沿用老口径：只填第一个 .tool-in，不要把说明性文字灌进数字框（摄像头拍照踩过）
+  const n=box.querySelector('textarea.tool-in, input.tool-in');
+  if(sp==null&&realTools[name]&&realTools[name].sample){
+    if(n){set(n,realTools[name].sample);try{localStorage.setItem('nex_in_'+name,n.value)}catch(e){}}
+    // 文件类工具的 sample 只是「该准备什么样的文件」，没有文本框可填；别让按钮变成死键，把这句话提示出来
+    else toast(realTools[name].sample);
+  }
+}
+const iconClass=c=>c==='pink'?'pink':c==='green'?'green':c==='violet'?'violet':c==='orange'?'orange':'';
+function toolRow(t){return `<button class="tool-row" data-tool="${esc(t[0])}"><span class="tool-icon ${iconClass(t[4])}">${t[3]}</span><span class="tool-copy"><b>${esc(t[0])}</b><small>${esc(t[2])}</small></span><span class="tool-arrow">›</span></button>`}
+function renderHome(){$('#popularList').innerHTML=[...tools.slice(0,5),...tools.slice(8,11)].map(toolRow).join('');$('#updateList').innerHTML=tools.slice(0,4).map(t=>`<div class="update-row" data-tool="${esc(t[0])}" role="button" tabindex="0"><span class="tool-icon ${iconClass(t[4])}">${t[3]}</span><div><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div><span class="date">刚刚</span></div>`).join('');$('#recommendList').innerHTML=tools.slice(-5).map(t=>`<div class="feature" data-tool="${esc(t[0])}" role="button" tabindex="0"><span class="tool-icon ${iconClass(t[4])}">${t[3]}</span><div><b>${esc(t[0])}</b><small>${esc(t[2])}</small></div></div>`).join('');var _his=getHis().slice(0,30).map(function(x){return x.n}).filter(function(n){return tools.some(function(t){return t[0]===n})}).slice(0,4);var _rp=$('#recentPanel');if(_rp){if(_his.length){_rp.style.display='';$('#recentList').innerHTML=_his.map(function(n){var t=tools.find(function(x){return x[0]===n});return t?toolRow(t):''}).join('')}else{_rp.style.display='none'}}}
+const cats=['全部工具','AI 工具','图像处理','文档处理','音视频处理','开发工具','计算转换','设计工具','办公工具','生活工具'];
+var PY={ready:false,loading:false,map:{},full:{}};
+function pyEnsure(){if(PY.ready||PY.loading)return;PY.loading=true;loadVendor('vendor/pinyin.js','pinyinPro').then(function(P){var py=(P&&P.pinyin)||null;if(!py)return;tools.forEach(function(t){try{PY.map[t[0]]=py(t[0],{pattern:'first',type:'array'}).join('').toLowerCase();PY.full[t[0]]=py(t[0],{toneType:'none',type:'array'}).join('').toLowerCase()}catch(e){}});PY.ready=true;var q=($('#directorySearch').value||'').trim();if(q)renderDirectory()}).catch(function(){})}
+var SYN={
+  '变小':['压缩','瘦身','减体积','减小','缩小'],
+  '变大':['放大','尺寸','分辨率'],
+  '压缩':['变小','瘦身','减体积'],
+  '合并':['拼接','合在一起','合成','多个合成'],
+  '拆分':['分开','拆开','分割','提取','分成'],
+  '拆开':['拆分','分开','分割'],
+  '扫':['扫描','解码','识别'],
+  '识别':['ocr','提取文字','转文字','认字'],
+  '朗读':['语音','tts','念出来','读出来'],
+  '二维码':['扫码','qr','扫描'],
+  '加密':['密文','混淆','保护'],
+  '解密':['还原','明文','解开'],
+  '格式化':['美化','beautify','排版'],
+  '校验':['验证','检查','真假','对不对'],
+  '真假':['校验','验证','检查'],
+  '转换':['互转','转成','改成','变换'],
+  '证件照':['一寸','二寸','护照照片'],
+  '翻译':['译成','英文','日文'],
+  '水印':['加水印','去水印','遮挡'],
+  '计算':['算一下','多少','求'],
+  '查询':['速查','查一下','对照表']
+};
+function expandQuery(q){var out=[q];Object.keys(SYN).forEach(function(k){if(q.indexOf(k)>=0){var rest=q.split(k).join("").trim();out=out.concat(SYN[k]);if(out.indexOf(k)<0)out.push(k);if(rest)out.push(rest)}});var en=q.match(/[a-z0-9.]{2,}/g)||[];en.forEach(function(x){if(out.indexOf(x)<0)out.push(x)});return out}
+function scoreTool(t,q){var name=String(t[0]),cat=String(t[1]),desc=String(t[2]);var n=name.toLowerCase(),d=(desc+' '+cat).toLowerCase(),qc=String(q||'').replace(/\s+/g,'').toLowerCase();if(!qc)return 1;if(n.indexOf(qc)>=0)return n.indexOf(qc)===0?100:95;var py=PY.map[t[0]];if(qc.length>=2&&py&&py.indexOf(qc)>=0)return 70;var pf=PY.full[name];if(qc.length>=2&&pf&&pf.indexOf(qc)>=0)return 68;var all=qc.length>=2;if(all){for(var i=0;i<qc.length;i++){if(n.indexOf(qc[i])<0){all=false;break}}}if(all)return 60;if(d.indexOf(qc)>=0)return 40;return 0}
+function matchName(n,q){var qc=String(q||'').trim().toLowerCase();if(!qc)return true;var s=String(n).toLowerCase();if(s.indexOf(qc)>=0)return true;var py=PY.map[n];if(py&&py.indexOf(qc.replace(/\s+/g,''))>=0)return true;return false}
+function renderDirectory(){var q=($('#directorySearch').value||'').trim().toLowerCase();var _terms=q?expandQuery(q):[];var list=tools.filter(function(t){return currentCat==='全部工具'||t[1]===currentCat}).map(function(t){var _s=0,_h=0;if(q){for(var _i=0;_i<_terms.length;_i++){var _v=scoreTool(t,_terms[_i]);if(_v>0)_h++;if(_v>_s)_s=_v}if(_h>1)_s+=Math.min(20,(_h-1)*10)}return{t:t,s:q?_s:1}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s||String(a.t[0]).localeCompare(String(b.t[0]),'zh')}).map(function(x){return x.t});$('#directoryItems').innerHTML=list.map(toolRow).join('')||'<p style="color:#6e8bb6;padding:18px">没有找到匹配工具：换个关键词，或用拼音首字母试试。</p>';$('#resultCount').textContent=(q?'搜索「'+q+'」· ':'')+currentCat+' · '+list.length+' 个工具';$$('[data-cat]').forEach(function(b){b.classList.toggle('active',b.dataset.cat===currentCat)});$$('[data-view="directory"]').forEach(function(b){b.classList.toggle('active',currentView==='directory'&&currentCat==='全部工具')});var _mc=$('#mobileCats');if(_mc){if(!_mc.children.length){_mc.innerHTML=['全部工具','AI 工具','图像处理','文档处理','音视频处理','开发工具','计算转换','设计工具','办公工具','生活工具'].map(function(c){return '<button data-cat=\"'+c+'\" class=\"'+(c===currentCat?'active':'')+'\">'+c+'</button>'}).join('')}else{Array.prototype.forEach.call(_mc.children,function(b){b.classList.toggle('active',b.dataset.cat===currentCat)})}}if(q)pyEnsure()}
+function showView(v){currentView=v;$('#homeView').style.display=v==='home'?'block':'none';$('#directoryView').classList.toggle('active',v==='directory');$('#detailView').classList.toggle('active',v==='detail');$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='home')renderHome();if(v==='directory')renderDirectory();else $$('[data-cat]').forEach(b=>b.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
+function search(q){q=(q||'').trim();if(!q){showView('directory');return}showView('directory');$('#directorySearch').value=q;currentCat='全部工具';renderDirectory()}
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),3000)}
+
+// ---------- 收藏 / 历史 ----------
+const FAV='nex_fav',HIS='nex_his';
+const getFav=()=>{try{return JSON.parse(localStorage.getItem(FAV))||[]}catch(e){return[]}};
+const setFav=a=>{try{localStorage.setItem(FAV,JSON.stringify(a.slice(0,120)))}catch(e){}};
+const getHis=()=>{try{return JSON.parse(localStorage.getItem(HIS))||[]}catch(e){return[]}};
+const pushHis=n=>{const l=getHis().filter(x=>x.n!==n);l.unshift({n,at:Date.now()});try{localStorage.setItem(HIS,JSON.stringify(l.slice(0,30)))}catch(e){}};
+const toggleFav=n=>{const s=new Set(getFav());const on=!s.has(n);if(on)s.add(n);else s.delete(n);setFav([...s]);return on};
+function updateFavBtn(){const el=$('#btnFavDetail');if(!el||!curTool)return;const on=getFav().includes(curTool);el.textContent=on?'★ 已收藏':'☆ 收藏'}
+function exportBox(kind){
+ const modal=kind==='fav'?'#favModal':'#hisModal',actions=$(modal+' .modal-actions');if(!actions||actions.querySelector('[data-export]'))return;
+ const b=document.createElement('button');b.className='ghost';b.textContent='导出 Markdown';b.dataset.export=kind;
+ b.onclick=()=>{const raw=kind==='fav'?getFav():getHis().map(x=>x.n);const names=[...new Set(raw.filter(Boolean))];
+  if(!names.length){toast('没有可导出的内容');return}
+  const md='# NexTools '+(kind==='fav'?'收藏清单':'最近使用')+'\n\n'+names.map(n=>`- [${n}](/tools.html?t=${encodeURIComponent(n)})`).join('\n')+'\n';
+  try{const blob=new Blob([md],{type:'text/markdown;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=kind==='fav'?'nextools-favorites.md':'nextools-history.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('已导出 '+names.length+' 条')}catch(e){toast('当前浏览器不支持下载，请手动记录')}};
+ actions.appendChild(b);
+}
+function renderFavList(q){var f=getFav().filter(function(n){return matchName(n,q)});$('#favList').innerHTML=f.length?f.map(function(n){return '<div class="his-row"><button class="his-item" data-tool="'+esc(n)+'">'+esc(n)+'</button></div>'}).join(''):'<p class="empty">没有匹配的收藏</p>'}
+function renderHisList(q,sortBy){var h=getHis().filter(function(x){return matchName(x.n,q)});if(sortBy==='name')h=h.slice().sort(function(a,b){return String(a.n).localeCompare(String(b.n),'zh')});$('#hisList').innerHTML=h.length?h.map(function(x){return '<div class="his-row"><button class="his-item" data-tool="'+esc(x.n)+'">'+esc(x.n)+'</button><span class="his-at">'+new Date(x.at).toLocaleString()+'</span></div>'}).join(''):'<p class="empty">没有匹配的记录</p>'}
+function openFavList(){var box=$('#favModal .modal-inner');if(!$('#favQ')){box.insertAdjacentHTML('afterbegin','<input id="favQ" class="tool-in" placeholder="筛选收藏（支持拼音首字母，如 tpys）" style="margin-bottom:10px" aria-label="筛选收藏">');$('#favQ').addEventListener('input',function(){renderFavList($('#favQ').value)})}renderFavList($('#favQ').value);$('#favModal').classList.add('show');exportBox('fav')}
+function openHisList(){var box=$('#hisModal .modal-inner');if(!$('#hisQ')){box.insertAdjacentHTML('afterbegin','<input id="hisQ" class="tool-in" placeholder="筛选历史（支持拼音首字母）" style="margin-bottom:8px" aria-label="筛选历史"><div style="margin-bottom:8px"><button class="tool-copy" id="hisSortBtn" type="button">排序：按时间</button></div>');$('#hisQ').addEventListener('input',function(){renderHisList($('#hisQ').value,$('#hisSortBtn').dataset.by||'time')});$('#hisSortBtn').addEventListener('click',function(){var by=this.dataset.by==='name'?'time':'name';this.dataset.by=by;this.textContent='排序：'+(by==='name'?'按名称':'按时间');renderHisList($('#hisQ').value,by)})}renderHisList($('#hisQ').value,$('#hisSortBtn').dataset.by||'time');$('#hisModal').classList.add('show');exportBox('his')}
+
+// ---------- 真工具实现 ----------
+// 分享链接用 base64url(UTF-8) 把输入直接塞进 URL：无服务器、无存储，内容对拿到链接的人可见
+function nexEnc(s){const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function nexDec(t){const s=String(t).replace(/-/g,'+').replace(/_/g,'/');const b=atob(s+'='.repeat((4-s.length%4)%4));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
+
+// tools-x/*.js 在本文档之前执行，把挂载塞进 window.__nexPre、目录行塞进 window.__nexRows
+const realTools = Object.assign({}, window.__nexPre || {});
+(window.__nexIndex || []).forEach(function (r) { if (r && r[0] && !tools.some(function (x) { return x[0] === r[0] })) tools.push(r) });
+realTools['JSON 格式化']={title:'JSON 格式化 / 校验',sample:'{\n  "name": "NexTools",\n  "version": "1.0.0",\n  "tools": ["json", "base64", "qrcode"],\n  "flags": { "free": true, "count": 200 }\n}',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="10" placeholder='粘贴 JSON，例如 {"a":1,"b":[2,3]}' aria-label="JSON 输入"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">缩进 <select class="tool-sel"><option value="2">2 空格</option><option value="4">4 空格</option><option value="0">压缩一行</option></select></label>
+  <button class="primary tool-run">格式化</button><button class="tool-copy">复制结果</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.tool-sel'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$c=el.querySelector('.tool-copy');
+  $r.onclick=()=>{try{const v=JSON.parse($i.value);$o.textContent=Number($s.value)===0?JSON.stringify(v):JSON.stringify(v,null,Number($s.value))}catch(e){$o.textContent='✗ 解析失败：'+e.message}};
+  $c.onclick=()=>{$o.textContent&&navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'),()=>toast('复制失败'))};
+}};
+realTools['Base64 编码']={title:'Base64 编码 / 解码（UTF-8 安全）',sample:'你好 NexTools — Hello Base64',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="8" placeholder='输入要编码的文本 / Base64 字符串' aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="tool-sel"><option value="enc">文本 → Base64</option><option value="dec">Base64 → 文本</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制结果</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.tool-sel'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$c=el.querySelector('.tool-copy');
+  $r.onclick=()=>{try{if($s.value==='enc'){const b=new TextEncoder().encode($i.value);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));$o.textContent=btoa(bin)}else{const bin=atob($i.value.trim());const arr=Uint8Array.from(bin,c=>c.charCodeAt(0));$o.textContent=new TextDecoder().decode(arr)}}catch(e){$o.textContent='✗ '+errText(e)}};
+  $c.onclick=()=>{$o.textContent&&navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'))};
+}};
+realTools['时间戳转换']={title:'Unix 时间戳 ↔ 日期',sample:'1735689600',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="3" placeholder='例 1735689600 或 2025-01-01T00:00:00' aria-label="输入"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="tool-sel"><option value="sec">秒 → 日期</option><option value="ms">毫秒 → 日期</option><option value="to">日期 → 戳</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-now">当前时间</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.tool-sel'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$n=el.querySelector('.tool-now');
+  $n.onclick=()=>{$i.value=String(Math.floor(Date.now()/1000));$s.value='sec';$r.onclick()};
+  $r.onclick=()=>{const t=$i.value.trim(),m=$s.value;if(!t){$o.textContent='请输入';return}
+    if(m==='to'){const d=new Date(t);if(isNaN(d)){$o.textContent='无效日期';return}$o.textContent=`秒: ${Math.floor(d.getTime()/1000)}\n毫秒: ${d.getTime()}\nISO: ${d.toISOString()}\n本地: ${d.toLocaleString()}`;return}
+    const n=Number(t);if(isNaN(n)){$o.textContent='无效数字';return}const ms=m==='sec'?n*1000:n;const d=new Date(ms);if(isNaN(d)){$o.textContent='越界';return}$o.textContent=`本地: ${d.toLocaleString()}\nUTC: ${d.toUTCString()}\nISO: ${d.toISOString()}`;};
+}};
+realTools['字数统计']={title:'字数 / 字符 / 阅读时间统计',sample:'NexTools 是一个开源的在线工具箱，提供大量免费实用工具。\n\nNexTools is an open-source toolbox with many free online utilities for developers, designers, and daily work.\n\n支持中文、英文、代码、Markdown 混合统计。',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="12" placeholder='粘贴文本，实时统计' aria-label="文本"></textarea>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$o=el.querySelector('.tool-out');
+  const calc=()=>{const s=$i.value||'';const words=(s.match(/[\p{L}\p{N}]+/gu)||[]).length;$o.textContent=`字符（含空白）: ${s.length}\n字符（不含空白）: ${s.replace(/\s+/g,'').length}\n词数: ${words}\n行数: ${s?s.split(/\r?\n/).length:0}\n字节（UTF-8）: ${new TextEncoder().encode(s).length}\n中文字: ${(s.match(/[一-龥]/g)||[]).length}\n英文单词: ${(s.match(/[A-Za-z]+/g)||[]).length}\n预计阅读: ${Math.max(1,Math.ceil(words/200))} 分钟`};
+  $i.oninput=calc;calc();
+}};
+realTools['颜色选择器']={title:'颜色转换 HEX / RGB / HSL',sample:'#168CFF',mount(el){
+  el.innerHTML=`<div class="tool-bar"><input type="color" class="tool-color" value="#168cff" aria-label="取色器"><input class="tool-hex" value="#168CFF" placeholder="#RRGGBB 或 RGB" style="width:150px"><button class="primary tool-run">解析</button></div>
+  <pre class="tool-out"></pre>`;
+  const $c=el.querySelector('.tool-color'),$h=el.querySelector('.tool-hex'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run');
+  const fromHex=hex=>{hex=hex.startsWith('#')?hex.slice(1):hex;if(hex.length===3)hex=hex.split('').map(x=>x+x).join('');if(!/^[0-9a-fA-F]{6}$/.test(hex))return null;const n=parseInt(hex,16);return[(n>>16)&255,(n>>8)&255,n&255]};
+  const upd=(src)=>{let v=$h.value.trim();let rgb=v.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/);if(rgb){const r=+rgb[1],g=+rgb[2],b=+rgb[3];$h.value='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();v=$h.value}
+    const arr=fromHex(v);if(!arr){$o.textContent='✗ 输入 3/6 位 HEX 或 rgb(r,g,b)';return}
+    const [r,g,b]=arr,rn=r/255,gn=g/255,bn=b/255,mx=Math.max(rn,gn,bn),mn=Math.min(rn,gn,bn),d=mx-mn;let h=0,s=0,l=(mx+mn)/2;
+    if(d!==0){s=l>.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case rn:h=((gn-bn)/d+(gn<bn?6:0))/6;break;case gn:h=((bn-rn)/d+2)/6;break;default:h=((rn-gn)/d+4)/6}}
+    $c.value='#'+arr.map(x=>x.toString(16).padStart(2,'0')).join('').toLowerCase();
+    $o.innerHTML=`<span class="tool-swatch" style="background:${$c.value}"></span><b>HEX </b>#${arr.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}\n<b>RGB </b>rgb(${r}, ${g}, ${b})\n<b>HSL </b>hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)\n<b>HSV </b>hsv(${Math.round(h*360)}, ${Math.round((mx===0?0:d/mx)*100)}%, ${Math.round(mx*100)}%)\n<b>CMYK</b> ${(()=>{const k=1-mx;return k===1?'0,0,0,100':[Math.round(((1-rn-k)/(1-k)||0)*100),Math.round(((1-gn-k)/(1-k)||0)*100),Math.round(((1-bn-k)/(1-k)||0)*100),Math.round(k*100)].join(',')})()}\n<b>Lum</b> ${(0.2126*rn+0.7152*gn+0.0722*bn).toFixed(3)}`;};
+  $c.oninput=()=>{if(src!==$h)$h.value=$c.value.toUpperCase();upd($c)};$h.oninput=()=>upd($h);$r.onclick=()=>upd($h);upd($c);
+}};
+realTools['单位换算']={title:'长度 / 重量 / 温度换算',mount(el){
+  el.innerHTML=`<div class="tool-bar"><select class="tool-kind"><option>长度</option><option>重量</option><option>温度</option></select>
+  <input class="tool-num" type="number" step="any" value="1" style="width:120px">
+  <select class="tool-f"></select><span>=</span><select class="tool-t"></select>
+  <button class="primary tool-run">换算</button></div>
+  <pre class="tool-out"></pre>`;
+  const U={长度:{m:1,km:1000,cm:.01,mm:.001,μm:1e-6,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344,nmi:1852},重量:{kg:1,g:.001,mg:1e-6,t:1000,lb:.45359237,oz:.02834952,斤:.5},温度:['°C','°F','K']};
+  const $k=el.querySelector('.tool-kind'),$f=el.querySelector('.tool-f'),$t=el.querySelector('.tool-t'),$n=el.querySelector('.tool-num'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run');
+  const fill=()=>{const k=$k.value;$f.innerHTML='';$t.innerHTML='';let opts;if(k==='温度')opts=U.温度;else opts=Object.keys(U[k]);opts.forEach(x=>$f.innerHTML+=`<option>${x}</option>`);opts.forEach(x=>$t.innerHTML+=`<option${x===opts[1]?' selected':''}>${x}</option>`)};
+  $k.onchange=fill;
+  $r.onclick=()=>{const v=Number($n.value),f=$f.value,t=$t.value,k=$k.value;if(isNaN(v)){$o.textContent='请输入数字';return}
+    if(k==='温度'){const ff=f.replace('°',''),tt=t.replace('°','');let c=ff==='C'?v:ff==='F'?(v-32)*5/9:v-273.15;const o=tt==='C'?c:tt==='F'?c*9/5+32:c+273.15;$o.textContent=`${v} ${f} = ${o.toFixed(4)} ${t}\n(摄氏度基准: ${c.toFixed(4)} °C)`;return}
+    const r=v*U[k][f]/U[k][t];$o.textContent=`${v} ${f} = ${r} ${t}`;};
+  fill();
+}};
+realTools['密码生成器']={title:'强随机密码（crypto.getRandomValues）',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">长度 <input class="tool-len" type="number" value="20" min="6" max="128" style="width:80px"></label>
+  <label class="tool-lbl"><input class="tool-c1" type="checkbox" checked> 字母</label>
+  <label class="tool-lbl"><input class="tool-c2" type="checkbox" checked> 数字</label>
+  <label class="tool-lbl"><input class="tool-c3" type="checkbox"> 符号</label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $l=el.querySelector('.tool-len'),$a=el.querySelector('.tool-c1'),$b=el.querySelector('.tool-c2'),$c=el.querySelector('.tool-c3'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=()=>{const n=Math.min(128,Math.max(6,Number($l.value)));let set='';if($a.checked)set+='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';if($b.checked)set+='23456789';if($c.checked)set+='!@#$%^&*()-_=+[]{}<>?';if(!set){$o.textContent='请至少选一类字符';return}const arr=new Uint32Array(n);crypto.getRandomValues(arr);let out='';for(let i=0;i<n;i++)out+=set[arr[i]%set.length];$o.textContent=out};
+  $cp.onclick=()=>{$o.textContent&&navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'))};
+  $r.onclick();
+}};
+
+// ---------- 依赖扩展批次：二维码 / 图片压缩 / 图片格式转换 / PDF 合并 ----------
+realTools['二维码生成']={title:'二维码生成（qrcode · 本地）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="4" placeholder='要编码的文本 / URL / WiFi 配置...' aria-label="内容"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">尺寸 <select class="tool-size"><option>256</option><option selected>512</option><option>1024</option></select></label>
+  <label class="tool-lbl">纠错 <select class="tool-ec"><option value="L">L 7%</option><option value="M" selected>M 15%</option><option value="Q">Q 25%</option><option value="H">H 30%</option></select></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">下载 PNG</button></div>
+  <div class="tool-out" style="text-align:center;background:#fff"><canvas id="qrCanvas" style="max-width:100%;height:auto"></canvas></div>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.tool-size'),$e=el.querySelector('.tool-ec'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy');
+  const cv=el.querySelector('#qrCanvas');
+  $r.onclick=async()=>{const t=$i.value;if(!t){toast('请输入内容');return}
+    let lib=null;try{lib=await loadVendor('vendor/qrcode.min.js','QRCode')}catch(e){toast('✗ '+errText(e));return}
+    lib.toCanvas(cv,t,{width:Number($s.value),margin:2,errorCorrectionLevel:$e.value,color:{dark:'#092b66',light:'#ffffff'}},err=>{if(err)toast('✗ 生成失败：'+errText(err))})};
+  $d.onclick=()=>{if(!cv.width){toast('先生成');return}const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='qrcode.png';a.click()};
+}};
+realTools['图片压缩']={title:'图片压缩（批量 / 目标体积，browser-image-compression）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" multiple class="tool-file" aria-label="选择图片（可多选，最多 50 张）">
+  <div class="tool-bar"><label class="tool-lbl">模式 <select class="tool-mode"><option value="size" selected>压到目标体积</option><option value="quality">按质量</option></select></label>
+  <label class="tool-lbl">目标 <input class="tool-target" type="number" value="200" min="5" max="20000" style="width:80px"> KB</label>
+  <label class="tool-lbl">质量 <input class="tool-q" type="range" min="10" max="95" value="70"> <b class="tool-qv">70%</b></label>
+  <label class="tool-lbl">最大宽 <input class="tool-w" type="number" value="1920" min="64" max="4096" style="width:80px"> px</label>
+  <label class="tool-lbl">格式 <select class="tool-fmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+  <button class="primary tool-run">开始压缩</button><button class="tool-copy">下载结果</button></div>
+  <div class="tool-out" style="background:#fff;text-align:center"><canvas id="cmpCanvas" style="max-width:100%;height:auto"></canvas></div>
+  <pre class="tool-out" id="cmpInfo" style="max-height:280px"></pre>`;
+  let files=[], results=[], outBlob=null;
+  const $f=el.querySelector('.tool-file'),$mode=el.querySelector('.tool-mode'),$t=el.querySelector('.tool-target'),$q=el.querySelector('.tool-q'),$qv=el.querySelector('.tool-qv'),$w=el.querySelector('.tool-w'),$m=el.querySelector('.tool-fmt'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#cmpInfo');
+  const cv=el.querySelector('#cmpCanvas');
+  const say=function(s){$i.textContent=s};
+  $q.oninput=()=>$qv.textContent=$q.value+'%';
+  const syncMode=()=>{const isSize=$mode.value==='size';$t.disabled=!isSize;$q.disabled=isSize;$qv.style.opacity=isSize?'.45':'1'};
+  $mode.onchange=syncMode;syncMode();
+  $f.onchange=e=>{
+    files=Array.from(e.target.files||[]).slice(0,50);results=[];outBlob=null;
+    if(!files.length){say('还没有选择图片');return}
+    var total=files.reduce(function(a,f){return a+f.size},0);
+    say('已选择 '+files.length+' 张（'+(files.length>50?'只取前 50 张，':'')+'合计 '+fmtSize(total)+'）。点「开始压缩」逐张处理。');
+    var url=URL.createObjectURL(files[0]),im=new Image();
+    im.onload=function(){cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url)};
+    im.onerror=function(){URL.revokeObjectURL(url)};
+    im.src=url;
+  };
+  function outName(name,ext){var base=String(name).replace(/\.[^.]+$/,'');return base+'.min.'+ext}
+  $r.onclick=async()=>{
+    if(!files.length){toast('先选择图片（可多选）');return}
+    outBlob=null;results=[];$r.disabled=true;$d.disabled=true;
+    try{
+      const comp=await loadVendor('vendor/nex-imgcomp.js','NexImageCompression');
+      const maxW=Math.max(64,Number($w.value)||1920);
+      const ext=$m.value==='image/webp'?'webp':'jpg';
+      const targetKB=$mode.value==='size'?Math.max(5,Number($t.value)||200):0;
+      const opts={maxWidthOrHeight:maxW,fileType:$m.value,useWebWorker:false,initialQuality:Number($q.value)/100};
+      if(targetKB)opts.maxSizeMB=targetKB/1024;
+      for(var i=0;i<files.length;i++){
+        var f=files[i];
+        say('处理中 '+(i+1)+'/'+files.length+'：'+f.name+' …');
+        try{
+          var out=await comp(f,opts);
+          results.push({name:f.name,outName:outName(f.name,ext),before:f.size,after:out.size,blob:out,ok:true,over:targetKB&&out.size>targetKB*1024});
+          // 预览最后一张成功的
+          var url=URL.createObjectURL(out),im=new Image();
+          await new Promise(function(res){im.onload=res;im.onerror=res;im.src=url});
+          if(im.naturalWidth){cv.width=im.naturalWidth;cv.height=im.naturalHeight;var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0)}
+          URL.revokeObjectURL(url);
+        }catch(err){
+          results.push({name:f.name,ok:false,err:(err&&err.message)||String(err)});
+        }
+      }
+      var ok=results.filter(function(r){return r.ok});
+      var before=ok.reduce(function(a,r){return a+r.before},0),after=ok.reduce(function(a,r){return a+r.after},0);
+      var lines=['完成 '+ok.length+'/'+results.length+' 张 · 合计 '+fmtSize(before)+' → '+fmtSize(after)
+        +(before?('（'+(after<=before?'节省 '+Math.round((1-after/before)*100)+'%':'变大 '+Math.round((after/before-1)*100)+'%')+'）'):'')
+        +(targetKB?' · 目标 ≤ '+targetKB+' KB/张':' · 质量 '+$q.value+'%'),''];
+      results.forEach(function(r){lines.push((r.ok?'✓ ':'✗ ')+r.name+'  '+(r.ok?(fmtSize(r.before)+' → '+fmtSize(r.after)+(r.over?'（未达目标，已到库的下限）':'')):r.err))});
+      lines.push('','下一步：点「下载结果」——单张直接下载，多张会打包成 ZIP（首次需载入 jszip）。');
+      say(lines.join('\n'));
+      $d.disabled=!ok.length;
+    }catch(e){say('✗ '+((e&&e.message)||e))}
+    finally{$r.disabled=false}
+  };
+  $d.onclick=async()=>{
+    var ok=results.filter(function(r){return r.ok});
+    if(!ok.length){toast('先压缩');return}
+    try{
+      if(ok.length===1){outBlob=ok[0].blob;var a=document.createElement('a');a.href=URL.createObjectURL(ok[0].blob);a.download=ok[0].outName;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);return}
+      say('正在打包 '+ok.length+' 张到 ZIP（首次载入 jszip）…');
+      var JSZip=await loadVendor('vendor/jszip.min.js','JSZip');
+      var zip=new JSZip();
+      ok.forEach(function(r){zip.file(r.outName,r.blob)});
+      var blob=await zip.generateAsync({type:'blob'});
+      var a2=document.createElement('a');a2.href=URL.createObjectURL(blob);a2.download='compressed-'+ok.length+'.zip';a2.click();setTimeout(function(){URL.revokeObjectURL(a2.href)},3000);
+      say('已打包 '+ok.length+' 张 · '+fmtSize(blob.size)+'（compressed-'+ok.length+'.zip）。');
+    }catch(e){say('✗ 打包失败：'+((e&&e.message)||e)+'。下一步：单张单独下载，或减少文件数。')}
+  };
+}};
+realTools['图片格式转换']={title:'图片格式转换（批量 · PNG ↔ JPEG ↔ WebP）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" multiple class="tool-file" aria-label="选择图片（可多选，最多 50 张）">
+  <div class="tool-bar"><label class="tool-lbl">目标格式 <select class="tool-fmt"><option value="image/png">PNG</option><option value="image/jpeg" selected>JPEG</option><option value="image/webp">WebP</option></select></label>
+  <label class="tool-lbl">质量 <input class="tool-q" type="range" min="10" max="100" value="92"> <b class="tool-qv">92%</b></label>
+  <label class="tool-lbl">最大宽（0=不改） <input class="tool-w" type="number" min="0" max="8192" value="0" style="width:80px"> px</label>
+  <button class="primary tool-run">开始转换</button><button class="tool-copy">下载结果</button></div>
+  <div class="tool-out" style="background:#fff;text-align:center"><canvas id="cvCanvas" style="max-width:100%;height:auto"></canvas></div>
+  <pre class="tool-out" id="cvInfo" style="max-height:280px"></pre>`;
+  let files=[],results=[];
+  const $f=el.querySelector('.tool-file'),$m=el.querySelector('.tool-fmt'),$q=el.querySelector('.tool-q'),$qv=el.querySelector('.tool-qv'),$w=el.querySelector('.tool-w'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#cvInfo');
+  const cv=el.querySelector('#cvCanvas');
+  const say=function(s){$i.textContent=s};
+  $q.oninput=()=>$qv.textContent=$q.value+'%';
+  $f.onchange=e=>{
+    files=Array.from(e.target.files||[]).slice(0,50);results=[];
+    if(!files.length){say('还没有选择图片');return}
+    var total=files.reduce(function(a,f){return a+f.size},0);
+    say('已选择 '+files.length+' 张（'+(files.length>50?'只取前 50 张，':'')+'合计 '+fmtSize(total)+'）。点「开始转换」逐张处理。');
+  };
+  function decode(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(url);res(im)};im.onerror=function(){URL.revokeObjectURL(url);rej(new Error('无法读取这张图（格式不受支持或文件损坏）'))};im.src=url})}
+  function convertOne(file,mime,quality,maxW){
+    return decode(file).then(function(im){
+      var scale=maxW>0&&im.naturalWidth>maxW?maxW/im.naturalWidth:1;
+      var w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));
+      var c=document.createElement('canvas');c.width=w;c.height=h;
+      var ctx=c.getContext('2d');
+      if(mime!=='image/png'&&mime!=='image/webp'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+      ctx.drawImage(im,0,0,w,h);
+      return new Promise(function(res,rej){c.toBlob(function(b){b?res({blob:b,w:w,h:h}):rej(new Error('浏览器未能编码出 '+mime))},mime,mime==='image/png'?undefined:quality)});
+    });
+  }
+  $r.onclick=async()=>{
+    if(!files.length){toast('先选择图片（可多选）');return}
+    results=[];$r.disabled=true;$d.disabled=true;
+    var mime=$m.value,ext=mime==='image/png'?'png':(mime==='image/webp'?'webp':'jpg');
+    var quality=Math.max(0.1,Math.min(1,Number($q.value)/100||0.92));
+    var maxW=Math.max(0,Number($w.value)||0);
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      say('转换中 '+(i+1)+'/'+files.length+'：'+f.name+' …');
+      try{
+        var out=await convertOne(f,mime,quality,maxW);
+        results.push({name:f.name,outName:String(f.name).replace(/\.[^.]+$/,'')+'.'+ext,before:f.size,after:out.blob.size,blob:out.blob,ok:true,w:out.w,h:out.h});
+        var url=URL.createObjectURL(out.blob),im=new Image();
+        await new Promise(function(res){im.onload=res;im.onerror=res;im.src=url});
+        if(im.naturalWidth){cv.width=im.naturalWidth;cv.height=im.naturalHeight;var ctx=cv.getContext('2d');if(mime!=='image/png'&&mime!=='image/webp'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)}ctx.drawImage(im,0,0)}
+        URL.revokeObjectURL(url);
+      }catch(err){results.push({name:f.name,ok:false,err:(err&&err.message)||String(err)})}
+    }
+    var ok=results.filter(function(r){return r.ok});
+    var lines=['完成 '+ok.length+'/'+results.length+' 张 → '+mime.split('/')[1].toUpperCase()+(mime==='image/png'?'':'（质量 '+$q.value+'%）')+'，最大宽 '+(maxW||'不限'),''];
+    results.forEach(function(r){lines.push((r.ok?'✓ ':'✗ ')+r.name+'  '+(r.ok?(r.w+'×'+r.h+' · '+fmtSize(r.before)+' → '+fmtSize(r.after)):r.err))});
+    lines.push('','下一步：点「下载结果」——单张直接下载，多张打包 ZIP（首次需载入 jszip）。');
+    say(lines.join('\n'));
+    $d.disabled=!ok.length;
+    $r.disabled=false;
+  };
+  $d.onclick=async()=>{
+    var ok=results.filter(function(r){return r.ok});
+    if(!ok.length){toast('先转换');return}
+    try{
+      if(ok.length===1){var a=document.createElement('a');a.href=URL.createObjectURL(ok[0].blob);a.download=ok[0].outName;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);return}
+      say('正在打包 '+ok.length+' 张到 ZIP（首次载入 jszip）…');
+      var JSZip=await loadVendor('vendor/jszip.min.js','JSZip');
+      var zip=new JSZip();ok.forEach(function(r){zip.file(r.outName,r.blob)});
+      var blob=await zip.generateAsync({type:'blob'});
+      var a2=document.createElement('a');a2.href=URL.createObjectURL(blob);a2.download='converted-'+ok.length+'.zip';a2.click();setTimeout(function(){URL.revokeObjectURL(a2.href)},3000);
+      say('已打包 '+ok.length+' 张 · '+fmtSize(blob.size)+'（converted-'+ok.length+'.zip）。');
+    }catch(e){say('✗ 打包失败：'+((e&&e.message)||e)+'。下一步：单张单独下载，或减少文件数。')}
+  };
+}};
+realTools['PDF 合并']={title:'PDF 合并（pdf-lib · 本地）',mount(el){
+  el.innerHTML=`<input type="file" accept="application/pdf" multiple class="tool-files" aria-label="PDF 文件">
+  <div id="pdfList" style="margin-top:8px;font-size:12px;color:#587bac"></div>
+  <div class="tool-bar"><button class="primary tool-run">合并</button><button class="tool-copy">下载</button></div>
+  <div id="pdfInfo" style="margin-top:8px;font-size:11px;color:#587bac"></div>`;
+  let files=[],outBlob=null;
+  const $f=el.querySelector('.tool-files'),$l=el.querySelector('#pdfList'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#pdfInfo');
+  const render=()=>$l.innerHTML=files.length?files.map((f,k)=>`<div>${k+1}. ${esc(f.name)} · ${fmtSize(f.size)}</div>`).join(''):'<div class="empty">选择多个 PDF（按选择顺序合并）</div>';
+  $f.onchange=e=>{files=Array.from(e.target.files||[]).filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));outBlob=null;$i.textContent='';render()};
+  $r.onclick=async()=>{if(files.length<2){toast('至少选 2 个 PDF');return}if(typeof PDFLib==='undefined'){toast('PDF 库未加载');return}
+    try{$i.textContent='合并中...';const {PDFDocument}=PDFLib;const out=await PDFDocument.create();
+      for(const f of files){const src=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}
+      const bytes=await out.save();outBlob=new Blob([bytes],{type:'application/pdf'});
+      $i.textContent=`合并完成：${out.getPageCount()} 页 · ${fmtSize(bytes.length)}`}
+    catch(e){$i.textContent='失败：'+e.message;outBlob=null}};
+  $d.onclick=()=>{if(!outBlob){toast('先合并');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='merged.pdf';a.click();URL.revokeObjectURL(a.href)};
+  render();
+}};
+
+// ---------- 批次 3：Markdown / 正则 / Diff / 图片裁剪 / 屏幕检测 ----------
+realTools['Markdown 编辑器']={title:'Markdown 编辑器（marked · 实时预览 · DOMPurify 消毒）',sample:'# NexTools Markdown\n\n**支持 GFM**：表格、任务列表、围栏代码。\n\n- 无序列表项 1\n- 项 2\n\n> 引用示例\n\n| 名称 | 数量 |\n|---|---:|\n| 工具 | 49 |\n\n```js\nconsole.log("hi")\n```\n',mount(el){
+  el.innerHTML=`<div class="md-split"><textarea class="tool-in md-in" rows="16" placeholder="# 标题&#10;&#10;**粗体**、\`code\`、- 列表、[链接](https://example.com)&#10;&#10;> 引用&#10;&#10;| 列 | 表 |\n|---|---|\n| a  | b  |" aria-label="Markdown 输入"></textarea>
+  <div class="md-out" id="mdOut"></div></div>
+  <div class="tool-bar"><button class="tool-copy">复制 HTML</button><button class="tool-dl">下载 HTML</button></div>`;
+  const $i=el.querySelector('.md-in'),$o=el.querySelector('#mdOut'),$cp=el.querySelector('.tool-copy'),$dl=el.querySelector('.tool-dl');
+  $i.value='# 欢迎使用 NexTools Markdown\n\n**实时预览**：左输入、右渲染。所有 HTML 都经过 DOMPurify 消毒。\n\n- 支持 GFM 表格 / 任务列表 / 删除线\n- 支持代码块围栏 ```\n\n> 引用示例\n';
+  let mdLib=null;
+  const render=()=>{if(!mdLib){$o.textContent='预览库加载中…（marked + DOMPurify，首次约 56 KB）';mdLib=Promise.all([loadVendor('vendor/marked.min.js','marked'),loadVendor('vendor/purify.min.js','DOMPurify')]).catch(e=>{mdLib=null;$o.textContent='✗ '+errText(e);return null});return}
+    Promise.resolve(mdLib).then(pair=>{if(!pair||!pair[0])return;try{const raw=pair[0].parse($i.value,{breaks:true,gfm:true});$o.innerHTML=pair[1].sanitize(raw,{USE_PROFILES:{html:true}})}catch(e){$o.textContent='✗ '+errText(e)}})};
+  $i.oninput=render;render();
+  $cp.onclick=()=>navigator.clipboard.writeText($o.innerHTML).then(()=>toast('已复制 HTML'),()=>toast('复制失败'));
+  $dl.onclick=()=>{const css='body{max-width:820px;margin:2rem auto;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif;padding:0 1rem;line-height:1.65;color:#092b66}pre{background:#f6f8fa;padding:12px;border-radius:8px;overflow:auto}code{background:#f6f8fa;padding:2px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace}a{color:#168cff}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #d9e8ff;padding:6px 10px}blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #8cbcff;background:#f7fbff;color:#456caa;border-radius:0 8px 8px 0}';
+    const blob=new Blob(['<!DOCTYPE html><meta charset=utf-8><title>Markdown export</title><style>',css,'</style>',$o.innerHTML],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='markdown.html';a.click();URL.revokeObjectURL(a.href)};
+}};
+realTools['正则测试']={title:'正则表达式测试（原生 RegExp）',sample:'\\d+',mount(el){
+  el.innerHTML=`<input class="tool-in tool-re" placeholder='例 (\\d+)@(\\w+)\\.com' aria-label="正则">
+  <div class="tool-bar"><label class="tool-lbl">标志 <input class="tool-flag" value="g" placeholder="gim" style="width:60px"></label></div>
+  <textarea class="tool-in" rows="5" placeholder="测试文本" aria-label="测试文本"></textarea>
+  <pre class="tool-out"></pre>`;
+  const $r=el.querySelector('.tool-re'),$f=el.querySelector('.tool-flag'),$t=el.querySelector('.tool-in:not(.tool-re)'),$o=el.querySelector('.tool-out');
+  const run=()=>{const p=$r.value,fl=$f.value||'',tx=$t.value||'';if(!p){$o.textContent='请输入正则';return}
+    try{const re=new RegExp(p,fl);
+      if(!re.global&&!fl.includes('g')){/* 非全局也用 matchAll 需 g，自动补 */re.lastIndex=0;const re2=new RegExp(p,fl.includes('g')?fl:fl+'g');return doMatch(re2,tx)}
+      return doMatch(re,tx);
+    }catch(e){$o.textContent='✗ '+errText(e)}};
+  const doMatch=(re,tx)=>{const m=[...tx.matchAll(re)].slice(0,60);if(!tx){$o.textContent='(空文本)';return}
+    if(!m.length){$o.textContent='无匹配';return}
+    let out=`共 ${m.length} 处匹配\n\n`;m.forEach((x,i)=>out+=`[${i+1}] 位置 ${x.index} · "${x[0]}"${x.length>1?'\n    组: '+x.slice(1).map(y=>y===undefined?'∅':JSON.stringify(y)).join(', '):''}\n`);
+    $o.textContent=out};
+  $r.oninput=run;$f.oninput=run;$t.oninput=run;
+}};
+realTools['文本 Diff']={title:'文本 / 代码 Diff（jsdiff · 按字 / 词 / 行）',mount(el){
+  el.innerHTML=`<div class="md-split"><textarea class="tool-in a" rows="12" placeholder="原文（旧）" aria-label="原文"></textarea>
+  <textarea class="tool-in b" rows="12" placeholder="新文（新）" aria-label="新文"></textarea></div>
+  <div class="tool-bar"><label class="tool-lbl">粒度 <select class="tool-gr"><option value="char" selected>按字</option><option value="word">按词</option><option value="line">按行</option></select></label>
+  <button class="primary tool-run">对比</button></div>
+  <pre class="tool-out"></pre>`;
+  const $a=el.querySelector('.a'),$b=el.querySelector('.b'),$g=el.querySelector('.tool-gr'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out');
+  $r.onclick=async()=>{let D=null;try{D=await loadVendor('vendor/diff.min.js','Diff')}catch(e){$o.textContent='✗ '+errText(e);return}
+    const g=$g.value;const fn=g==='word'?D.diffWordsWithSpace:g==='char'?D.diffChars:D.diffLines;
+    const parts=fn($a.value,$b.value);
+    const add=parts.filter(p=>p.added).length,rm=parts.filter(p=>p.removed).length;
+    $o.textContent=parts.map(p=>p.added?'+'+p.value:p.removed?'-'+p.value:' '+p.value).join('').replace(/\n(?=[^\n])/g,'\n')+'\n\n摘要：+'+add+' 段新增 · -'+rm+' 段删除';};
+}};
+realTools['图片裁剪']={title:'图片裁剪（Canvas · 数值输入）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" class="tool-file" aria-label="输入图片">
+  <div class="tool-bar"><label class="tool-lbl">X <input class="cx" type="number" value="0" min="0" style="width:70px"></label>
+  <label class="tool-lbl">Y <input class="cy" type="number" value="0" min="0" style="width:70px"></label>
+  <label class="tool-lbl">宽 <input class="cw" type="number" value="200" min="1" style="width:80px"></label>
+  <label class="tool-lbl">高 <input class="ch" type="number" value="200" min="1" style="width:80px"></label>
+  <button class="primary tool-run">裁剪</button><button class="tool-copy">下载 PNG</button></div>
+  <div class="tool-out" style="background:#fff"><canvas id="cropCanvas" style="max-width:100%;height:auto"></canvas></div>
+  <div id="cropInfo" style="margin-top:8px;font-size:11px;color:#587bac"></div>`;
+  let img=null;
+  const $f=el.querySelector('.tool-file'),$x=el.querySelector('.cx'),$y=el.querySelector('.cy'),$w=el.querySelector('.cw'),$h=el.querySelector('.ch'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#cropInfo');
+  const cv=el.querySelector('#cropCanvas');
+  $f.onchange=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);img=new Image();img.onload=()=>{$i.textContent=`原图 ${img.naturalWidth}×${img.naturalHeight}`;$x.max=img.naturalWidth;$y.max=img.naturalHeight;URL.revokeObjectURL(url)};img.onerror=()=>{$i.textContent='无法读取';URL.revokeObjectURL(url)};img.src=url};
+  $r.onclick=()=>{if(!img){toast('先选图片');return}const x=+$x.value,y=+$y.value,w=+$w.value,h=+$h.value;if(w<=0||h<=0){toast('宽高必须为正');return}cv.width=w;cv.height=h;const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,x,y,w,h,0,0,w,h);$i.textContent=`已裁剪 ${w}×${h} @ (${x},${y})`};
+  $d.onclick=()=>{if(!cv.width){toast('先裁剪');return}cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='crop.png';a.click();URL.revokeObjectURL(a.href)},'image/png')};
+}};
+realTools['屏幕尺寸检测']={title:'屏幕 / 视口 / DPR / 媒体查询',mount(el){
+  el.innerHTML=`<pre class="tool-out"></pre><div class="tool-bar"><button class="tool-copy">复制结果</button><span style="font-size:11px;color:#587bac">窗口变化时自动刷新</span></div>`;
+  const $o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const bps=['<640 (xs)','sm 640+','md 768+','lg 1024+','xl 1280+','2xl 1536+'];
+  const bpv=[639,640,768,1024,1280,1536];
+  const dump=()=>{const s=window.screen,v=window.visualViewport;const lines=[];
+    lines.push('屏幕');lines.push(`  screen 尺寸         : ${s.width}×${s.height}`);
+    lines.push(`  screen avail        : ${s.availWidth}×${s.availHeight}`);
+    lines.push(`  colorDepth          : ${s.colorDepth}-bit`);
+    lines.push(`  orientation         : ${s.orientation?.type||'(不支持)'}`);
+    lines.push('');lines.push('窗口');
+    lines.push(`  devicePixelRatio    : ${window.devicePixelRatio}`);
+    lines.push(`  inner  W×H          : ${window.innerWidth}×${window.innerHeight}`);
+    lines.push(`  outer  W×H          : ${window.outerWidth}×${window.outerHeight}`);
+    lines.push(`  visualViewport      : ${v?`${v.width.toFixed(0)}×${v.height.toFixed(0)} @ (${v.offsetLeft},${v.offsetTop}) scale ${v.scale.toFixed(2)}`:'(不支持)'}`);
+    lines.push('');lines.push('断点 matchMedia');
+    bps.forEach((n,i)=>lines.push(`  ${n.padEnd(15)} : ${matchMedia(i===0?`(max-width: ${bpv[i]}px)`:`(min-width: ${bpv[i]}px)`).matches}`));
+    lines.push('');lines.push('偏好');
+    lines.push(`  prefers-color-scheme   : ${matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}`);
+    lines.push(`  prefers-reduced-motion : ${matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'no-preference'}`);
+    lines.push(`  prefers-contrast       : ${matchMedia('(prefers-contrast: more)').matches?'more':'normal'}`);
+    $o.textContent=lines.join('\n')};
+  dump();
+  window.addEventListener('resize',dump);
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+
+// ---------- 批次 4：UUID / CSV / 短 ID ----------
+realTools['UUID 生成器']={title:'UUID 生成（v4 / v7 · 原生 crypto）',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">数量 <input class="tool-n" type="number" value="5" min="1" max="200" style="width:70px"></label>
+  <label class="tool-lbl">版本 <select class="tool-fmt"><option value="4">v4 随机</option><option value="7">v7 时间排序</option></select></label>
+  <label class="tool-lbl"><input class="tool-hy" type="checkbox" checked> 带连字符</label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $n=el.querySelector('.tool-n'),$f=el.querySelector('.tool-fmt'),$h=el.querySelector('.tool-hy'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$cp=el.querySelector('.tool-copy');
+  const v7=()=>{const b=crypto.getRandomValues(new Uint8Array(16));const t=BigInt(Date.now());for(let i=0;i<6;i++)b[i]=Number((t >> BigInt(40-i*8)) & BigInt(0xff));b[6]=(b[6]&0x0f)|0x70;b[8]=(b[8]&0x3f)|0x80;return [...b].map(x=>x.toString(16).padStart(2,'0'))};
+  $r.onclick=()=>{const N=Math.min(200,Math.max(1,Number($n.value)));const f=$f.value;const arr=[];
+    for(let i=0;i<N;i++){let s;if(f==='4'){s=crypto.randomUUID();if(!$h.checked)s=s.replace(/-/g,'')}else{const bytes=v7();const h=bytes.join('');s=$h.checked?`${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`:h}arr.push(s)}
+    $o.textContent=arr.join('\n')};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['CSV 工具']={title:'CSV ↔ JSON / 二维数组（原生解析）',sample:'name,role,city\nAlice,Engineer,Beijing\nBob,PM,Shanghai',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="8" placeholder='粘贴 CSV 或 JSON 数组' aria-label="输入"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">模式 <select class="tool-mode"><option value="to">CSV → JSON</option><option value="from">JSON → CSV</option></select></label>
+  <label class="tool-lbl">分隔符 <input class="tool-sep" value="," maxlength="1" style="width:40px"></label>
+  <label class="tool-lbl"><input class="tool-hdr" type="checkbox" checked> 首行作表头（→ 对象数组）</label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$m=el.querySelector('.tool-mode'),$s=el.querySelector('.tool-sep'),$h=el.querySelector('.tool-hdr'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const parseCSV=(text,sep)=>{const rows=[];let cur='';let inQ=false;let row=[];for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(inQ&&text[i+1]==='"'){cur+='"';i++}else inQ=!inQ;continue}if(c===sep&&!inQ){row.push(cur);cur='';continue}if((c==='\n'||c==='\r')&&!inQ){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur='';continue}cur+=c}if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows};
+  const esc=(v,sep)=>{const s=String(v??'');return (s.includes(sep)||s.includes('"')||/[\r\n]/.test(s))?'""'+s.replace(/"/g,'""').slice(0,0)+'"'+s.replace(/"/g,'""')+'"':s};
+  $r.onclick=()=>{const sep=$s.value||',';try{if($m.value==='to'){const raw=parseCSV($i.value,sep).filter(r=>r.length>1||r[0]!=='');if($h.checked){const head=raw[0];const out=raw.slice(1).map(r=>Object.fromEntries(head.map((h,k)=>[h.trim(),r[k]??''])));$o.textContent=JSON.stringify(out,null,2)+'\n\n('+out.length+' 行对象)'}else $o.textContent=JSON.stringify(raw,null,2)+'\n\n('+raw.length+' 行数组)'}else{const v=JSON.parse($i.value);if(!Array.isArray(v))throw new Error('顶层需要数组');const isObj=v.length&&typeof v[0]==='object'&&!Array.isArray(v[0]);if(isObj){const keys=[...new Set(v.flatMap(o=>Object.keys(o)))];$o.textContent=keys.join(sep)+'\n'+v.map(o=>keys.map(k=>esc(o[k],sep)).join(sep)).join('\n')}else $o.textContent=v.map(r=>Array.isArray(r)?r.map(x=>esc(x,sep)).join(sep):esc(r,sep)).join('\n')}}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['短 ID 生成']={title:'短 ID 生成（Nanoid 风格 · crypto 随机）',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">长度 <input class="tool-len" type="number" value="21" min="6" max="64" style="width:70px"></label>
+  <label class="tool-lbl">数量 <input class="tool-n" type="number" value="5" min="1" max="200" style="width:70px"></label>
+  <label class="tool-lbl">字符集 <select class="tool-al"><option value="A">A–Z a–z 0–9 _ -</option><option value="B">A–Z a–z 0–9</option><option value="D">0–9</option><option value="H">a–f 0–9</option></select></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $l=el.querySelector('.tool-len'),$n=el.querySelector('.tool-n'),$a=el.querySelector('.tool-al'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const sets={A:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-',B:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',D:'0123456789',H:'0123456789abcdef'};
+  $r.onclick=async()=>{const L=Math.min(64,Math.max(6,Number($l.value)));const N=Math.min(200,Math.max(1,Number($n.value)));const s=sets[$a.value]||sets.A;
+    try{const NexIds=await loadVendor('vendor/nex-ids.js','NexIds');const gen=NexIds.customAlphabet(s,L);const OUT=[];for(let k=0;k<N;k++)OUT.push(gen());$o.textContent=OUT.join('\n')}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+
+// ---------- openTool 分派 ----------
+realTools['Base32 编码']={title:'Base32 编解码（RFC 4648）',sample:'hello',mount(el){
+  const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  el.innerHTML=`<textarea class="tool-in" rows="6" aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="b3-md"><option value="enc" selected>→ Base32</option><option value="dec">Base32 →</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$m=el.querySelector('.b3-md'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const enc=bytes=>{let bits='';for(const b of bytes)bits+=b.toString(2).padStart(8,'0');let out='';for(let i=0;i<bits.length;i+=5){const c=bits.slice(i,i+5).padEnd(5,'0');out+=A[parseInt(c,2)]}while(out.length%8)out+='=';return out};
+  const dec=s=>{s=s.replace(/=+$/,'').toUpperCase();let bits='';for(const c of s){const i=A.indexOf(c);if(i<0)throw new Error('非法字符: '+c);bits+=i.toString(2).padStart(5,'0')}const bytes=new Uint8Array(Math.floor(bits.length/8));for(let i=0;i<bytes.length;i++)bytes[i]=parseInt(bits.slice(i*8,i*8+8),2);return bytes};
+  $r.onclick=()=>{try{if($m.value==='enc')$o.textContent=enc(new TextEncoder().encode($i.value));else $o.textContent=new TextDecoder().decode(dec($i.value))}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['ROT13 凯撒']={title:'ROT13 / 凯撒密码（字母位移）',sample:'Hello World — NexTools 2026',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="6" aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">位移 <input class="kz-n" type="number" value="13" min="1" max="25" style="width:60px"></label>
+  <label class="tool-lbl"><input class="kz-dg" type="checkbox"> 数字也位移</label>
+  <button class="primary tool-run">加密 / 解密</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$n=el.querySelector('.kz-n'),$d=el.querySelector('.kz-dg'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=()=>{const k=(Number($n.value)||13)%26;let out=$i.value.replace(/[a-zA-Z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+k)%26+b)});
+    if($d.checked)out=out.replace(/[0-9]/g,c=>String((Number(c)+Number($n.value))%10));$o.textContent=out};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['摩斯电码']={title:'摩斯电码 ↔ 文本',sample:'SOS — NexTools',mount(el){
+  const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.','.':'.-.-.-',',':'--..--','?':'..--..',"'":'.----.','!':'-.-.--','/':'-..-.','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.-','-':'----..','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.'};
+  const R={};for(const k in M)R[M[k]]=k;
+  el.innerHTML=`<textarea class="tool-in" rows="6" aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="ms-md"><option value="to" selected>文本 → 摩斯</option><option value="from">摩斯 → 文本</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$m=el.querySelector('.ms-md'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=()=>{if($m.value==='to')$o.textContent=$i.value.toUpperCase().split('').map(c=>c===' '?'/':M[c]||c).join(' ').replace(/\s+/g,' ').trim();
+    else $o.textContent=$i.value.trim().split(/\s+/).map(t=>t==='/'?' ':(R[t]||t)).join('').replace(/\s+/g,' ').trim()};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['MD 表格生成']={title:'CSV / JSON → Markdown 表格',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="8" placeholder='粘贴 CSV 或 JSON 数组&#10;name,role&#10;Alice,Dev' aria-label="输入"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">对齐 <select class="mt-al"><option value="l" selected>左</option><option value="c">居中</option><option value="r">右</option></select></label>
+  <label class="tool-lbl">分隔 <input class="mt-sp" value="," maxlength="1" style="width:40px"></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>
+  <div class="md-out" style="margin-top:12px"></div>`;
+  const $i=el.querySelector('.tool-in'),$a=el.querySelector('.mt-al'),$s=el.querySelector('.mt-sp'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$pv=el.querySelector('.md-out'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=()=>{const sep=$s.value||',';const raw=$i.value.trim();if(!raw){$o.textContent='';$pv.innerHTML='';return}let rows;
+    try{const j=JSON.parse(raw);if(!Array.isArray(j))throw 0;rows=j.map(r=>Array.isArray(r)?r.map(c=>String(c??'')):Object.values(r))}catch(e){rows=raw.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(sep).map(c=>c.trim()))}
+    if(rows.length<2){$o.textContent='需要表头 + 至少一行';$pv.innerHTML='';return}
+    const head=rows[0],body=rows.slice(1);const w=head.map((h,i)=>Math.max(String(h).length,...body.map(r=>String(r[i]??'').length)),$i);
+    const al=$a.value==='c'?[':---:',' :-: ',':-:']:$a.value==='r'?['---:','---: ',' ---:']:[':--- ','--- ',' --- '];
+    const line=r=>'| '+r.map((c,i)=>String(c??'').padEnd(w[i])).join(' | ')+' |';
+    $o.textContent=line(head)+'\n|'+head.map((_,i)=>al[i]).join('|')+'|\n'+body.map(line).join('\n');
+    $pv.innerHTML='<table><thead><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+head.map((_,k)=>`<td>${esc(r[k]||'')}</td>`).join('')+'</tr>').join('')+'</tbody></table>'};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+
+// ---------- 视频复用 ----------
+
+// ---------- 批次 9 mount ----------
+realTools['JSON Schema']={title:'从示例 JSON 反推 Schema',sample:'{"id":1,"name":"NexTools","active":true,"tags":["dev","tools"],"createdAt":"2025-01-01","homepage":"https://nextools.app"}',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="10" placeholder='{"id":1,"name":"nex","tags":["a"],"active":true}' aria-label="JSON"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方言 <select class="js-dt"><option value="draft" selected>Draft 2020-12</option><option value="openapi">OpenAPI 3</option></select></label>
+  <button class="primary tool-run">生成 Schema</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$d=el.querySelector('.js-dt'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const infer=v=>{if(v===null)return{type:'null'};
+    if(Array.isArray(v)){if(!v.length)return{type:'array',items:{}};const subs=v.map(infer);const k=JSON.stringify(subs[0]);const allSame=subs.every(s=>JSON.stringify(s)===k);return{type:'array',items:allSame?subs[0]:{oneOf:subs}}}
+    if(typeof v==='object'){const props={};for(const k in v)props[k]=infer(v[k]);return{type:'object',properties:props,required:Object.keys(v),additionalProperties:false}}
+    if(typeof v==='string'){if(/^\d{4}-\d{2}-\d{2}T/.test(v))return{type:'string',format:'date-time'};if(/^\d{4}-\d{2}-\d{2}$/.test(v))return{type:'string',format:'date'};if(/^https?:\/\//.test(v))return{type:'string',format:'uri'};return{type:'string'}}
+    if(typeof v==='number')return{type:Number.isInteger(v)?'integer':'number'};
+    if(typeof v==='boolean')return{type:'boolean'};return{}};
+  $r.onclick=()=>{try{const v=JSON.parse($i.value);const s=infer(v);
+    if($d.value==='draft')s.$schema='https://json-schema.org/draft/2020-12/schema';else delete s.additionalProperties;
+    $o.textContent=JSON.stringify(s,null,2)}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['HTML 实体']={title:'HTML 实体编码 / 解码（原生）',sample:'<p>Hello &amp; "world"</p>\n<a href="https://example.com?x=1&y=2">link</a>',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="6" aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="ht-md"><option value="enc" selected>字符 → 实体</option><option value="dec">实体 → 字符</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$m=el.querySelector('.ht-md'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const map={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;','/':'&#47;'};
+  $r.onclick=()=>{try{if($m.value==='enc')$o.textContent=String($i.value).replace(/[&<>"'`/]/g,c=>map[c]);else{const t=document.createElement('textarea');t.innerHTML=$i.value;$o.textContent=t.value}}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['JSON ↔ XML']={title:'JSON ↔ XML 互转',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="10" placeholder='输入 JSON 或 XML' aria-label="输入"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="jx-md"><option value="to" selected>JSON → XML</option><option value="from">XML → JSON</option></select></label>
+  <label class="tool-lbl">根 <input class="jx-rt" value="root" style="width:80px"></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$m=el.querySelector('.jx-md'),$rt=el.querySelector('.jx-rt'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const esc2=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const j2x=(v,k)=>{if(v===null||v===undefined)return `<${k}/>`;
+    if(Array.isArray(v))return v.map(x=>j2x(x,'item')).join('\n');
+    if(typeof v==='object'){const attrs=Object.entries(v).filter(([kk])=>kk.startsWith('@')).map(([kk,vv])=>` ${kk.slice(1)}="${esc2(vv)}"`).join('');const text=v['#text']?esc2(v['#text']):'';const inner=Object.entries(v).filter(([kk])=>!kk.startsWith('@')&&kk!=='#text').map(([kk,vv])=>j2x(vv,kk)).join('\n');const content=inner||text;return content?`<${k}${attrs}>${inner.includes('\n')?'\n'+inner+'\n':' '+content} </${k}>`:`<${k}${attrs}/>`}
+    return `<${k}>${esc2(v)}</${k}>`};
+  const x2j=node=>{if(!node)return null;const attrs={};for(const at of node.attributes)attrs['@'+at.name]=at.value;
+    const kids=[...node.children];if(!kids.length){const t=node.textContent.trim();return Object.keys(attrs).length?Object.assign({},attrs,t?{'#text':t}:{}):t}
+    const o=Object.assign({},attrs);kids.forEach(c=>{const v=x2j(c);if(o[c.nodeName]){if(!Array.isArray(o[c.nodeName]))o[c.nodeName]=[o[c.nodeName]];o[c.nodeName].push(v)}else o[c.nodeName]=v});return o};
+  $r.onclick=()=>{try{if($m.value==='to'){const j=JSON.parse($i.value);const rt=$rt.value||'root';$o.textContent='<?xml version="1.0" encoding="UTF-8"?>\n'+(Array.isArray(j)?`<${rt}>\n${j.map(x=>j2x(x,'item')).join('\n')}\n</${rt}>`:j2x(j,rt))}
+    else{const doc=new DOMParser().parseFromString($i.value,'application/xml');const err=doc.querySelector('parsererror');if(err)throw new Error('XML 错误：'+err.textContent.slice(0,120));$o.textContent=JSON.stringify(x2j(doc.documentElement),null,2)}}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+
+// ---------- 分派 ----------
+realTools['图片加水印']={title:'图片加水印（Canvas · 文字 / 平铺）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">文字 <input class="wm-txt" value="NexTools" style="width:180px"></label>
+  <label class="tool-lbl">字号 <input class="wm-fs" type="number" value="48" min="8" max="200" style="width:70px"></label>
+  <label class="tool-lbl">透明度 <input class="wm-op" type="range" min="10" max="100" value="60"> <b class="wm-opv">60%</b></label>
+  <label class="tool-lbl">颜色 <input class="wm-cl" type="color" value="#ffffff"></label>
+  <label class="tool-lbl">位置 <select class="wm-pz"><option value="br" selected>右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option><option value="c">居中</option><option value="tile">平铺 -30°</option></select></label>
+  <button class="primary tool-run">应用</button><button class="tool-copy">下载 PNG</button></div>
+  <div class="tool-out" style="background:#fff"><canvas id="wm2Canvas" style="max-width:100%;height:auto"></canvas></div>
+  <div id="wm2Info" style="font-size:11px;color:#587bac;margin-top:8px"></div>`;
+  let img=null;
+  const $f=el.querySelector('.tool-file'),$t=el.querySelector('.wm-txt'),$fs=el.querySelector('.wm-fs'),$o=el.querySelector('.wm-op'),$ov=el.querySelector('.wm-opv'),$c=el.querySelector('.wm-cl'),$p=el.querySelector('.wm-pz'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#wm2Info');
+  const cv=el.querySelector('#wm2Canvas');
+  $o.oninput=()=>$ov.textContent=$o.value+'%';
+  $f.onchange=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);img=new Image();img.onload=()=>{$i.textContent=`已载入 ${img.naturalWidth}×${img.naturalHeight}`;cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url)};img.src=url};
+  $r.onclick=()=>{if(!img){toast('先选图片');return}const ctx=cv.getContext('2d');ctx.drawImage(img,0,0);const text=$t.value||'水印';const fs=Number($fs.value);const op=Number($o.value)/100;ctx.font=`${fs}px Inter, system-ui, "PingFang SC", sans-serif`;ctx.fillStyle=$c.value;ctx.globalAlpha=op;ctx.textBaseline='top';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=Math.max(2,fs/12);const tw=ctx.measureText(text).width,pad=Math.max(20,fs/2);
+    if($p.value==='tile'){ctx.textBaseline='middle';for(let y=-cv.height;y<cv.height*2;y+=fs*2.5){for(let x=-cv.width;x<cv.width*2;x+=tw+fs*2){ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/6);ctx.fillText(text,0,0);ctx.restore()}}}
+    else{let x,y;const H=cv.height,W=cv.width;switch($p.value){case 'br':x=W-tw-pad;y=H-fs-pad;break;case 'bl':x=pad;y=H-fs-pad;break;case 'tr':x=W-tw-pad;y=pad;break;case 'tl':x=pad;y=pad;break;default:x=(W-tw)/2;y=(H-fs)/2}ctx.fillText(text,x,y)}
+    ctx.globalAlpha=1;ctx.shadowBlur=0;$i.textContent=`已应用水印（${$p.value}）`};
+  $d.onclick=()=>{if(!cv.width){toast('先应用');return}cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='watermarked.png';a.click();URL.revokeObjectURL(a.href)},'image/png')};
+}};
+realTools['Lorem Ipsum']={title:'Lorem Ipsum 占位文本',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">数量 <input class="li-n" type="number" value="3" min="1" max="50" style="width:70px"></label>
+  <label class="tool-lbl">单位 <select class="li-u"><option value="p" selected>段落</option><option value="s">句子</option><option value="w">词</option></select></label>
+  <label class="tool-lbl"><input class="li-c" type="checkbox" checked> Cicero 古典开头</label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const W='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+  const $n=el.querySelector('.li-n'),$u=el.querySelector('.li-u'),$c=el.querySelector('.li-c'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  const pick=()=>W[Math.floor(Math.random()*W.length)];
+  const sentence=()=>{const n=8+Math.floor(Math.random()*12);const arr=[];for(let i=0;i<n;i++)arr.push(pick());const s=arr.join(' ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'};
+  $r.onclick=()=>{const N=Math.min(50,Math.max(1,Number($n.value)));const u=$u.value;
+    if(u==='w'){const a=[];for(let i=0;i<N;i++)a.push(pick());$o.textContent=a.join(' ')}
+    else if(u==='s'){const a=[];for(let i=0;i<N;i++)a.push(sentence());$o.textContent=a.join(' ')}
+    else{const ps=[];for(let i=0;i<N;i++){const sn=3+Math.floor(Math.random()*5);const arr=[];for(let k=0;k<sn;k++)arr.push(sentence());ps.push(arr.join(' '))}if($c.checked)ps[0]='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '+ps[0];$o.textContent=ps.join('\n\n')}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+  $r.onclick();
+}};
+realTools['颜色对比度']={title:'颜色对比度（WCAG 2.1 AA / AAA）',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">前景 <input class="wc-fg" type="color" value="#092b66"></label>
+  <label class="tool-lbl">背景 <input class="wc-bg" type="color" value="#ffffff"></label>
+  <label class="tool-lbl">字号档 <select class="wc-sz"><option value="normal" selected>正文</option><option value="large">大号（≥18pt / 14pt 粗）</option></select></label></div>
+  <div id="wcDemo" style="margin-top:12px;padding:18px;border-radius:12px;border:1px solid #d9e8ff;font-size:16px">示例文本 Example 你好 Aa 123</div>
+  <pre class="tool-out"></pre>`;
+  const $f=el.querySelector('.wc-fg'),$b=el.querySelector('.wc-bg'),$s=el.querySelector('.wc-sz'),$d=el.querySelector('#wcDemo'),$o=el.querySelector('.tool-out');
+  const lin=c=>{c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)};
+  const L=(r,g,b)=>0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
+  const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
+  const upd=()=>{const [fr,fg,fb]=hex($f.value),[br,bg,bb]=hex($b.value);const l1=L(fr,fg,fb),l2=L(br,bg,bb);const cr=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+    $d.style.color=$f.value;$d.style.background=$b.value;
+    const large=$s.value==='large';const passAA=large?3:4.5,passAAA=large?4.5:7;
+    const row=(min,name)=>`${cr>=min?'✓':'✗'} ${name.padEnd(16)} 需要 ${min.toFixed(2)} · 实际 ${cr.toFixed(2)}`;
+    $o.textContent=`对比度 = ${cr.toFixed(3)} : 1\n\n`+row(3,'AA 大字')+`\n`+row(4.5,'AA 正文')+`\n`+row(4.5,'AAA 大字')+`\n`+row(7,'AAA 正文')+`\n\n按当前字号档（${large?'大号':'正文'}）：${cr>=passAA?'✓ 通过 AA':'✗ 未达 AA'}${cr>=passAAA?' · ✓ 通过 AAA':''}`};
+  $f.oninput=upd;$b.oninput=upd;$s.onchange=upd;upd();
+}};
+
+// ---------- 分派 ----------
+realTools['JWT 解码']={title:'JWT 解码（原生 · 不验签）',sample:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJuZXh0b29scyIsIm5hbWUiOiJEZW1vIiwiZXhwIjo0MTAyNDQ0ODAwfQ.signature',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="4" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." aria-label="JWT"></textarea>
+  <div class="tool-bar"><button class="primary tool-run">解码</button><button class="tool-copy">复制 payload</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run'),$cp=el.querySelector('.tool-copy');
+  const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';try{const b=atob(s);const u=Uint8Array.from(b,c=>c.charCodeAt(0));return new TextDecoder().decode(u)}catch(e){return atob(s)}};
+  $r.onclick=()=>{const t=$i.value.trim();if(!t){$o.textContent='请粘贴 JWT';return}const p=t.split('.');if(p.length<2){$o.textContent='✗ 格式错误：需要 header.payload[.signature]';return}
+    try{const h=JSON.parse(b64u(p[0])),b=JSON.parse(b64u(p[1]));
+      const exp=b.exp?new Date(b.exp*1000):null, iat=b.iat?new Date(b.iat*1000):null, nbf=b.nbf?new Date(b.nbf*1000):null;
+      let out='Header:\n'+JSON.stringify(h,null,2)+'\n\nPayload:\n'+JSON.stringify(b,null,2);
+      if(exp)out+=`\n\nexp → ${exp.toLocaleString()} ${exp<new Date()?'(已过期)':'(有效)'}`;
+      if(iat)out+=`\niat → ${iat.toLocaleString()}`;
+      if(nbf)out+=`\nnbf → ${nbf.toLocaleString()}`;
+      out+='\n\n(注：本工具只解析结构，不验证签名)';$o.textContent=out}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['URL 解析']={title:'URL 解析（原生 URL API）',sample:'https://user:pass@example.com:8443/api/v1/tools?page=2&sort=name#frag',mount(el){
+  el.innerHTML=`<input class="tool-in" placeholder="https://user:pass@example.com:8080/path?a=1&b=2#frag" aria-label="URL">
+  <div class="tool-bar"><button class="primary tool-run">解析</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$o=el.querySelector('.tool-out'),$r=el.querySelector('.tool-run');
+  $r.onclick=()=>{try{const u=new URL($i.value.trim());const o={protocol:u.protocol,host:u.host,hostname:u.hostname,port:u.port||'(默认)',pathname:u.pathname,hash:u.hash||'(无)',search:u.search||'(无)',username:u.username||'(无)',password:u.password?'(已隐藏)':'(无)'};
+    const q={};u.searchParams.forEach((v,k)=>{(q[k]??=[]).push(v)});
+    $o.textContent='URL 各段：\n'+Object.entries(o).map(([k,v])=>`${k.padEnd(10)}: ${v}`).join('\n')+'\n\n查询参数：\n'+(Object.keys(q).length?JSON.stringify(q,null,2):'(无)')}catch(e){$o.textContent='✗ '+errText(e)}};
+  $i.onkeydown=e=>{if(e.key==='Enter')$r.onclick()};
+}};
+realTools['图片转 Base64']={title:'图片 → Base64 / DataURI',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl"><input class="tool-da" type="checkbox" checked> 加 data:image/...;base64, 前缀</label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>
+  <div id="pvWrap" style="margin-top:8px"><img id="pv" style="max-width:220px;border:1px solid #d9e8ff;border-radius:8px;display:none"></div>`;
+  const $f=el.querySelector('.tool-file'),$d=el.querySelector('.tool-da'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy'),$p=el.querySelector('#pv');
+  $r.onclick=()=>{const file=$f.files[0];if(!file){toast('先选图片');return}const rd=new FileReader();rd.onload=()=>{const d=String(rd.result);$o.textContent=$d.checked?d:d.split(',')[1];$p.src=d;$p.style.display='block'};rd.readAsDataURL(file)};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['Slug 生成']={title:'Slug 生成（URL 友好串）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="3" placeholder="输入标题：Hello 世界 v2！" aria-label="文本"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">分隔符 <select class="tool-sep"><option value="-" selected>-</option><option value="_">_</option><option value="">空</option></select></label>
+  <label class="tool-lbl"><input class="tool-lc" type="checkbox" checked> 小写</label>
+  <label class="tool-lbl"><input class="tool-kz" type="checkbox"> 保留中文（默认转 hex）</label>
+  <button class="primary tool-run">生成</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.tool-sep'),$lc=el.querySelector('.tool-lc'),$kz=el.querySelector('.tool-kz'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out');
+  $r.onclick=()=>{let s=$i.value;s=s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+    s=s.replace(/[一-鿿]+/g,m=>{if($kz.checked)return m;return [...m].map(c=>c.codePointAt(0).toString(16)).join('-')});
+    s=s.replace(/[^a-zA-Z0-9一-鿿]+/g,$s.value||'');
+    s=s.replace(new RegExp(`[${$s.value||''}]+`,'g'),$s.value||'');
+    if($s.value)s=s.replace(new RegExp(`^\\${$s.value}+|\\${$s.value}+$`,'g'),'');
+    if($lc.checked)s=s.toLowerCase();
+    $o.textContent=s||'(空)'};
+  $i.oninput=$r.onclick;$s.onchange=$lc.onchange=$kz.onchange=$r.onclick;$r.onclick();
+}};
+realTools['条形码生成']={title:'条形码（JsBarcode · CODE128 / EAN / UPC）',mount(el){
+  el.innerHTML=`<input class="tool-in" placeholder="输入内容，如 NexTools-2026" aria-label="内容">
+  <div class="tool-bar"><label class="tool-lbl">格式 <select class="tool-fmt"><option>CODE128</option><option>ean13</option><option>ean8</option><option>upc</option><option>code39</option><option>codabar</option><option>MSI</option></select></label>
+  <label class="tool-lbl">宽 <input class="tool-w" type="number" value="2" min="1" max="5" style="width:60px"></label>
+  <label class="tool-lbl">高 <input class="tool-h" type="number" value="80" min="20" max="300" style="width:70px"></label>
+  <label class="tool-lbl"><input class="tool-dv" type="checkbox" checked> 显示文字</label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">下载 SVG</button></div>
+  <div class="tool-out" style="text-align:center;background:#fff;padding:20px"><svg id="bcSvg"></svg></div>`;
+  const $i=el.querySelector('.tool-in'),$f=el.querySelector('.tool-fmt'),$w=el.querySelector('.tool-w'),$h=el.querySelector('.tool-h'),$v=el.querySelector('.tool-dv'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy');
+  const svg=el.querySelector('#bcSvg');
+  $r.onclick=async()=>{const val=$i.value.trim();if(!val){toast('请输入内容');return}
+    let lib=null;try{lib=await loadVendor('vendor/jsbarcode.min.js','JsBarcode')}catch(e){toast('✗ '+errText(e));return}
+    try{lib(svg,val,{format:$f.value,width:Number($w.value),height:Number($h.value),displayValue:$v.checked,margin:10,fontSize:16})}catch(e){toast('✗ 生成失败：'+errText(e))}};
+  $d.onclick=()=>{if(!svg.childNodes.length){toast('先生成');return}const s=new XMLSerializer().serializeToString(svg);const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>'+s],{type:'image/svg+xml;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barcode.svg';a.click();URL.revokeObjectURL(a.href)};
+}};
+
+// ---------- 分派 ----------
+realTools['EXIF 查看']={title:'EXIF 元数据读取（exifr · 本地）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl"><input class="tool-gsp" type="checkbox" checked> 经纬度</label>
+  <label class="tool-lbl">粒度 <select class="tool-gl"><option value="basic">基础</option><option value="all" selected>全部</option></select></label>
+  <button class="primary tool-run">读取</button></div>
+  <pre class="tool-out"></pre>`;
+  const $f=el.querySelector('.tool-file'),$g=el.querySelector('.tool-gsp'),$l=el.querySelector('.tool-gl'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out');
+  $r.onclick=async()=>{const file=$f.files[0];if(!file){toast('先选图片');return}if(typeof exifr==='undefined'){$o.textContent='exifr 库未加载';return}
+    try{$o.textContent='读取中...';let meta;if($l.value==='all'){meta=await exifr.parse(file,{gps:$g.checked})}else{meta=await exifr.gps(file)}
+      if(!meta||Object.keys(meta).length===0){$o.textContent='该文件无 EXIF 元数据（可能非相机原图或已被社交平台剥离）';return}
+      const lines=Object.entries(meta).filter(([,v])=>typeof v!=='object'||v instanceof Date).map(([k,v])=>`${k.padEnd(22)}: ${v instanceof Date?v.toLocaleString():v}`);
+      const objs=Object.entries(meta).filter(([,v])=>v&&typeof v==='object'&&!(v instanceof Date)).map(([k,v])=>`${k}: ${JSON.stringify(v)}`);
+      $o.textContent=`文件：${file.name} · ${(file.size/1024).toFixed(1)} KB\n\n`+lines.join('\n')+(objs.length?'\n\n对象字段：\n'+objs.join('\n'):'')}catch(e){$o.textContent='✗ '+errText(e)}};
+}};
+realTools['HTML 转 Markdown']={title:'HTML → Markdown（turndown）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="10" placeholder='<h1>标题</h1><p>正文 <b>粗</b>、<a href="...">链接</a></p><ul><li>项</li></ul>' aria-label="HTML"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">标题风格 <select class="tool-hs"><option value="atx" selected># ATX</option><option value="setext">Setext</option></select></label>
+  <label class="tool-lbl">列表 <select class="tool-bl"><option value="dash" selected>-</option><option value="asterisk">*</option><option value="plus">+</option></select></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$hs=el.querySelector('.tool-hs'),$bl=el.querySelector('.tool-bl'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=async()=>{let TS=null;try{TS=await loadVendor('vendor/turndown.umd.js','TurndownService')}catch(e){$o.textContent='✗ '+errText(e);return}
+    try{const td=new TS({headingStyle:$hs.value,bulletListStyle:$bl.value,codeBlockStyle:'fenced',hr:'---'});
+      $o.textContent=td.turndown($i.value||'')}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['ZIP 打包']={title:'ZIP 打包 / 浏览（jszip · 本地）',mount(el){
+  el.innerHTML=`<div class="tool-bar"><label class="tool-lbl">模式 <select class="tool-md"><option value="pack" selected>多文件 → ZIP</option><option value="unzip">ZIP → 列表</option></select></label>
+  <label class="tool-lbl">压缩 <select class="tool-lv"><option value="0">仅存储</option><option value="6" selected>DEFLATE 默认</option><option value="9">最高</option></select></label></div>
+  <input type="file" multiple class="tool-file">
+  <div class="tool-bar"><button class="primary tool-run">执行</button><button class="tool-copy">下载 ZIP</button></div>
+  <pre class="tool-out"></pre>`;
+  let outBlob=null;
+  const $md=el.querySelector('.tool-md'),$lv=el.querySelector('.tool-lv'),$f=el.querySelector('.tool-file'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$d=el.querySelector('.tool-copy');
+  $md.onchange=()=>{$f.multiple=$md.value==='pack';$f.accept=$md.value==='unzip'?'.zip,application/zip':'';$o.textContent='';outBlob=null;$f.value=''};
+  $r.onclick=async()=>{const files=Array.from($f.files||[]);if(!files.length){toast('先选文件');return}if(typeof JSZip==='undefined'){$o.textContent='jszip 库未加载';return}
+    try{const zip=new JSZip();if($md.value==='pack'){$o.textContent='打包中...';for(const f of files)zip.file(f.name,f);outBlob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:Number($lv.value)}});$o.textContent=`已打包 ${files.length} 个文件 · ${fmtSize(outBlob.size)} (原 ${fmtSize(files.reduce((a,b)=>a+b.size,0))})`}
+      else{$o.textContent='解析中...';const z=await JSZip.loadAsync(files[0]);const entries=Object.entries(z.files);const total=entries.reduce((a,[,f])=>a+(f.dir?0:(f.uncompressedSize||f._data&&f._data.uncompressedSize||0)),0);
+        $o.textContent=`${files[0].name} · ${entries.length} 项 · 解压共 ${fmtSize(total)}\n\n`+entries.map(([n,f])=>`${f.dir?'📁':'📄'} ${n}${f.dir?'':'  ('+(((f.uncompressedSize||f._data&&f._data.uncompressedSize||0))/1024).toFixed(1)+' KB)'}`).join('\n')}}
+    catch(e){$o.textContent='✗ '+errText(e);outBlob=null}};
+  $d.onclick=()=>{if(!outBlob){toast('先执行');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='bundle.zip';a.click();URL.revokeObjectURL(a.href)};
+}};
+
+// ---------- 分派 ----------
+realTools['音频格式转换']={title:'音频格式转换（Web Audio · WAV 输出）',mount(el){
+  el.innerHTML=`<input type="file" accept="audio/*,video/*" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">采样率 <select class="tool-sr"><option value="auto" selected>保持</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option><option value="22050">22.05 kHz</option><option value="16000">16 kHz</option></select></label>
+  <label class="tool-lbl">声道 <select class="tool-ch"><option value="0" selected>保持</option><option value="1">单声道</option><option value="2">立体声</option></select></label>
+  <button class="primary tool-run">转 WAV</button><button class="tool-copy">下载</button></div>
+  <div id="auInfo" style="font-size:12px;color:#587bac;margin-top:8px"></div>
+  <audio id="auPrev" controls style="width:100%;margin-top:8px;display:none"></audio>`;
+  let outBlob=null;
+  const $f=el.querySelector('.tool-file'),$sr=el.querySelector('.tool-sr'),$ch=el.querySelector('.tool-ch'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#auInfo'),$p=el.querySelector('#auPrev');
+  $f.onchange=async e=>{const file=e.target.files[0];if(!file)return;$i.textContent='解码中...';outBlob=null;try{const ac=new AudioContext();const buf=await ac.decodeAudioData(await file.arrayBuffer());$i.textContent=`${file.name} · ${buf.duration.toFixed(2)}s · ${buf.numberOfChannels}ch · ${buf.sampleRate}Hz`;$p.src=URL.createObjectURL(file);$p.style.display='block';await ac.close()}catch(err){$i.textContent='✗ 无法解码：'+errText(err)}};
+  const encode=(buf,nc,sr)=>{const il=Math.floor(buf.duration*sr);const view=new DataView(new ArrayBuffer(44+il*nc*2));const wr=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i))};
+    wr(0,'RIFF');view.setUint32(4,36+il*nc*2,true);wr(8,'WAVE');wr(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,nc,true);view.setUint32(24,sr,true);view.setUint32(28,sr*nc*2,true);view.setUint16(32,nc*2,true);view.setUint16(34,16,true);wr(36,'data');view.setUint32(40,il*nc*2,true);
+    const chans=[];const ratio=buf.sampleRate/sr;for(let c=0;c<nc;c++){const src=buf.getChannelData(Math.min(c,buf.numberOfChannels-1));const arr=new Float32Array(il);for(let i=0;i<il;i++){const s=Math.min(buf.length-1,Math.floor(i*ratio));arr[i]=src[s]}chans.push(arr)}
+    let o=44;for(let i=0;i<il;i++)for(let c=0;c<nc;c++){const s=Math.max(-1,Math.min(1,chans[c][i]));view.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}return view.buffer};
+  $r.onclick=async()=>{const file=$f.files[0];if(!file){toast('先选音频');return}try{$i.textContent='转换中...';const ac=new AudioContext();const buf=await ac.decodeAudioData(await file.arrayBuffer());const tr=$sr.value==='auto'?buf.sampleRate:Number($sr.value);const nc=$ch.value==='0'?buf.numberOfChannels:Number($ch.value);const ab=encode(buf,nc,tr);outBlob=new Blob([ab],{type:'audio/wav'});$i.textContent=`已转 WAV · ${fmtSize(ab.byteLength)}`;await ac.close()}catch(e){$i.textContent='✗ '+errText(e)}};
+  $d.onclick=()=>{if(!outBlob){toast('先转换');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='converted.wav';a.click();URL.revokeObjectURL(a.href)};
+}};
+realTools['视频转音频']=Object.assign({},realTools['音频格式转换'],{title:'视频 → 音频（Web Audio 抽音轨 · 转 WAV）'});
+realTools['图片去水印']={title:'图片去水印（Canvas · 覆盖 / 像素化 / 模糊）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">X <input class="cx" type="number" value="0" min="0" style="width:60px"></label>
+  <label class="tool-lbl">Y <input class="cy" type="number" value="0" min="0" style="width:60px"></label>
+  <label class="tool-lbl">宽 <input class="cw" type="number" value="160" min="1" style="width:70px"></label>
+  <label class="tool-lbl">高 <input class="chh" type="number" value="40" min="1" style="width:70px"></label>
+  <label class="tool-lbl">方式 <select class="tool-md"><option value="pixelate">像素化</option><option value="blur">模糊</option><option value="solid">纯色覆盖</option></select></label>
+  <label class="tool-lbl">强度 <input class="tool-int" type="number" value="8" min="1" max="40" style="width:60px"></label>
+  <button class="primary tool-run">应用</button><button class="tool-copy">下载 PNG</button></div>
+  <div class="tool-out" style="background:#fff"><canvas id="wmCanvas" style="max-width:100%;height:auto"></canvas></div>
+  <div id="wmInfo" style="font-size:11px;color:#587bac;margin-top:8px"></div>`;
+  let img=null;
+  const $f=el.querySelector('.tool-file'),$x=el.querySelector('.cx'),$y=el.querySelector('.cy'),$w=el.querySelector('.cw'),$h=el.querySelector('.chh'),$m=el.querySelector('.tool-md'),$q=el.querySelector('.tool-int'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#wmInfo');
+  const cv=el.querySelector('#wmCanvas');
+  $f.onchange=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);img=new Image();img.onload=()=>{$i.textContent=`原图 ${img.naturalWidth}×${img.naturalHeight}`;cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url)};img.onerror=()=>{$i.textContent='无法读取';URL.revokeObjectURL(url)};img.src=url};
+  $r.onclick=()=>{if(!img){toast('先选图');return}const ctx=cv.getContext('2d');ctx.drawImage(img,0,0);const x=+$x.value,y=+$y.value,w=+$w.value,h=+$h.value,st=Math.max(1,+$q.value);const md=$m.value;
+    if(md==='solid'){ctx.fillStyle='#ffffff';ctx.fillRect(x,y,w,h)}
+    else if(md==='pixelate'){const tmp=cv.getContext('2d').getImageData(x,y,w,h);const data=tmp.data;const bs=st;for(let by=0;by<h;by+=bs)for(let bx=0;bx<w;bx+=bs){let r=0,g=0,b=0,c=0;for(let dy=0;dy<bs&&by+dy<h;dy++)for(let dx=0;dx<bs&&bx+dx<w;dx++){const p=((by+dy)*w+(bx+dx))*4;r+=data[p];g+=data[p+1];b+=data[p+2];c++}r/=c;g/=c;b/=c;for(let dy=0;dy<bs&&by+dy<h;dy++)for(let dx=0;dx<bs&&bx+dx<w;dx++){const p=((by+dy)*w+(bx+dx))*4;data[p]=r;data[p+1]=g;data[p+2]=b}}ctx.putImageData(tmp,x,y)}
+    else{ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.filter=`blur(${st}px)`;ctx.drawImage(cv,-st*2,-st*2);ctx.filter='none';ctx.restore()}};
+  $d.onclick=()=>{if(!cv.width){toast('先处理');return}cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cleaned.png';a.click();URL.revokeObjectURL(a.href)},'image/png')};
+}};
+realTools['图片转 PDF']={title:'图片转 PDF（pdf-lib · 多图合一）',mount(el){
+  el.innerHTML=`<input type="file" accept="image/*" multiple class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">页面 <select class="tool-sz"><option value="auto" selected>按图片自适应</option><option value="a4">A4 纵向</option><option value="letter">Letter</option></select></label>
+  <label class="tool-lbl">质量 <input class="tool-q" type="number" value="92" min="40" max="100" style="width:60px"></label>
+  <button class="primary tool-run">生成 PDF</button><button class="tool-copy">下载</button></div>
+  <div id="pdfI" style="font-size:12px;color:#587bac;margin-top:8px"></div>`;
+  let files=[],outBlob=null;
+  const $f=el.querySelector('.tool-file'),$s=el.querySelector('.tool-sz'),$q=el.querySelector('.tool-q'),$r=el.querySelector('.tool-run'),$d=el.querySelector('.tool-copy'),$i=el.querySelector('#pdfI');
+  $f.onchange=e=>{files=Array.from(e.target.files||[]);outBlob=null;$i.textContent=files.length?`已选 ${files.length} 张 · 总 ${fmtSize(files.reduce((a,b)=>a+b.size,0))}`:'未选择'};
+  $r.onclick=async()=>{if(!files.length){toast('先选图片');return}if(typeof PDFLib==='undefined'){$i.textContent='PDF 库未加载';return}
+    try{$i.textContent='生成中...';const {PDFDocument}=PDFLib;const out=await PDFDocument.create();
+      for(const file of files){let img;if(file.type==='image/png'){img=await out.embedPng(await file.arrayBuffer())}else if(file.type==='image/jpeg'){img=await out.embedJpg(await file.arrayBuffer())}
+        else{const url=URL.createObjectURL(file);const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=url});const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0);URL.revokeObjectURL(url);const jb=await new Promise(r=>cv.toBlob(r,'image/jpeg',Number($q.value)/100));img=await out.embedJpg(await jb.arrayBuffer())}
+        let pw,ph;if($s.value==='a4')[pw,ph]=[595.28,841.89];else if($s.value==='letter')[pw,ph]=[612,792];else[pw,ph]=[img.width,img.height];
+        const pg=out.addPage([pw,ph]);const sc=Math.min(pw/img.width,ph/img.height,1);const w=img.width*sc,h=img.height*sc;pg.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h})}
+      const bytes=await out.save();outBlob=new Blob([bytes],{type:'application/pdf'});$i.textContent=`完成 ${out.getPageCount()} 页 · ${fmtSize(bytes.length)}`}
+    catch(e){$i.textContent='✗ '+errText(e);outBlob=null}};
+  $d.onclick=()=>{if(!outBlob){toast('先生成');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='images.pdf';a.click();URL.revokeObjectURL(a.href)};
+}};
+realTools['PDF 拆分']={title:'PDF 拆分（pdf-lib · 每页独立下载）',mount(el){
+  el.innerHTML=`<input type="file" accept="application/pdf" class="tool-file">
+  <div id="pdfSInfo" style="font-size:12px;color:#587bac;margin-top:8px"></div>
+  <div id="pdfSZip" style="margin-top:10px"></div>
+  <div id="pdfSList" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px"></div>`;
+  const $f=el.querySelector('.tool-file'),$i=el.querySelector('#pdfSInfo'),$l=el.querySelector('#pdfSList'),$z=el.querySelector('#pdfSZip');
+  $f.onchange=async e=>{const file=e.target.files[0];if(!file)return;if(typeof PDFLib==='undefined'){$i.textContent='PDF 库未加载';return}
+    try{$i.textContent='解析中...';const {PDFDocument}=PDFLib;const src=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});const n=src.getPageCount();$i.textContent=`${file.name} · ${n} 页 · ${fmtSize(file.size)} — 点任一页单独下载`;
+      $l.innerHTML='';$z.innerHTML='';if(typeof JSZip!=='undefined'&&n>1){const zb=document.createElement('button');zb.className='primary';zb.textContent='下载全部 '+n+' 页（ZIP）';zb.onclick=async()=>{zb.disabled=true;const old=zb.textContent;zb.textContent='打包中…';try{const zip=new JSZip();for(let k=0;k<n;k++){const o=await PDFDocument.create();const [p2]=await o.copyPages(src,[k]);o.addPage(p2);zip.file('page-'+(k+1)+'.pdf',await o.save())}const blob=await zip.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='split-pages.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);zb.textContent='已下载 '+n+' 页 ZIP'}catch(err2){$i.textContent='✗ ZIP 打包失败：'+errText(err2);zb.textContent=old}finally{zb.disabled=false}};$z.appendChild(zb)}for(let i=0;i<n;i++){const b=document.createElement('button');b.className='tool-copy';b.textContent=`第 ${i+1} 页`;b.onclick=async()=>{const out=await PDFDocument.create();const [pg]=await out.copyPages(src,[i]);out.addPage(pg);const bytes=await out.save();const blob=new Blob([bytes],{type:'application/pdf'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`page-${i+1}.pdf`;a.click();URL.revokeObjectURL(a.href)};$l.appendChild(b)}}
+    catch(e){$i.textContent='✗ '+errText(e);$l.innerHTML=''}};
+}};
+
+// ---------- 分派 ----------
+function renderDemo(name){
+  const wb=$('#workbench');
+  wb.innerHTML=`<h2>开始使用</h2>
+  <div class="dropzone" id="dropzone"><div class="upload-symbol">⇧</div><b>拖放文件到这里，或点击选择文件</b><p id="uploadHint">支持常见格式，单文件最大 20MB</p><input id="fileInput" type="file" hidden><button class="primary" id="chooseFile">选择文件</button></div>
+  <div id="fileInfo" style="font-size:12px;color:#587bac;margin-top:10px"></div>
+  <div class="result" id="resultBox"><strong>✓ 处理完成（演示结果）</strong><p id="resultText"></p><button class="primary" id="downloadDemo">下载演示报告</button></div>`;
+  selectedFile=null;
+  const dz=$('#dropzone');
+  const showFile=()=>{if(!selectedFile)return;$('#fileInfo').textContent=`已选择：${selectedFile.name} · ${fmtSize(selectedFile.size)}`;$('#resultBox').classList.remove('show')};
+  $('#chooseFile').onclick=()=>$('#fileInput').click();
+  $('#fileInput').onchange=e=>{selectedFile=e.target.files[0];showFile()};
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');selectedFile=e.dataTransfer.files[0];showFile()});
+  dz.addEventListener('click',e=>{if(!e.target.closest('button'))$('#fileInput').click()});
+  $('#processBtn')&&0;
+  wb.insertAdjacentHTML('beforeend','<button class="primary" id="processBtn" style="width:100%;margin-top:14px">✦ 开始处理</button>');
+  $('#processBtn').onclick=()=>{if(!selectedFile){toast('请先选择一个文件');return}$('#resultText').textContent=`已读取 ${selectedFile.name}（${fmtSize(selectedFile.size)}）。当前为交互原型，接入对应处理模块后可生成真实文件。`;$('#resultBox').classList.add('show');toast('演示处理完成');const _t=tools.find(x=>x[0]===curTool);if(_t&&/^\d+$/.test(String(_t[5])))fetch('/api/v1/portal/tools/'+_t[5]+'/use',{method:'POST'}).catch(()=>{})};
+  $('#downloadDemo').onclick=()=>{const blob=new Blob([`NexTools 演示处理报告\n文件：${selectedFile?.name||'未命名'}\n说明：这是前端交互演示，不包含真实转换后的文件。`],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NexTools-demo-report.txt';a.click();URL.revokeObjectURL(a.href)};
+}
+
+// ---------- 批次 11：思维导图 / Excel 转 PDF ----------
+realTools['思维导图']={title:'思维导图（缩进大纲 → SVG 树）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="10" aria-label="大纲"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">方向 <select class="mm-dir"><option value="h" selected>横向</option><option value="v">纵向</option></select></label>
+  <label class="tool-lbl">配色 <select class="mm-co"><option value="cool" selected>冷色</option><option value="warm">暖色</option><option value="mono">单色</option></select></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">下载 SVG</button></div>
+  <div class="tool-out" style="background:#fff;padding:20px;text-align:center;overflow:auto"><svg id="mmSvg" xmlns="http://www.w3.org/2000/svg" style="max-width:100%"></svg></div>`;
+  const $i=el.querySelector('.tool-in'),$d=el.querySelector('.mm-dir'),$c=el.querySelector('.mm-co'),$r=el.querySelector('.tool-run'),$cp=el.querySelector('.tool-copy');
+  const svg=el.querySelector('#mmSvg');
+  const pal={cool:['#168cff','#8a58ff','#00a9be','#3c6399','#5d7eaf'],warm:['#ff7b4d','#ed397f','#c9822a','#a855f7','#00a9be'],mono:['#092b66','#3c6399','#5d7eaf','#88a3c8','#b0c5de']};
+  const parse=t=>{const L=t.split(/\r?\n/).filter(l=>l.trim());if(!L.length)return null;const root={text:L[0].trim(),children:[]};const st=[{n:root,d:0}];for(let i=1;i<L.length;i++){const ln=L[i],ind=ln.match(/^ */)[0].length,d=Math.floor(ind/2)+1;while(st.length>1&&st[st.length-1].d>=d)st.pop();const node={text:ln.trim(),children:[]};st[st.length-1].n.children.push(node);st.push({n:node,d})}return root};
+  const widthOf=n=>Math.max(80,[...n.text].reduce((a,c)=>a+(c.codePointAt(0)>127?14:8),0)+24);
+  const layout=(n,dir)=>{n.w=widthOf(n);n.h=32;if(!n.children.length){n._size=dir==='h'?n.h:n.w;return n._size}let total=0;n.children.forEach((c,i)=>{const s=layout(c,dir);total+=s+(i?14:0)});let off=0;n.children.forEach(c=>{c._offset=off;off+=c._size+14});n._size=Math.max(dir==='h'?n.h:n.w,total);return n._size};
+  const place=(n,dir,depth)=>{if(depth===0){n.x=0;n.y=0}n.children.forEach(c=>{const pos=-n._size/2+c._offset+c._size/2;if(dir==='h'){c.x=n.x+n.w/2+50;c.y=n.y+pos}else{c.y=n.y+n.h/2+60;c.x=n.x+pos}place(c,dir,depth+1)})};
+  const bounds=n=>{let a={minX:Infinity,minY:Infinity,maxX:-Infinity,maxY:-Infinity};const w=x=>{a.minX=Math.min(a.minX,x.x-x.w/2);a.maxX=Math.max(a.maxX,x.x+x.w/2);a.minY=Math.min(a.minY,x.y-x.h/2);a.maxY=Math.max(a.maxY,x.y+x.h/2);x.children.forEach(w)};w(n);return a};
+  const build=()=>{svg.innerHTML='';const text=$i.value;if(!text.trim())return;const root=parse(text);const dir=$d.value;layout(root,dir);place(root,dir,0);const bb=bounds(root);const W=bb.maxX-bb.minX+60,H=bb.maxY-bb.minY+60;svg.setAttribute('width',Math.min(1600,W));svg.setAttribute('height',Math.min(1600,H));svg.setAttribute('viewBox',`${bb.minX-30} ${bb.minY-30} ${W} ${H}`);
+    const cs=pal[$c.value];const out=[];const dfs=(n,p,d)=>{if(p){const col=cs[Math.min(d,cs.length-1)];if(dir==='h')out.push(`<path d="M${p.x+p.w/2},${p.y} C${p.x+p.w/2+30},${p.y} ${n.x-n.w/2-30},${n.y} ${n.x-n.w/2},${n.y}" stroke="${col}" stroke-width="2" fill="none" opacity=".55"/>`);
+      else out.push(`<path d="M${p.x},${p.y+p.h/2} C${p.x},${p.y+p.h/2+30} ${n.x},${n.y-n.h/2-30} ${n.x},${n.y-n.h/2}" stroke="${col}" stroke-width="2" fill="none" opacity=".55"/>`)}
+      const f=cs[Math.min(d,cs.length-1)];out.push(`<rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="12" fill="${f}" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,.14))"/><text x="${n.x}" y="${n.y}" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-family="system-ui,-apple-system,PingFang SC,sans-serif" font-size="${Math.max(11,15-d)}">${esc(n.text)}</text>`);n.children.forEach(c=>dfs(c,n,d+1))};dfs(root,null,0);svg.innerHTML=out.join('')};
+  $i.value='NexTools 思维导图\n  开发工具\n    JSON 工具\n    Base64\n    Diff\n  图像处理\n    压缩\n    裁剪\n    水印\n  文档处理\n    PDF\n    Excel\n    Markdown';
+  $r.onclick=build;$d.onchange=$c.onchange=$i.oninput=build;$cp.onclick=()=>{const s=new XMLSerializer().serializeToString(svg);const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+s],{type:'image/svg+xml;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindmap.svg';a.click();URL.revokeObjectURL(a.href)};
+  build();
+}};
+realTools['Excel 转 PDF']={title:'Excel (.xlsx) 转 PDF（exceljs + pdf-lib）',mount(el){
+  el.innerHTML=`<input type="file" accept=".xlsx,.xls" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">纸张 <select class="xp-pz"><option value="a4" selected>A4 纵向</option><option value="a4l">A4 横向</option><option value="letter">Letter</option></select></label>
+  <label class="tool-lbl">字号 <input class="xp-fs" type="number" value="8" min="5" max="14" style="width:60px"></label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">下载 PDF</button></div>
+  <pre class="tool-out"></pre>`;
+  const $f=el.querySelector('.tool-file'),$p=el.querySelector('.xp-pz'),$s=el.querySelector('.xp-fs'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  let outBlob=null;
+  const cellStr=v=>{if(v===null||v===undefined)return '';if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v==='object'){if(Array.isArray(v.richText))return v.richText.map(t=>t.text).join('');if(v.text)return String(v.text);if(v.result!==undefined)return String(v.result);if(v.hyperlink)return String(v.hyperlink);if(v.formula)return String(v.formula);try{return JSON.stringify(v)}catch(e){return String(v)}}return String(v)};
+  $r.onclick=async()=>{const file=$f.files[0];if(!file){toast('先选 .xlsx');return}
+    if(typeof PDFLib==='undefined'){$o.textContent='PDF 库未加载';return}
+    try{$o.textContent='加载 ExcelJS（首次约 900 KB）...';await loadVendor('vendor/exceljs.min.js','ExcelJS')}catch(e){$o.textContent='✗ '+errText(e);return}
+    try{const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+      const {PDFDocument,StandardFonts}=PDFLib;const out=await PDFDocument.create();const font=await out.embedFont(StandardFonts.Helvetica);
+      const INK=PDFLib.rgb(0.05,0.2,0.4),GRAY=PDFLib.rgb(0.15,0.15,0.15),LINE=PDFLib.rgb(0.4,0.55,0.85);
+      let dropped=0;const w=s=>String(s==null?'':s).replace(/[\r\n\t]+/g,' ').replace(/[^\x20-\xff]/g,c=>{dropped++;return '?'});
+      let PW,PH;if($p.value==='a4')[PW,PH]=[595.28,841.89];else if($p.value==='a4l')[PW,PH]=[841.89,595.28];else[PW,PH]=[612,792];
+      const M=36,fs=Number($s.value);let total=0,sheetCount=0;
+      for(const ws of wb.worksheets){sheetCount++;const rows=[];ws.eachRow({includeEmpty:true},row=>{const arr=[];const max=row.cellCount||0;for(let c=1;c<=max;c++){try{arr.push(cellStr(row.getCell(c).value))}catch(e){arr.push('')}}rows.push(arr)});
+        if(!rows.length)continue;const cols=Math.max(...rows.map(r=>r.length));const colW=(PW-2*M)/cols;
+        let pg=null;const newPage=()=>{pg=out.addPage([PW,PH]);total++;pg.drawText(w(ws.name),{x:M,y:PH-M+2,size:fs+2,font,color:INK});return PH-M-fs*2};
+        let y=newPage();
+        rows.forEach((r,idx)=>{const isHead=idx===0;let mx=1;const lines=r.slice(0,cols).map(c=>{const chPer=Math.max(1,Math.floor(colW/(fs*0.55)));const arr=[];const s=String(c||'');for(let k=0;k<s.length;k+=chPer)arr.push(s.slice(k,k+chPer));if(!arr.length)arr.push('');mx=Math.max(mx,arr.length);return arr});
+          if(y-mx*fs*1.2<M+8){y=newPage()}
+          lines.forEach((ln,i)=>{ln.forEach((t,j)=>{if(t)pg.drawText(w(t),{x:M+i*colW+3,y:y-j*fs*1.2,size:fs,font,color:isHead?INK:GRAY})})});
+          if(isHead)pg.drawLine({start:{x:M,y:y-fs*0.1},end:{x:PW-M,y:y-fs*0.1},thickness:.6,color:LINE});
+          y-=mx*fs*1.2+2})}
+      if(!sheetCount){$o.textContent='工作簿为空';return}const bytes=await out.save();outBlob=new Blob([bytes],{type:'application/pdf'});$o.textContent=`完成 ${sheetCount} 表 · ${total} 页 · ${fmtSize(bytes.length)}${dropped?`\n\n注意：${dropped} 个非 Latin-1 字符（中文／日文／emoji 等）已替换为 ? —— 内置标准字体只有 WinAnsi 字形，嵌入 CJK 字体要带几 MB 子集，本地版不做。要保留中文排版请改用「PDF 转 Word」的反向流程，或在桌面端排版后导出。`:''}`}
+    catch(e){$o.textContent='✗ '+errText(e);outBlob=null}};
+  $cp.onclick=()=>{if(!outBlob){toast('先转换');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='excel.pdf';a.click();URL.revokeObjectURL(a.href)};
+}};
+
+realTools['PPT 转 PDF']={title:'PPT (.pptx) 转 PDF（zip + xml 抽取 · pdf-lib 生成）',mount(el){
+  el.innerHTML=`<input type="file" accept=".pptx,.zip" class="tool-file">
+  <div class="tool-bar"><label class="tool-lbl">字号 <input class="pp-fs" type="number" value="14" min="8" max="36" style="width:60px"></label>
+  <label class="tool-lbl"><input class="pp-li" type="checkbox" checked> 项目符号</label>
+  <button class="primary tool-run">转换</button><button class="tool-copy">下载 PDF</button></div>
+  <pre class="tool-out"></pre>`;
+  const $f=el.querySelector('.tool-file'),$s=el.querySelector('.pp-fs'),$l=el.querySelector('.pp-li'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  let outBlob=null;
+  $r.onclick=async()=>{const file=$f.files[0];if(!file){toast('先选 .pptx');return}if(typeof JSZip==='undefined'||typeof PDFLib==='undefined'){$o.textContent='依赖未加载';return}
+    try{$o.textContent='解析中...';const zip=await JSZip.loadAsync(await file.arrayBuffer());
+      const slides=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/i.test(n)).map(n=>({n,i:+n.match(/slide(\d+)\.xml$/i)[1]})).sort((a,b)=>a.i-b.i);
+      if(!slides.length){$o.textContent='未找到 slide';return}
+      const {PDFDocument,StandardFonts}=PDFLib;const out=await PDFDocument.create();const font=await out.embedFont(StandardFonts.Helvetica);
+      const INK=PDFLib.rgb(0.05,0.2,0.4),GRAY=PDFLib.rgb(0.15,0.15,0.15),LINE=PDFLib.rgb(0.4,0.55,0.85);
+      let dropped=0;const w=s=>String(s==null?'':s).replace(/[\r\n\t]+/g,' ').replace(/[^\x20-\xff]/g,c=>{dropped++;return '?'});
+      const unent=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCharCode(+d)).replace(/&amp;/g,'&');
+      let PW=720,PH=540;const px=zip.file('ppt/presentation.xml');if(px){const x=await px.async('string');const m=x.match(/p:sldSz[^>]*cx="(\d+)"[^>]*cy="(\d+)"/i);if(m){PW=Math.min(1600,+m[1]/9525);PH=Math.min(1600,+m[2]/9525)}}
+      const fs=Number($s.value);let totalText=0;
+      for(const s of slides){const xml=await zip.file(s.n).async('string');const texts=[];const re=/<a:t>([^<]*)<\/a:t>/gi;let mm;while((mm=re.exec(xml))!==null)if(mm[1]&&mm[1].trim())texts.push(unent(mm[1]));totalText+=texts.length;
+        const pg=out.addPage([PW,PH]);pg.drawText('Slide '+s.i,{x:36,y:PH-40,size:fs+4,font,color:INK});
+        pg.drawLine({start:{x:36,y:PH-52},end:{x:PW-36,y:PH-52},thickness:.8,color:LINE});
+        let y=PH-72;for(const t of texts){const line=w(($l.checked?'  • ':'')+t);const maxChars=Math.floor((PW-72)/(fs*0.55));for(let i=0;i<line.length&&y>36;i+=maxChars){const seg=line.slice(i,i+maxChars);if(seg)pg.drawText(seg,{x:36,y,size:fs,font,color:GRAY});y-=fs*1.3}}}
+      const bytes=await out.save();outBlob=new Blob([bytes],{type:'application/pdf'});$o.textContent=`完成 ${slides.length} 张 slide · ${totalText} 段文本 · ${fmtSize(bytes.length)}${dropped?`\n\n注意：${dropped} 个非 Latin-1 字符（中文／日文／emoji 等）已替换为 ? —— 内置标准字体只有 WinAnsi 字形，嵌入 CJK 字体要带几 MB 子集，本地版不做。`:''}\n\n说明：本工具抽取 PPTX 内文本渲染 PDF，不还原图片 / 母版 / 动画`}
+    catch(e){$o.textContent='✗ '+errText(e);outBlob=null}};
+  $cp.onclick=()=>{if(!outBlob){toast('先转换');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='slides.pdf';a.click();URL.revokeObjectURL(a.href)};
+}};
+// ---------- 批次 14：AI 3 个前端 mount ----------
+realTools['AI 写作助手']={title:'AI 写作助手（后端代理 · OpenAI 兼容）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="4" placeholder="写作需求：如「给新产品写一段 200 字的公众号文案」" aria-label="提示"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">系统提示 <input class="aw-sy" placeholder="如：你是一位简洁专业的文案作者" style="width:280px"></label>
+  <label class="tool-lbl">温度 <input class="aw-t" type="range" min="0" max="2" step="0.1" value="0.7"> <b class="aw-tv">0.7</b></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.aw-sy'),$t=el.querySelector('.aw-t'),$tv=el.querySelector('.aw-tv'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  $t.oninput=()=>$tv.textContent=$t.value;
+  $r.onclick=async()=>{const p=$i.value.trim();if(!p){toast('请输入需求');return}
+    try{$o.textContent='生成中...';const resp=await fetch('/api/v1/portal/ai/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:p,system:$s.value,temperature:Number($t.value)})});const _rt=await resp.text();let j;try{j=JSON.parse(_rt)}catch(_je){throw new Error('接口没返回 JSON（HTTP '+resp.status+'）：多半是后端没起或地址不对。原文：'+_rt.slice(0,120).replace(/[\r\n\t]+/g,' '))}
+      if(j.code!==0){$o.textContent='✗ AI 服务未就绪\n\n'+(j.message||'')+'\n\n请设置 NEXADMIN_PORTAL_AI_KEY 环境变量后重启服务。支持 DeepSeek / Qwen / 豆包 / OpenAI / Ollama 等 OpenAI 兼容 API。';return}
+      $o.textContent=j.data.content}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['AI 文案生成']={title:'AI 营销文案（同 /portal/ai/chat · 预设营销系统提示）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="4" placeholder="描述产品/活动：如「新上的降噪耳机，主打通勤场景」" aria-label="描述"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">平台 <select class="ac-pf"><option>小红书</option><option>公众号</option><option>抖音</option><option>微博</option><option>Email</option></select></label>
+  <label class="tool-lbl">字数 <input class="ac-n" type="number" value="150" min="50" max="500" style="width:80px"></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">复制</button></div>
+  <pre class="tool-out"></pre>`;
+  const $i=el.querySelector('.tool-in'),$p=el.querySelector('.ac-pf'),$n=el.querySelector('.ac-n'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+  $r.onclick=async()=>{const d=$i.value.trim();if(!d){toast('先描述');return}
+    const prompt=`请为「${d}」生成一段 ${$n.value} 字以内的 ${$p.value} 营销文案。风格：有钩子、有节奏、可执行、避免堆砌形容词。`;
+    try{$o.textContent='生成中...';const resp=await fetch('/api/v1/portal/ai/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt,system:'你是一位资深内容策划，擅长把产品特点写成用户听得懂的话。',temperature:0.8})});const _rt=await resp.text();let j;try{j=JSON.parse(_rt)}catch(_je){throw new Error('接口没返回 JSON（HTTP '+resp.status+'）：多半是后端没起或地址不对。原文：'+_rt.slice(0,120).replace(/[\r\n\t]+/g,' '))}
+      if(j.code!==0){$o.textContent='✗ AI 服务未就绪\n\n'+(j.message||'')+'\n\n请设置 NEXADMIN_PORTAL_AI_KEY 环境变量后重启。';return}$o.textContent=j.data.content}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>navigator.clipboard.writeText($o.textContent).then(()=>toast('已复制'));
+}};
+realTools['AI 绘图']={title:'AI 绘图（后端 /portal/ai/image · OpenAI images/generations）',mount(el){
+  el.innerHTML=`<textarea class="tool-in" rows="3" placeholder="描述画面：如「未来城市，霓虹灯，赛博朋克风格，4K」" aria-label="描述"></textarea>
+  <div class="tool-bar"><label class="tool-lbl">尺寸 <select class="ad-sz"><option value="1024x1024">1024×1024</option><option value="1024x1792">1024×1792</option><option value="1792x1024">1792×1024</option></select></label>
+  <button class="primary tool-run">生成</button><button class="tool-copy">下载</button></div>
+  <pre class="tool-out"></pre>
+  <div class="tool-out" id="imgWrap" style="background:#fff;padding:20px;text-align:center;display:none"><img id="imgOut" style="max-width:100%;border-radius:12px"></div>`;
+  const $i=el.querySelector('.tool-in'),$s=el.querySelector('.ad-sz'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy'),$w=el.querySelector('#imgWrap'),$im=el.querySelector('#imgOut');
+  let cur=null;
+  $r.onclick=async()=>{const d=$i.value.trim();if(!d){toast('先描述');return}
+    try{$o.textContent='生成中...（10-60s）';$w.style.display='none';const resp=await fetch('/api/v1/portal/ai/image',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:d,size:$s.value})});const _rt=await resp.text();let j;try{j=JSON.parse(_rt)}catch(_je){throw new Error('接口没返回 JSON（HTTP '+resp.status+'）：多半是后端没起或地址不对。原文：'+_rt.slice(0,120).replace(/[\r\n\t]+/g,' '))}
+      if(j.code!==0){$o.textContent='✗ 绘图服务未配置\n\n'+(j.message||'')+'\n\n请设置 NEXADMIN_PORTAL_IMG_BASE_URL 与 NEXADMIN_PORTAL_IMG_KEY（或复用 AI_KEY）。支持 OpenAI / DALL-E / 兼容 API。';return}
+      if(j.data.url){$im.src=j.data.url;cur=j.data.url}else if(j.data.b64){$im.src='data:image/png;base64,'+j.data.b64;cur=$im.src}
+      $o.textContent=`模型：${j.data.model}`;$w.style.display='block'}catch(e){$o.textContent='✗ '+errText(e)}};
+  $cp.onclick=()=>{if(!cur){toast('先生成');return}const a=document.createElement('a');a.href=cur;a.download='ai-image.png';a.click()};
+}};
+
+const USAGE_BY_CAT={
+  'AI 工具':['填入内容后点主按钮；结果由本站后端转发给模型，未配置上游时会提示要设置哪些服务器变量。','密钥只保存在服务器，浏览器不存；提交的文本/图片会离开本机。'],
+  '图像处理':['选择或拖入图片后点主按钮，多数工具支持粘贴与拖放。','像素处理都在本机浏览器完成，图片不会上传。'],
+  '文档处理':['先选择文件或粘贴文本，再点主按钮。','解析与导出在本机完成；大文件首次会加载依赖，稍慢属正常。'],
+  '音视频处理':['选择音视频文件后点主按钮。','转码在浏览器内进行，速度取决于设备性能；长文件请等进度走完。'],
+  '开发工具':['粘贴内容或选择文件后点主按钮；带「填入示例」的工具可直接点示例跑通。','密钥、代码与数据只在本机参与运算，不会上传。'],
+  '计算转换':['填写数值或粘贴数据后点主按钮，单位与精度按页面标注。','全部为本地计算，结果可复制或下载。'],
+  '设计工具':['调整参数后即时预览，需要时下载 PNG / SVG / CSS。','颜色与尺寸计算走本机，不依赖外部服务。'],
+  '办公工具':['选择文件或粘贴表格数据后点主按钮。','导出文件在本机生成；大表格会占用较多内存。'],
+  '生活工具':['填写输入后点主按钮，结果可复制。','本地计算，不联网、不上传。']
+};
+var PRELOAD={
+  'PDF 合并':[['vendor/pdf-lib.min.js','PDFLib']],
+  '图片转 PDF':[['vendor/pdf-lib.min.js','PDFLib']],
+  'Excel 转 PDF':[['vendor/pdf-lib.min.js','PDFLib']],
+  'PDF 拆分':[['vendor/pdf-lib.min.js','PDFLib'],['vendor/jszip.min.js','JSZip']],
+  'PPT 转 PDF':[['vendor/pdf-lib.min.js','PDFLib'],['vendor/jszip.min.js','JSZip']],
+  'PDF 转 Word':[['vendor/pdf-lib.min.js','PDFLib'],['vendor/pdf.min.js','pdfjsLib']],
+  'EXIF 查看':[['vendor/exifr.umd.js','exifr']],
+  'ZIP 打包':[['vendor/jszip.min.js','JSZip']]
+};
+function openTool(name){
+  // ---------- 批次 12：PDF 转 Word ----------
+  if(!realTools['PDF 转 Word'])realTools['PDF 转 Word']={title:'PDF 转 Word（pdf.js 抽取 + docx 生成）',mount(el){
+    el.innerHTML=`<input type="file" accept="application/pdf" class="tool-file">
+    <div class="tool-bar"><label class="tool-lbl">粒度 <select class="pv-md"><option value="para" selected>按段落（合并同字号）</option><option value="line">按行</option></select></label>
+    <label class="tool-lbl">页范围 <input class="pv-rn" placeholder="留空=全部；例 1-5,8,10-last" style="width:200px"></label>
+    <button class="primary tool-run">转换</button><button class="tool-copy">下载 DOCX</button></div>
+    <pre class="tool-out"></pre>`;
+    const $f=el.querySelector('.tool-file'),$m=el.querySelector('.pv-md'),$rn=el.querySelector('.pv-rn'),$r=el.querySelector('.tool-run'),$o=el.querySelector('.tool-out'),$cp=el.querySelector('.tool-copy');
+    let outBlob=null;
+    if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
+    const parseRange=(s,total)=>{if(!s.trim())return Array.from({length:total},(_,i)=>i+1);const parts=s.split(',').map(x=>x.trim()).filter(Boolean);const out=new Set();for(const p of parts){if(p.includes('-')){const[a,b]=p.split('-').map(x=>x.trim().toLowerCase()==='last'?total:parseInt(x)||1);for(let k=a;k<=Math.min(b,total);k++)out.add(k)}else{const n=parseInt(p);if(n&&n<=total)out.add(n)}}return [...out].sort((x,y)=>x-y)};
+    $r.onclick=async()=>{const file=$f.files[0];if(!file){toast('先选 PDF');return}
+      if(typeof pdfjsLib==='undefined'){$o.textContent='PDF 库未加载';return}
+      try{$o.textContent='加载 docx（首次约 730 KB）...';await loadVendor('vendor/docx.umd.js','docx')}catch(e){$o.textContent='✗ '+errText(e);return}
+      try{$o.textContent='解析中...';const buf=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf}).promise;const total=pdf.numPages;const range=parseRange($rn.value,total);
+        if(!range.length){$o.textContent='页范围无效';return}const allText=[];
+        for(const p of range){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();const items=tc.items.filter(it=>it.str&&it.str.trim());const lines=[];let cur=[],lastY=null;items.forEach(it=>{const y=Math.round(it.transform[5]);const h=it.height||10;if(lastY===null||Math.abs(y-lastY)<3){cur.push({str:it.str,fs:h})}else{lines.push({y,text:cur.map(c=>c.str).join('').trim(),fs:cur[0]?.fs||10});cur=[{str:it.str,fs:h}]}lastY=y});if(cur.length)lines.push({y:lastY,text:cur.map(c=>c.str).join('').trim(),fs:cur[0]?.fs||10});lines.forEach(l=>l.text&&allText.push(l))}
+        $o.textContent=`共 ${total} 页 · 抽取 ${range.length} 页 · ${allText.length} 行\n\n`+allText.slice(0,15).map(l=>l.text).join('\n')+(allText.length>15?'\n... (前 15 行预览，DOCX 含全部)':'');
+        const {Document,Packer,Paragraph,TextRun,AlignmentType}=docx;let children;
+        if($m.value==='line')children=allText.map(l=>new Paragraph({alignment:AlignmentType.LEFT,children:[new TextRun({text:l.text,size:Math.max(16,Math.round((l.fs||10)*2))})]}));
+        else{const ps=[];let b=[],lastFs=null;allText.forEach(l=>{if(lastFs&&Math.abs(l.fs-lastFs)>1.5){ps.push(b.map(x=>x.text).join(' ').trim());b=[]}b.push(l);lastFs=l.fs});if(b.length)ps.push(b.map(x=>x.text).join(' ').trim());children=ps.map(t=>new Paragraph({alignment:AlignmentType.LEFT,spacing:{after:120},children:[new TextRun({text:t,size:20})]}))}
+        const doc=new Document({sections:[{properties:{},children}]});outBlob=await Packer.toBlob(doc)}
+      catch(e){$o.textContent='✗ '+errText(e);outBlob=null}};
+    $cp.onclick=()=>{if(!outBlob){toast('先转换');return}const a=document.createElement('a');a.href=URL.createObjectURL(outBlob);a.download='converted.docx';a.click();URL.revokeObjectURL(a.href)};
+  }};
+  const t=tools.find(x=>x[0]===name)||tools[1];
+  curTool=name;
+  $('#detailTitle').textContent=t[0];
+  $('#detailCrumb').textContent=t[0];
+  $('#detailDescription').textContent=t[2];
+  $('#detailIcon').textContent=t[3];
+  $('#detailIcon').className='tool-icon '+iconClass(t[4]);
+  $('#relatedTools').innerHTML=tools.filter(x=>x[1]===t[1]&&x[0]!==t[0]).slice(0,3).map(x=>`<button data-tool="${esc(x[0])}"><span class="tool-icon ${iconClass(x[4])}">${x[3]}</span>${esc(x[0])}　›</button>`).join('');
+  try{const _u=document.querySelector('#detailView .info-panel ul');if(_u){const _list=USAGE_BY_CAT[t[1]]||['按页面提示填写输入，再点主按钮。','处理在本机完成，结果可复制或下载。'];_u.innerHTML=_list.map(x=>'<li>'+esc(x)+'</li>').join('')}}catch(e){}
+  const wb=$('#workbench');
+  var _pre = PRELOAD[name];
+  if (_pre) {
+    delete PRELOAD[name];
+    $('#detailTitle').textContent = name; $('#detailCrumb').textContent = name;
+    $('#workbench').innerHTML = '<h2>正在加载…</h2><div class="real-body" id="realBody"><p style="color:#6d8db8;font-size:12px">正在加载依赖库（' + _pre.map(function (x) { return x[0].split('/').pop() }).join('、') + '）…</p></div>';
+    showView('detail');
+    Promise.all(_pre.map(function (p) { return loadVendor(p[0], p[1]) })).then(function () { openTool(name); }, function (e) {
+      PRELOAD[name] = _pre;
+      var rb = document.getElementById('realBody');
+      if (rb) rb.textContent = '✗ 依赖加载失败：' + ((e && e.message) || e) + '。下一步：刷新页面重试；持续失败说明这版二进制缺文件。';
+    });
+    return;
+  }
+  var _lazy = (window.__nexFile || {})[name];
+  var _def = realTools[name] || (window.__nexPre || {})[name];
+  if (!(_def && _def.mount) && _lazy) {
+    $('#detailTitle').textContent = name; $('#detailCrumb').textContent = name;
+    $('#workbench').innerHTML = '<h2>正在加载…</h2><div class="real-body" id="realBody"><p style="color:#6d8db8;font-size:12px">正在加载该工具的脚本（tools-x/' + _lazy + '）…</p></div>';
+    showView('detail');
+    loadVendor('/tools-x/' + _lazy).then(function () {
+      if (window.__nexPre && window.__nexPre[name]) realTools[name] = window.__nexPre[name];
+      openTool(name);
+    }, function (e) {
+      var rb = document.getElementById('realBody');
+      if (rb) rb.textContent = '✗ 工具脚本加载失败：' + ((e && e.message) || e) + '。下一步：刷新页面重试；持续失败说明这版二进制缺文件。';
+    });
+    return;
+  }
+  if(realTools[name]&&realTools[name].mount){
+    wb.innerHTML=`<h2>${esc(realTools[name].title)}</h2><div class="real-body" id="realBody"></div>`;
+    realTools[name].mount($('#realBody'));
+    // 输入记忆 + 通用"填入示例"按钮（若 mount 定义带 .sample 则显示）
+    try{const _t=$('#realBody').querySelector('textarea.tool-in, input.tool-in');if(_t){const _k='nex_in_'+name;const _v=localStorage.getItem(_k);if(_v!==null&&_v.length<10000){_t.value=_v;_t.dispatchEvent(new Event('input',{bubbles:true}))}const _sp=new URLSearchParams(location.search).get('d');if(_sp){try{_t.value=nexDec(_sp);_t.dispatchEvent(new Event('input',{bubbles:true}));const _dp=new URLSearchParams(location.search);if(_dp.has('d')){_dp.delete('d');history.replaceState(null,'',location.pathname+(_dp.toString()?'?'+_dp.toString():'')+location.hash)}}catch(e){}}_t.addEventListener('input',()=>{try{localStorage.setItem(_k,_t.value.slice(0,10000))}catch(e){}})}}catch(e){}
+    try{const _bar=document.querySelector('#realBody .tool-bar')||document.querySelector('#realBody');if(_bar){const _c=document.createElement('button');_c.type='button';_c.className='tool-copy';_c.textContent='清空输入';_c.onclick=()=>{document.querySelectorAll('#realBody textarea.tool-in, #realBody input.tool-in, #realBody input.tool-num').forEach(n=>{n.value='';n.dispatchEvent(new Event('input',{bubbles:true}))});try{localStorage.removeItem('nex_in_'+name)}catch(e){}const o=document.querySelector('#realBody .tool-out');if(o)o.textContent=''};_bar.appendChild(_c);const _sh=document.createElement('button');_sh.type='button';_sh.className='tool-copy';_sh.textContent='分享链接';_sh.onclick=()=>{const ta=document.querySelector('#realBody textarea.tool-in, #realBody input.tool-in');const v=ta?ta.value:'';if(!v){toast('没有可分享的内容');return}const u=location.origin+location.pathname+'?t='+encodeURIComponent(name)+'&d='+encodeURIComponent(nexEnc(v));if(u.length>8000){toast('内容过长，放不进链接');return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>toast('链接已复制：内容就写在链接里，别拿来分享私密数据'),()=>toast('复制失败，请手动复制地址栏'));else toast(u)};_bar.appendChild(_sh);
+      if(realTools[name].sample||realTools[name].samples||realTools[name].sampleSel||realTools[name].sampleFill){const _s=document.createElement('button');_s.type='button';_s.className='tool-copy';_s.textContent='填入示例';_s.onclick=()=>fillSample(name);_bar.insertBefore(_s,_c)}}}catch(e){}
+  } else {
+    renderDemo(name);
+  }
+  pushHis(name);updateFavBtn();showView('detail');
+  try{var _sl=(window.__slugs||{})[name];history.replaceState(null,'',_sl?('/tools/'+_sl+'.html'):('#t='+encodeURIComponent(name)))}catch(e){}
+}
+
+// ---------- 事件绑定 ----------
+document.addEventListener('click',e=>{
+  const cl=e.target.closest('[data-close]');if(cl){$('#'+cl.dataset.close).classList.remove('show');return}
+  const v=e.target.closest('[data-view]');if(v){e.preventDefault();if(v.dataset.view==='directory')currentCat='全部工具';showView(v.dataset.view);return}
+  const cat=e.target.closest('[data-cat]');if(cat){currentCat=cat.dataset.cat;showView('directory');renderDirectory();return}
+  const t=e.target.closest('[data-tool]');if(t){openTool(t.dataset.tool);return}
+  const s=e.target.closest('[data-search]');if(s){search(s.dataset.search);return}
+  const msg=e.target.closest('[data-toast]');if(msg)toast(msg.dataset.toast);
+});
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')search(e.target.value)});
+$('#directorySearch').addEventListener('input',renderDirectory);
+$('#refreshRecommend').onclick=()=>{const r=tools.slice(0,tools.length-5).sort(()=>Math.random()-.5).slice(0,5);$('#recommendList').innerHTML=r.map(t=>`<div class="feature"><span class="tool-icon ${iconClass(t[4])}">${t[3]}</span><div><b>${esc(t[0])}</b><small>${esc(t[2])}</small></div></div>`).join('');toast('已为你换一批推荐')};
+$('#themeBtn').onclick=()=>{document.documentElement.classList.toggle('dark');var on=document.documentElement.classList.contains('dark');try{localStorage.setItem('nex_theme',on?'dark':'light')}catch(e){}toast(on?'已切换暗色主题':'已切换明亮主题')};
+$('#btnFavDetail').onclick=()=>{if(!curTool){toast('先打开一个工具');return}const on=toggleFav(curTool);updateFavBtn();toast(on?'已收藏 '+curTool:'已取消收藏 '+curTool)};
+$('#btnShareTool').onclick=async()=>{if(!curTool){toast('先打开一个工具');return}const url=location.href;try{await navigator.clipboard.writeText(url);toast('已复制深链：'+curTool)}catch(e){toast('复制失败，请手动复制地址栏')}};
+$('#btnFavList').onclick=openFavList;
+$('#btnHistory').onclick=openHisList;
+$('#btnHistoryMobile').onclick=openHisList;
+$('#btnClearHis').onclick=()=>{try{localStorage.removeItem(HIS)}catch(e){}openHisList();toast('已清空历史')};
+$$('.brand, .mobile-brand').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showView('home')}}));
+(function(){const t=$('#toTop');if(!t)return;window.addEventListener('scroll',()=>{t.classList.toggle('show',window.scrollY>400)},{passive:true});t.onclick=()=>window.scrollTo({top:0,behavior:'smooth'})})();
+
+// PWA 安装提示：Chromium 系支持 beforeinstallprompt；iOS Safari 无该事件（自动隐藏按钮）
+(function(){const btn=$('#btnInstallPWA');if(!btn)return;let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.style.display=''});
+  btn.onclick=async()=>{if(!deferred){toast('请在浏览器菜单中选择「安装 / 添加到主屏幕」');return}btn.disabled=true;deferred.prompt();try{const r=await deferred.userChoice;deferred=null;btn.style.display='none';toast(r&&r.outcome==='accepted'?'已安装到桌面':'已取消安装')}finally{btn.disabled=false}};
+  window.addEventListener('appinstalled',()=>{btn.style.display='none';toast('应用已安装')});
+})();
+$('#quality')&&0;
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest){const _dt=e.target.closest('[data-tool]');if(_dt&&!e.target.closest('button')){e.preventDefault();openTool(_dt.dataset.tool);return}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#globalSearch').focus()}if(e.key==='Escape'){$$('.modal.show').forEach(m=>m.classList.remove('show'));$('#globalSearch').blur()}
+  // Ctrl/Cmd + Enter：触发当前 mount 的主操作按钮（Excel / JSON / Diff 等）
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){const detail=document.getElementById('detailView');if(!detail||!detail.classList.contains('active'))return;const run=document.querySelector('#realBody .tool-run')||document.getElementById('processBtn');if(run){e.preventDefault();run.click()}}});
+
+// 早期内联挂载有些没写 sample，详情页就不出现「填入示例」。这里只给「输入是一段文本」的工具补齐；
+// 文件类（图片/PDF/ZIP/EXIF）与纯生成器不补，塞进去反而误导。
+const INLINE_SAMPLES={
+  '二维码生成':'https://nextools.app/tools.html?t=JSON%20%E6%A0%BC%E5%BC%8F%E5%8C%96',
+  '条形码生成':'NEXTOOLS-2026',
+  'MD 表格生成':'名称,单价,数量\n机械键盘,199,2\n无线鼠标,89,5',
+  'JSON ↔ XML':'{"book":{"@lang":"zh","title":"在线工具箱","price":19.9,"tag":["tools","free"]}}',
+  'HTML 转 Markdown':'<h2>使用说明</h2><p>粘贴 <strong>HTML</strong>，得到 Markdown。</p><ul><li>支持列表</li><li>支持链接 <a href="https://example.com">示例</a></li></ul>',
+  'Slug 生成':'NexTools 在线工具箱 2026 版本',
+  '文本 Diff':'第一行\n第二行\n第三行改成这样\n第四行',
+  '思维导图':'NexTools 在线工具箱\n  编码与转换\n    Base64 / URL / JSON\n    JSON ↔ XML\n  文档处理\n    PDF 合并与拆分\n    Excel 转 PDF\n  AI 工具\n    写作与摘要\n    代码解释',
+  '颜色对比度':'#168cff',
+  'AI 写作助手':'给免费在线工具箱写一段 120 字的首页介绍，语气专业克制',
+  'AI 文案生成':'为「PDF 加水印」功能写三条 20 字内的推广标题',
+  'AI 绘图':'等距插画：一个发光的工具盒漂浮在云海之上，冷色调，简洁线条'
+};
+Object.keys(INLINE_SAMPLES).forEach(function(k){if(realTools[k]&&!realTools[k].sample)realTools[k].sample=INLINE_SAMPLES[k]});
+
+// ---------- 启动 ----------
+// 站内所有「多少个工具」的口径都由实际列表算出，避免写死数字与真实数量脱节
+function syncCounts(){try{$$('[data-toolcount]').forEach(e=>e.textContent=tools.length+'+')}catch(e){}}
+renderHome();renderDirectory();syncCounts();try{if(window.__autoTool){var _at=window.__autoTool;setTimeout(function(){try{openTool(_at)}catch(e){}},0)}}catch(e){}window.__slugs={};fetch('/tool-slugs.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){window.__slugs[x.name]=x.slug})}).catch(function(){});
+// PDF 两个依赖共 891 KB，不进首屏：等浏览器空闲再拉，挂载里的 typeof 守卫作为兜底
+const SHARE_TOOL='分享短链（存到本站）';
+// #s=短码 是「可分享结果页」入口：主脚本只交出码，读取与渲染都归分享工具，口径只有一处
+function openShareCode(code){window.__nexShareCode=code;if(tools.find(x=>x[0]===SHARE_TOOL)){openTool(SHARE_TOOL);try{history.replaceState(null,'','#s='+encodeURIComponent(code))}catch(e){}return true}return false}
+function shareFallback(code){let go=false;try{go=window.confirm('分享工具的脚本没能加载（离线缓存或未部署）。要用浏览器直接打开这条记录的原始 JSON 吗？内容会照常显示，只是没有排版。')}catch(e){}if(go)location.href='/api/v1/portal/share/'+encodeURIComponent(code);else toast('分享工具脚本没加载：刷新页面再试一次')}
+const _q=new URLSearchParams(location.search).get('t');
+const _h=location.hash.match(/^#t=(.+)$/);
+const _s=location.hash.match(/^#s=([A-Za-z0-9_-]{4,64})/);
+const _initName=_q||(_h?decodeURIComponent(_h[1]):null);
+if(_initName&&tools.find(x=>x[0]===_initName))openTool(_initName);
+else if(_s&&!openShareCode(_s[1]))shareFallback(_s[1]);
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#t=(.+)$/);if(m){const n=decodeURIComponent(m[1]);if(tools.find(x=>x[0]===n))openTool(n)}else{const s2=location.hash.match(/^#s=([A-Za-z0-9_-]{4,64})/);if(s2){if(!openShareCode(s2[1]))shareFallback(s2[1])}else{showView('home')}}});
+
+// 拉真实工具列表：后端 /api/v1/portal/tools 匿名可用；后端未收录的静态工具保留
+const toneByCat={'AI 工具':'blue','图像处理':'green','文档处理':'pink','音视频处理':'violet','开发工具':'blue','计算转换':'orange','设计工具':'green','办公工具':'pink','生活工具':'orange'};
+// 后端 pageSize 上限是 200（core/response），工具数超过 200 时必须翻页，否则列表被静默截断
+async function loadPortal(){
+  const all=[];
+  for(let p=1;p<=10;p++){
+    const r=await fetch('/api/v1/portal/tools?page='+p+'&pageSize=200',{headers:{'accept':'application/json'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();const list=(j&&j.data&&j.data.list)||[];
+    all.push(...list);
+    if(list.length<200)break;
+  }
+  if(!all.length)return;
+  const rows=all.map(t=>[t.name,t.category,t.description,t.icon,toneByCat[t.category]||'blue',String(t.id)]);
+  // 同名以后端为准（拿到真实 id 才能正确计数），后端没有的静态工具不丢
+  const extras=tools.filter(x=>!rows.some(r=>r[0]===x[0]));
+  tools.length=0;rows.concat(extras).forEach(r=>tools.push(r));
+  renderHome();renderDirectory();
+}
+loadPortal().catch(()=>{/* 后端未启动时保留内置兜底 */});
+</script></body></html>

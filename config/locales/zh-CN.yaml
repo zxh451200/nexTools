@@ -1,0 +1,28 @@
+# 后端文案覆盖：框架 core/i18n/locales 打底，这里同名 key 覆盖、其余保留。
+portal:
+  ai_not_configured: AI 上游还没配置：请设置 NEXADMIN_PORTAL_AI_BASE_URL 与 NEXADMIN_PORTAL_AI_KEY 后重启服务
+  ai_image_bad: 这张图不能用来问视觉模型：%s
+  image_not_configured: 绘图上游还没配置：请设置 NEXADMIN_PORTAL_IMG_BASE_URL（或复用 AI 的 base_url）后重启服务
+  image_key_missing: 绘图密钥缺失：请设置 NEXADMIN_PORTAL_IMG_KEY，或复用 NEXADMIN_PORTAL_AI_KEY
+  net_disabled: 服务端出网探测未启用：请在服务端设置环境变量 NEXADMIN_PORTAL_NET_PROBE=true 后重启
+  net_bad_url: 地址不合法：只支持完整的 http/https 网址，且不能带账号密码，长度 2000 字符以内
+  net_blocked_host: 这个地址不允许由服务器代抓：内网、环回、链路本地、裸主机名、非常规端口（只放行 80/443）都会被挡下
+  net_fetch_failed: 抓取失败：%s
+  net_not_html: 返回的内容不是网页（Content-Type：%s），无法做 SEO 体检
+  share_bad_kind: 类型只能是 %s 之一
+  share_empty: 内容为空：没有可保存的东西
+  share_too_large: 内容 %s 字符以内为限，你这段超了：短链是公开存储，不放超大文本
+  share_bad_url: 要短链的地址不合法：%s（只接受完整 http/https 地址，且不能带账号密码）
+  share_bad_code: 短链码不对：应是 %s 位、不含 0O1lI 这类形近字符；可以直接粘整条链接
+  share_not_found: 这条短链不存在或已被删除
+  share_busy: 短链码位暂时排不出空号，请稍后重试
+  share_bad_key: 管理码不对：覆盖这条记录要用创建时返回的那串管理码，丢了只能新建一条
+  share_no_key: 这条记录没有管理码（建在加管理码之前）：能读不能覆盖，请新建一条
+  share_bad_json: 内容不是合法 JSON：收藏快照要由工具自己生成，别手工粘贴半截
+  net_bad_ip: 要查的 IP 不合法（%s）：只接受标准 IPv4/IPv6 写法，留空则查你自己的来源 IP
+  net_bad_endpoint: 服务端探测端点没配好：%s（请检查 NEXADMIN_PORTAL_IP_API / NEXADMIN_PORTAL_RDAP 的模板与协议）
+  net_bad_ua: User-Agent 不可用：%s
+  api_unknown_tool: 没有这个接口工具：%s（可用列表见 GET /api/v1/portal/api/catalog）
+  api_input_too_large: 输入超过 %s 字节上限：这个开放接口只做小段计算，大文件请走浏览器版工具
+  api_bad_options: options 必须是一个 JSON 对象：%s
+  api_failed: 计算失败：%s

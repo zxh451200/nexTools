@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "security": {
+      "times": "{{count}} times",
+      "minutes": "{{count}} minutes"
+    }
+  }
+}

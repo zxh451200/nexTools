@@ -1,0 +1,28 @@
+# Backend message overrides: core/i18n/locales provides the base, same keys here win, others are kept.
+portal:
+  ai_not_configured: AI upstream is not configured. Set NEXADMIN_PORTAL_AI_BASE_URL and NEXADMIN_PORTAL_AI_KEY, then restart.
+  ai_image_bad: "This image cannot be sent to the vision model: %s"
+  image_not_configured: Image upstream is not configured. Set NEXADMIN_PORTAL_IMG_BASE_URL (or reuse the AI base URL), then restart.
+  image_key_missing: Missing image API key. Set NEXADMIN_PORTAL_IMG_KEY, or reuse NEXADMIN_PORTAL_AI_KEY.
+  net_disabled: Server-side probing is off. Set NEXADMIN_PORTAL_NET_PROBE=true on the server and restart.
+  net_bad_url: "Invalid URL: only full http/https URLs are accepted, without credentials, under 2000 characters."
+  net_blocked_host: "The server refuses to fetch this address: loopback, private, link-local, bare hostnames and non-standard ports (only 80/443) are blocked."
+  net_fetch_failed: "Fetch failed: %s"
+  net_not_html: "The response is not a web page (Content-Type: %s), so the SEO check cannot run."
+  share_bad_kind: "Kind must be one of: %s."
+  share_empty: "Nothing to save: the payload is empty."
+  share_too_large: "Payload exceeds the %s-character limit: short links are public storage, not a file host."
+  share_bad_url: "Target URL is not valid: %s (only full http/https URLs without credentials)."
+  share_bad_code: "Bad short-link code: it should be %s characters without look-alike glyphs like 0O1lI. Paste the whole link instead."
+  share_not_found: This short link does not exist or was deleted.
+  share_busy: No free short-link code right now; please retry.
+  share_bad_key: "Wrong manage key: overwriting requires the key returned when the record was created. If it is lost, create a new record."
+  share_no_key: "This record has no manage key (it predates the feature): it can be read but not overwritten; create a new record."
+  share_bad_json: "Payload is not valid JSON: the vault snapshot must be produced by the tool itself, not pasted by hand."
+  net_bad_ip: "Not a valid IP (%s): use standard IPv4/IPv6 notation, or leave it empty to look up your own source address."
+  net_bad_endpoint: "Server probe endpoint is misconfigured: %s (check the NEXADMIN_PORTAL_IP_API / NEXADMIN_PORTAL_RDAP templates and scheme)."
+  net_bad_ua: "User-Agent not usable: %s"
+  api_unknown_tool: "Unknown API tool: %s (see GET /api/v1/portal/api/catalog for the list)."
+  api_input_too_large: "Input exceeds the %s-byte limit: this open endpoint is for small computations; use the browser tools for large files."
+  api_bad_options: "Options must be a JSON object: %s"
+  api_failed: "Computation failed: %s"

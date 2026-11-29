@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /tools.html
+Allow: /vendor/
+Allow: /assets/
+Allow: /api/v1/portal/
+Disallow: /api/
+Disallow: /login
+Disallow: /setup
+Disallow: /sso/
+Disallow: /healthz
+Disallow: /metrics
+
+Sitemap: /api/v1/portal/sitemap.xml
+
+# 后台是登录后功能，不让搜索引擎索引
+# 门户在 /tools.html，深链 ?t=<encoded> 与 #t=<encoded> 都可用
+# sitemap 由后端 /api/v1/portal/sitemap.xml 现算：规范要求 <loc> 为绝对地址，静态文件写不了

@@ -1,0 +1,75 @@
+NexTools · vendor/figlet 字体说明
+=================================
+
+本目录 fonts/ 下的 6 个 .flf 字体文件取自 npm 包 figlet 1.9.4 的 fonts/ 目录：
+
+  Standard.flf
+  Big.flf
+  Slant.flf
+  Doom.flf
+  Banner3-D.flf
+  Small.flf
+
+figlet 包以 MIT 许可发布，许可证正文见同目录 LICENSE.txt
+（Copyright (C) 2014-present Patrick Gillespie and other contributors）。
+
+这些字体由 FIGlet 社区作者编写，署名与授权声明保留在各 .flf 文件的头部注释里，
+此处按原样随包分发，未修改字体文件内容。各文件头声明摘要如下：
+
+Standard.flf
+  Standard by Glenn Chappell & Ian Chai 3/93 -- based on Frank's .sig
+  Includes ISO Latin-1
+  figlet release 2.1 -- 12 Aug 1994
+  Modified for figlet 2.2 by John Cowan <cowan@ccil.org>
+    to add Latin-{2,3,4,5} support (Unicode U+0100-017F).
+  Permission is hereby given to modify this font, as long as the
+  modifier's name is placed on a comment line.
+  Modified by Paul Burton <solution@earthlink.net> 12/96 to include new parameter
+  supported by FIGlet and FIGWin.  May also be slightly modified for better use
+  of new full-width/kern/smush alternatives, but default output is NOT changed.
+
+Big.flf
+  Big by Glenn Chappell 4/93 -- based on Standard
+  Includes ISO Latin-1
+  Greek characters by Bruce Jakeway <pbjakeway@neumann.uwaterloo.ca>
+  figlet release 2.2 -- November 1996
+  Permission is hereby given to modify this font, as long as the
+  modifier's name is placed on a comment line.
+  Modified by Paul Burton <solution@earthlink.net> 12/96 to include new parameter
+  supported by FIGlet and FIGWin.  May also be slightly modified for better use
+  of new full-width/kern/smush alternatives, but default output is NOT changed.
+
+Slant.flf
+  Slant by Glenn Chappell 3/93 -- based on Standard
+  Includes ISO Latin-1
+  figlet release 2.1 -- 12 Aug 1994
+  Permission is hereby given to modify this font, as long as the
+  modifier's name is placed on a comment line.
+  Modified by Paul Burton <solution@earthlink.net> 12/96 to include new parameter
+  supported by FIGlet and FIGWin.  May also be slightly modified for better use
+  of new full-width/kern/smush alternatives, but default output is NOT changed.
+
+Doom.flf
+  DOOM by Frans P. de Vries <fpv@xymph.iaf.nl>  18 Jun 1996
+  based on Big by Glenn Chappell 4/93 -- based on Standard
+  figlet release 2.1 -- 12 Aug 1994
+  Permission is hereby given to modify this font, as long as the
+  modifier's name is placed on a comment line.
+
+Banner3-D.flf
+  banner3-D by Merlin Greywolf merlin@brahms.udel.edu
+  August 9, 1994
+  （该文件头未写单独的授权条款，作为 figlet 包 fonts/ 的一部分随包分发。）
+
+Small.flf
+  Small by Glenn Chappell 4/93 -- based on Standard
+  Includes ISO Latin-1
+  figlet release 2.1 -- 12 Aug 1994
+  Permission is hereby given to modify this font, as long as the
+  modifier's name is placed on a comment line.
+  Modified by Paul Burton <solution@earthlink.net> 12/96 to include new parameter
+  supported by FIGlet and FIGWin.  May also be slightly modified for better use
+  of new full-width/kern/smush alternatives, but default output is NOT changed.
+
+.flf 是纯文本 FIGfont 格式，运行时由 figlet.mjs 通过同源 fetch 从
+/vendor/figlet/fonts/ 读取，不访问外网。

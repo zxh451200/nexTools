@@ -1,0 +1,1796 @@
+[
+ {
+  "name": "AI 写作助手",
+  "slug": "ai-xie-zuo-zhu-shou",
+  "cat": "AI 工具",
+  "desc": "生成文案、文章、邮件，提升写作效率"
+ },
+ {
+  "name": "图片压缩",
+  "slug": "tu-pian-ya-suo",
+  "cat": "图像处理",
+  "desc": "无损压缩图片，支持多种格式"
+ },
+ {
+  "name": "PDF 合并",
+  "slug": "pdf-he-bing",
+  "cat": "文档处理",
+  "desc": "多个 PDF 文件合并为一个文件"
+ },
+ {
+  "name": "视频转音频",
+  "slug": "shi-pin-zhuan-yin-pin",
+  "cat": "音视频处理",
+  "desc": "一键提取视频中的音频文件"
+ },
+ {
+  "name": "JSON 格式化",
+  "slug": "json-ge-shi-hua",
+  "cat": "开发工具",
+  "desc": "美化、压缩、校验 JSON 数据"
+ },
+ {
+  "name": "二维码生成",
+  "slug": "er-wei-ma-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "快速生成自定义二维码"
+ },
+ {
+  "name": "图片去水印",
+  "slug": "tu-pian-qu-shui-yin",
+  "cat": "图像处理",
+  "desc": "框选区域后用覆盖/像素化/模糊去掉水印"
+ },
+ {
+  "name": "Excel 转 PDF",
+  "slug": "excel-zhuan-pdf",
+  "cat": "办公工具",
+  "desc": "将 Excel 文件转换为 PDF"
+ },
+ {
+  "name": "Base64 编码",
+  "slug": "base64-bian-ma",
+  "cat": "开发工具",
+  "desc": "文本与图片 Base64 编码转换"
+ },
+ {
+  "name": "字数统计",
+  "slug": "zi-shu-tong-ji",
+  "cat": "文档处理",
+  "desc": "统计字数、字符数和阅读时间"
+ },
+ {
+  "name": "图片格式转换",
+  "slug": "tu-pian-ge-shi-zhuan-huan",
+  "cat": "图像处理",
+  "desc": "PNG、JPG、WebP 格式互转"
+ },
+ {
+  "name": "PDF 转 Word",
+  "slug": "pdf-zhuan-word",
+  "cat": "文档处理",
+  "desc": "将 PDF 内容转换为可编辑文档"
+ },
+ {
+  "name": "AI 绘图",
+  "slug": "ai-hui-tu",
+  "cat": "AI 工具",
+  "desc": "根据描述生成创意图片"
+ },
+ {
+  "name": "AI 文案生成",
+  "slug": "ai-wen-an-sheng-cheng",
+  "cat": "AI 工具",
+  "desc": "快速生成营销文案和内容"
+ },
+ {
+  "name": "单位换算",
+  "slug": "dan-wei-huan-suan",
+  "cat": "计算转换",
+  "desc": "常见长度、重量、温度单位换算"
+ },
+ {
+  "name": "颜色选择器",
+  "slug": "yan-se-xuan-ze-qi",
+  "cat": "设计工具",
+  "desc": "提取颜色并生成调色方案"
+ },
+ {
+  "name": "Markdown 编辑器",
+  "slug": "markdown-bian-ji-qi",
+  "cat": "开发工具",
+  "desc": "实时预览 Markdown 文档"
+ },
+ {
+  "name": "图片裁剪",
+  "slug": "tu-pian-cai-jian",
+  "cat": "图像处理",
+  "desc": "在线裁剪和调整图片尺寸"
+ },
+ {
+  "name": "屏幕尺寸检测",
+  "slug": "ping-mu-chi-cun-jian-ce",
+  "cat": "生活工具",
+  "desc": "查看设备屏幕与视口信息"
+ },
+ {
+  "name": "时间戳转换",
+  "slug": "shi-jian-chuo-zhuan-huan",
+  "cat": "开发工具",
+  "desc": "Unix 时间戳与日期互转"
+ },
+ {
+  "name": "PPT 转 PDF",
+  "slug": "ppt-zhuan-pdf",
+  "cat": "办公工具",
+  "desc": "将演示文稿导出为 PDF"
+ },
+ {
+  "name": "音频格式转换",
+  "slug": "yin-pin-ge-shi-zhuan-huan",
+  "cat": "音视频处理",
+  "desc": "常见音频格式快速转换"
+ },
+ {
+  "name": "思维导图",
+  "slug": "si-wei-dao-tu",
+  "cat": "办公工具",
+  "desc": "梳理思路并组织知识结构"
+ },
+ {
+  "name": "密码生成器",
+  "slug": "mi-ma-sheng-cheng-qi",
+  "cat": "生活工具",
+  "desc": "生成高强度随机密码"
+ },
+ {
+  "name": "正则测试",
+  "slug": "zheng-ze-ce-shi",
+  "cat": "开发工具",
+  "desc": "匹配、替换、捕获组实时预览"
+ },
+ {
+  "name": "文本 Diff",
+  "slug": "wen-ben-diff",
+  "cat": "开发工具",
+  "desc": "两段文本 / 代码逐字逐行对比"
+ },
+ {
+  "name": "UUID 生成器",
+  "slug": "uuid-sheng-cheng-qi",
+  "cat": "开发工具",
+  "desc": "v4 / v7 随机 UUID 批量生成"
+ },
+ {
+  "name": "CSV 工具",
+  "slug": "csv-gong-ju",
+  "cat": "办公工具",
+  "desc": "CSV ↔ JSON / 二维数组互转"
+ },
+ {
+  "name": "短 ID 生成",
+  "slug": "duan-id-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "Nanoid 风格短随机串"
+ },
+ {
+  "name": "图片转 PDF",
+  "slug": "tu-pian-zhuan-pdf",
+  "cat": "文档处理",
+  "desc": "多张图片合入一个 PDF"
+ },
+ {
+  "name": "PDF 拆分",
+  "slug": "pdf-chai-fen",
+  "cat": "文档处理",
+  "desc": "按页拆分 / 提取 PDF 页"
+ },
+ {
+  "name": "EXIF 查看",
+  "slug": "exif-cha-kan",
+  "cat": "图像处理",
+  "desc": "读取图片 EXIF 元数据 GPS 相机"
+ },
+ {
+  "name": "HTML 转 Markdown",
+  "slug": "html-zhuan-markdown",
+  "cat": "开发工具",
+  "desc": "HTML 粘贴转 Markdown"
+ },
+ {
+  "name": "ZIP 打包",
+  "slug": "zip-da-bao",
+  "cat": "办公工具",
+  "desc": "多文件打包 / ZIP 浏览"
+ },
+ {
+  "name": "JWT 解码",
+  "slug": "jwt-jie-ma",
+  "cat": "开发工具",
+  "desc": "JWT 头 / 载荷解析（不验签）"
+ },
+ {
+  "name": "URL 解析",
+  "slug": "url-jie-xi",
+  "cat": "开发工具",
+  "desc": "URL 各段 + 查询参数拆解"
+ },
+ {
+  "name": "图片转 Base64",
+  "slug": "tu-pian-zhuan-base64",
+  "cat": "开发工具",
+  "desc": "图片 → DataURI / Base64"
+ },
+ {
+  "name": "Slug 生成",
+  "slug": "slug-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "标题 → URL 友好串"
+ },
+ {
+  "name": "条形码生成",
+  "slug": "tiao-xing-ma-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "CODE128/EAN/UPC 条形码"
+ },
+ {
+  "name": "图片加水印",
+  "slug": "tu-pian-jia-shui-yin",
+  "cat": "图像处理",
+  "desc": "Canvas 文字 / 平铺水印"
+ },
+ {
+  "name": "Lorem Ipsum",
+  "slug": "lorem-ipsum",
+  "cat": "开发工具",
+  "desc": "生成占位文本段落 / 句 / 词"
+ },
+ {
+  "name": "颜色对比度",
+  "slug": "yan-se-dui-bi-du",
+  "cat": "设计工具",
+  "desc": "WCAG 2.1 AA/AAA 检查"
+ },
+ {
+  "name": "JSON Schema",
+  "slug": "json-schema",
+  "cat": "开发工具",
+  "desc": "从示例 JSON 反推 Schema"
+ },
+ {
+  "name": "HTML 实体",
+  "slug": "html-shi-ti",
+  "cat": "开发工具",
+  "desc": "字符 ↔ HTML 实体编解码"
+ },
+ {
+  "name": "JSON ↔ XML",
+  "slug": "json-xml",
+  "cat": "开发工具",
+  "desc": "JSON 与 XML 双向互转"
+ },
+ {
+  "name": "Base32 编码",
+  "slug": "base32-bian-ma",
+  "cat": "开发工具",
+  "desc": "RFC 4648 Base32 双向"
+ },
+ {
+  "name": "ROT13 凯撒",
+  "slug": "rot13-kai-sa",
+  "cat": "生活工具",
+  "desc": "字母表位移加密"
+ },
+ {
+  "name": "摩斯电码",
+  "slug": "mo-si-dian-ma",
+  "cat": "生活工具",
+  "desc": "文本 ↔ 摩斯码"
+ },
+ {
+  "name": "MD 表格生成",
+  "slug": "md-biao-ge-sheng-cheng",
+  "cat": "办公工具",
+  "desc": "CSV / JSON → Markdown 表格"
+ },
+ {
+  "name": "AI 工具链编排",
+  "slug": "ai-gong-ju-lian-bian-pai",
+  "cat": "AI 工具",
+  "desc": "一句话目标 → 模型排步骤 → 白名单硬校验 → 逐步执行并出表"
+ },
+ {
+  "name": "AI 摘要",
+  "slug": "ai-zhai-yao",
+  "cat": "AI 工具",
+  "desc": "长文一键提炼要点，可选列表、一句话或分层结构"
+ },
+ {
+  "name": "AI 改写润色",
+  "slug": "ai-gai-xie-run-se",
+  "cat": "AI 工具",
+  "desc": "保持原意重写，修顺语病、统一语气与句式"
+ },
+ {
+  "name": "AI 翻译",
+  "slug": "ai-fan-yi",
+  "cat": "AI 工具",
+  "desc": "中英互译，自动判断方向并保留术语与格式"
+ },
+ {
+  "name": "AI 语法纠错",
+  "slug": "ai-yu-fa-jiu-cuo",
+  "cat": "AI 工具",
+  "desc": "挑出拼写、标点、语病并给出修正后的全文"
+ },
+ {
+  "name": "AI 扩写",
+  "slug": "ai-kuo-xie",
+  "cat": "AI 工具",
+  "desc": "把要点、短句或大纲补足成成段文字"
+ },
+ {
+  "name": "AI 标题生成",
+  "slug": "ai-biao-ti-sheng-cheng",
+  "cat": "AI 工具",
+  "desc": "一次给 5 条候选标题，覆盖不同切入角度"
+ },
+ {
+  "name": "AI 风格转换",
+  "slug": "ai-feng-ge-zhuan-huan",
+  "cat": "AI 工具",
+  "desc": "同一内容改成正式、口语、学术或营销风格"
+ },
+ {
+  "name": "AI 口吻转换",
+  "slug": "ai-kou-wen-zhuan-huan",
+  "cat": "AI 工具",
+  "desc": "调整说话人的态度与温度，用于回复客户或同事"
+ },
+ {
+  "name": "AI 变量与项目命名",
+  "slug": "ai-bian-liang-yu-xiang-mu-ming-ming",
+  "cat": "AI 工具",
+  "desc": "把中文语义变成规范的代码标识符与项目名"
+ },
+ {
+  "name": "AI 正则生成",
+  "slug": "ai-zheng-ze-sheng-cheng",
+  "cat": "AI 工具",
+  "desc": "描述匹配需求，直接得到可用正则与一句说明"
+ },
+ {
+  "name": "AI SQL 生成",
+  "slug": "ai-sql-sheng-cheng",
+  "cat": "AI 工具",
+  "desc": "自然语言描述查询，产出可读 SQL 草稿"
+ },
+ {
+  "name": "AI 代码解释",
+  "slug": "ai-dai-ma-jie-shi",
+  "cat": "AI 工具",
+  "desc": "贴代码，得到这段在做什么与关键风险"
+ },
+ {
+  "name": "AI 邮件撰写",
+  "slug": "ai-you-jian-zhuan-xie",
+  "cat": "AI 工具",
+  "desc": "给出背景与诉求，产出可直接发送的邮件正文"
+ },
+ {
+  "name": "AI 测试用例生成",
+  "slug": "ai-ce-shi-yong-li-sheng-cheng",
+  "cat": "AI 工具",
+  "desc": "从需求或函数出发列出可执行用例表"
+ },
+ {
+  "name": "AI Prompt 优化",
+  "slug": "ai-prompt-you-hua",
+  "cat": "AI 工具",
+  "desc": "把模糊指令重写成结构清晰可复用的提示词"
+ },
+ {
+  "name": "AI 学习笔记",
+  "slug": "ai-xue-xi-bi-ji",
+  "cat": "AI 工具",
+  "desc": "把长材料整理成结构化笔记与自测题"
+ },
+ {
+  "name": "AI 分步教程",
+  "slug": "ai-fen-bu-jiao-cheng",
+  "cat": "AI 工具",
+  "desc": "把目标拆成可执行的分步操作清单"
+ },
+ {
+  "name": "AI 简历要点",
+  "slug": "ai-jian-li-yao-dian",
+  "cat": "AI 工具",
+  "desc": "把经历改写成可量化的简历条目"
+ },
+ {
+  "name": "AI 图表代码",
+  "slug": "ai-tu-biao-dai-ma",
+  "cat": "AI 工具",
+  "desc": "把描述转成 Mermaid / PlantUML 等图表源码"
+ },
+ {
+  "name": "AI 追问式对话",
+  "slug": "ai-zhui-wen-shi-dui-hua",
+  "cat": "AI 工具",
+  "desc": "就同一主题继续追问，直到问清楚"
+ },
+ {
+  "name": "Prompt 模板库",
+  "slug": "prompt-mu-ban-ku",
+  "cat": "AI 工具",
+  "desc": "本地内置提示词模板，可按分类与关键词检索复制"
+ },
+ {
+  "name": "文档问答与总结",
+  "slug": "wen-dang-wen-da-yu-zong-jie",
+  "cat": "AI 工具",
+  "desc": "本机抽取 PDF/Word/TXT/MD 正文后带上下文提问或总结"
+ },
+ {
+  "name": "AI 全能改写工作流",
+  "slug": "ai-quan-neng-gai-xie-gong-zuo-liu",
+  "cat": "AI 工具",
+  "desc": "一段原文并行出多种风格版本，附字数耗时与截断标注"
+ },
+ {
+  "name": "OpenAPI 全量校验",
+  "slug": "openapi-quan-liang-jiao-yan",
+  "cat": "开发工具",
+  "desc": "swagger-parser 全量校 OpenAPI 3.0/3.1 与 Swagger 2.0，出错位置＋端点清单"
+ },
+ {
+  "name": "ASCII 艺术字",
+  "slug": "ascii-yi-shu-zi",
+  "cat": "设计工具",
+  "desc": "figlet 6 种字体把文字变成 ASCII 艺术字，本地渲染可复制/下载"
+ },
+ {
+  "name": "本地语音转文字",
+  "slug": "ben-di-yu-yin-zhuan-wen-zi",
+  "cat": "音视频处理",
+  "desc": "Whisper tiny/base 端侧识别：音频不出本机，中文自动转简体，可导出 TXT/SRT"
+ },
+ {
+  "name": "音频转写摘要",
+  "slug": "yin-pin-zhuan-xie-zhai-yao",
+  "cat": "音视频处理",
+  "desc": "Whisper tiny 端侧转写 + 抽取式摘要/关键词，音频不出本机"
+ },
+ {
+  "name": "PDF 批量处理",
+  "slug": "pdf-pi-liang-chu-li",
+  "cat": "文档处理",
+  "desc": "多份 PDF 合并 / 逐份加水印（pdf-lib · 本机）"
+ },
+ {
+  "name": "PDF417 条码",
+  "slug": "pdf417-tiao-ma",
+  "cat": "办公工具",
+  "desc": "把较长文本编成 PDF417 堆叠式条码，PNG 出图"
+ },
+ {
+  "name": "DataMatrix 码",
+  "slug": "datamatrix-ma",
+  "cat": "办公工具",
+  "desc": "小面积高密的 DataMatrix 方阵码，适合零件与标签"
+ },
+ {
+  "name": "条码码制选型速查",
+  "slug": "tiao-ma-ma-zhi-xuan-xing-su-cha",
+  "cat": "开发工具",
+  "desc": "一维/二维码制的字符集、容量与场景对照"
+ },
+ {
+  "name": "CSS 边框与圆角",
+  "slug": "css-bian-kuang-yu-yuan-jiao",
+  "cat": "设计工具",
+  "desc": "border 宽度/线型/颜色与四角 border-radius 实时预览，复制现成 CSS"
+ },
+ {
+  "name": "数学表达式计算",
+  "slug": "shu-xue-biao-da-shi-ji-suan",
+  "cat": "计算转换",
+  "desc": "mathjs 逐行求值，支持函数、常量与单位换算"
+ },
+ {
+  "name": "百分比与比例",
+  "slug": "bai-fen-bi-yu-bi-li",
+  "cat": "计算转换",
+  "desc": "求占比、增减幅与复利终值"
+ },
+ {
+  "name": "日期差与年龄",
+  "slug": "ri-qi-cha-yu-nian-ling",
+  "cat": "生活工具",
+  "desc": "两日期间隔天数、工作日数、精确岁数与倒计时"
+ },
+ {
+  "name": "体重 BMI 估算",
+  "slug": "ti-zhong-bmi-gu-suan",
+  "cat": "生活工具",
+  "desc": "BMI 指数、理想体重区间与 Deurenberg 体脂估算"
+ },
+ {
+  "name": "房贷计算",
+  "slug": "fang-dai-ji-suan",
+  "cat": "计算转换",
+  "desc": "等额本息 / 等额本金月供、总息与前 12 期明细"
+ },
+ {
+  "name": "个人所得税计算",
+  "slug": "ge-ren-suo-de-shui-ji-suan",
+  "cat": "计算转换",
+  "desc": "综合所得年度应纳税额，内置七档税率表与速算扣除数"
+ },
+ {
+  "name": "电阻色环计算",
+  "slug": "dian-zu-se-huan-ji-suan",
+  "cat": "计算转换",
+  "desc": "4/5 色环阻值与误差正算，阻值反算色环"
+ },
+ {
+  "name": "欧姆定律与功率",
+  "slug": "ou-mu-ding-l-yu-gong-l",
+  "cat": "计算转换",
+  "desc": "U/I/R/P 任意知二求其余"
+ },
+ {
+  "name": "LED 限流电阻",
+  "slug": "led-xian-liu-dian-zu",
+  "cat": "计算转换",
+  "desc": "算限流电阻阻值、耗散功率并推荐 E24 标称值"
+ },
+ {
+  "name": "dB 增益换算",
+  "slug": "db-zeng-yi-huan-suan",
+  "cat": "计算转换",
+  "desc": "dB 与倍数、dBm 与 mW/W 互转"
+ },
+ {
+  "name": "CRC 校验计算",
+  "slug": "crc-jiao-yan-ji-suan",
+  "cat": "开发工具",
+  "desc": "CRC-8/16-IBM/16-CCITT/32，文本或十六进制输入"
+ },
+ {
+  "name": "位运算与掩码",
+  "slug": "wei-yun-suan-yu-yan-ma",
+  "cat": "开发工具",
+  "desc": "两个 32 位整数的 AND/OR/XOR/移位，逐位对齐显示"
+ },
+ {
+  "name": "进制转换与展开",
+  "slug": "jin-zhi-zhuan-huan-yu-zhan-kai",
+  "cat": "计算转换",
+  "desc": "2/8/10/16/36 任意互转，BigInt 支持大数并按位展开"
+ },
+ {
+  "name": "坐标转换",
+  "slug": "zuo-biao-zhuan-huan",
+  "cat": "计算转换",
+  "desc": "WGS84 / GCJ02 / BD09 坐标系经纬度互转"
+ },
+ {
+  "name": "经纬度距离方位",
+  "slug": "jing-wei-du-ju-li-fang-wei",
+  "cat": "计算转换",
+  "desc": "haversine 大圆距离 + 初始方位角"
+ },
+ {
+  "name": "农历公历互转",
+  "slug": "nong-li-gong-li-hu-zhuan",
+  "cat": "生活工具",
+  "desc": "公历↔农历含干支生肖节气，支持闰月"
+ },
+ {
+  "name": "身份证校验与解析",
+  "slug": "shen-fen-zheng-jiao-yan-yu-jie-xi",
+  "cat": "生活工具",
+  "desc": "18 位身份证校验位、生日、性别、地区码与年龄"
+ },
+ {
+  "name": "银行卡 Luhn 校验",
+  "slug": "yin-hang-ka-luhn-jiao-yan",
+  "cat": "开发工具",
+  "desc": "逐位展示 Luhn 校验过程并识别发卡行前缀"
+ },
+ {
+  "name": "世界时区时钟",
+  "slug": "shi-jie-shi-qu-shi-zhong",
+  "cat": "生活工具",
+  "desc": "多地当前时间与相对本地的时差"
+ },
+ {
+  "name": "文字转语音",
+  "slug": "wen-zi-zhuan-yu-yin",
+  "cat": "生活工具",
+  "desc": "浏览器原生语音合成，本地朗读不上传"
+ },
+ {
+  "name": "色盲模拟",
+  "slug": "se-mang-mo-ni",
+  "cat": "设计工具",
+  "desc": "红/绿/蓝盲 RGB 矩阵换算，输出模拟色与对比说明"
+ },
+ {
+  "name": "电池 Wh mAh 换算",
+  "slug": "dian-chi-wh-mah-huan-suan",
+  "cat": "计算转换",
+  "desc": "给定电压双向换算能量与容量，含串并联"
+ },
+ {
+  "name": "骰子与抽签",
+  "slug": "tou-zi-yu-chou-qian",
+  "cat": "生活工具",
+  "desc": "随机数 / 多骰子 / 列表抽签，crypto 随机"
+ },
+ {
+  "name": "PayPal / Stripe 手续费试算",
+  "slug": "paypal-stripe-shou-xu-fei-shi-suan",
+  "cat": "计算转换",
+  "desc": "按内置典型费率档估算被扣与到手，含跨境与分期"
+ },
+ {
+  "name": "五险一金与到手工资估算",
+  "slug": "wu-xian-yi-jin-yu-dao-shou-gong-zi-gu-suan",
+  "cat": "生活工具",
+  "desc": "按内置城市典型比例与月度税率表估个人扣额与到手"
+ },
+ {
+  "name": "3D 打印用料与成本计算",
+  "slug": "3d-da-yin-yong-liao-yu-cheng-ben-ji-suan",
+  "cat": "开发工具",
+  "desc": "按体积或外接尺寸+填充率估克重、耗材与单件成本"
+ },
+ {
+  "name": "PCB 微带线阻抗计算",
+  "slug": "pcb-wei-dai-xian-zu-kang-ji-suan",
+  "cat": "开发工具",
+  "desc": "微带/带状线特性阻抗正算，并按目标阻抗反算建议线宽"
+ },
+ {
+  "name": "工具目录导出",
+  "slug": "gong-ju-mu-lu-dao-chu",
+  "cat": "办公工具",
+  "desc": "把全站工具目录导出为 JSON/CSV/Markdown/PNG/PDF，含分类统计"
+ },
+ {
+  "name": "Code93 条码",
+  "slug": "code93-tiao-ma",
+  "cat": "办公工具",
+  "desc": "Code 93 字母数字条码，自动补 C/K 双校验"
+ },
+ {
+  "name": "Code 11 条码",
+  "slug": "code-11-tiao-ma",
+  "cat": "办公工具",
+  "desc": "Code 11 数字与连字符条码，电信/电路板旧码"
+ },
+ {
+  "name": "POSTNET / PLESSEY 邮编条码",
+  "slug": "postnet-plessey-you-bian-tiao-ma",
+  "cat": "办公工具",
+  "desc": "美国 POSTNET 与英国 Plessey 旧单据补打"
+ },
+ {
+  "name": "MaxiCode 条码",
+  "slug": "maxicode-tiao-ma",
+  "cat": "办公工具",
+  "desc": "邮政分拣用 MaxiCode 蜂窝码，PNG 出图"
+ },
+ {
+  "name": "AI 通用抠图",
+  "slug": "ai-tong-yong-kou-tu",
+  "cat": "图像处理",
+  "desc": "U2Netp 端侧通用抠图：人物/动物/物体，透明 PNG/换底色，图片不出本机"
+ },
+ {
+  "name": "Unicode 装饰",
+  "slug": "unicode-zhuang-shi",
+  "cat": "设计工具",
+  "desc": "花体文本/上下标混合/圈字符等，内嵌字符映射表，零外联"
+ },
+ {
+  "name": "JSON YAML 互转",
+  "slug": "json-yaml-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "JSON ↔ YAML 双向转换，失败给出行列原因"
+ },
+ {
+  "name": "JSON CSV 互转",
+  "slug": "json-csv-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "JSON ↔ CSV，嵌套对象自动拍平成 a.b 列"
+ },
+ {
+  "name": "JSON 智能修复",
+  "slug": "json-zhi-neng-xiu-fu",
+  "cat": "开发工具",
+  "desc": "坏 JSON 先原生解析，失败再自动修补并说明边界"
+ },
+ {
+  "name": "JSON 转 TypeScript",
+  "slug": "json-zhuan-typescript",
+  "cat": "开发工具",
+  "desc": "由 JSON 样本推导 interface，嵌套与可选字段自动合并"
+ },
+ {
+  "name": "SQL 格式化",
+  "slug": "sql-ge-shi-hua",
+  "cat": "开发工具",
+  "desc": "sql-formatter 多方言美化，关键字大小写与缩进可选"
+ },
+ {
+  "name": "正则表达式解释",
+  "slug": "zheng-ze-biao-da-shi-jie-shi",
+  "cat": "开发工具",
+  "desc": "把正则拆成片段逐条中文解释，并跑示例串给命中"
+ },
+ {
+  "name": "JSON 转 Go 结构体",
+  "slug": "json-zhuan-go-jie-gou-ti",
+  "cat": "开发工具",
+  "desc": "JSON 样本生成 Go struct，含 json tag 与 omitempty"
+ },
+ {
+  "name": ".gitignore 生成",
+  "slug": "gitignore-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "勾选技术栈生成 .gitignore，附已跟踪文件的补救命令"
+ },
+ {
+  "name": "Dockerfile 生成",
+  "slug": "dockerfile-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "node / go / python 多阶段 Dockerfile + 配套 .dockerignore"
+ },
+ {
+  "name": "curl 转代码",
+  "slug": "curl-zhuan-dai-ma",
+  "cat": "开发工具",
+  "desc": "curl 命令转 fetch / axios / Go，未知选项显式警告"
+ },
+ {
+  "name": "JWT 签发",
+  "slug": "jwt-qian-fa",
+  "cat": "开发工具",
+  "desc": "HS256 本地签发，头部载荷密钥输入即出三段令牌"
+ },
+ {
+  "name": "JWT 验签",
+  "slug": "jwt-yan-qian",
+  "cat": "开发工具",
+  "desc": "用密钥重算 HMAC-SHA256 并定长比较，明确四种结论"
+ },
+ {
+  "name": "TOML JSON 互转",
+  "slug": "toml-json-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "TOML ↔ JSON 双向，子集外写法报错并给行号"
+ },
+ {
+  "name": "INI JSON 互转",
+  "slug": "ini-json-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "INI ↔ JSON，section 与 key=value，值恒为字符串"
+ },
+ {
+  "name": "dotenv JSON 互转",
+  "slug": "dotenv-json-hu-zhuan",
+  "cat": "开发工具",
+  "desc": ".env ↔ JSON 双向，支持 export 引号与多行值"
+ },
+ {
+  "name": "正则模板速查",
+  "slug": "zheng-ze-mu-ban-su-cha",
+  "cat": "开发工具",
+  "desc": "按场景分组的常用正则，每条现场跑测试串给命中"
+ },
+ {
+  "name": "OpenAPI 摘要",
+  "slug": "openapi-zhai-yao",
+  "cat": "开发工具",
+  "desc": "YAML/JSON 接口文档本地出清单，含问题项提示"
+ },
+ {
+  "name": "Mermaid 图表预览",
+  "slug": "mermaid-tu-biao-yu-lan",
+  "cat": "设计工具",
+  "desc": "粘贴 Mermaid 定义，本机渲染成 SVG 图（首次载入约 5 MB）"
+ },
+ {
+  "name": "Mermaid 模板速查",
+  "slug": "mermaid-mu-ban-su-cha",
+  "cat": "开发工具",
+  "desc": "10 段可直接复制的 Mermaid 定义模板（Mermaid 12.2.0 语法）"
+ },
+ {
+  "name": "Word 转 HTML",
+  "slug": "word-zhuan-html",
+  "cat": "文档处理",
+  "desc": "docx 转 HTML 源码，附 mammoth 告警与元素统计"
+ },
+ {
+  "name": "Word 转 Markdown",
+  "slug": "word-zhuan-markdown",
+  "cat": "文档处理",
+  "desc": "docx 经 HTML 中转出 Markdown，附三段长度"
+ },
+ {
+  "name": "LaTeX 公式预览",
+  "slug": "latex-gong-shi-yu-lan",
+  "cat": "设计工具",
+  "desc": "TeX 转 KaTeX 渲染并给出生成的 HTML"
+ },
+ {
+  "name": "PDF 信息查看",
+  "slug": "pdf-xin-xi-cha-kan",
+  "cat": "文档处理",
+  "desc": "读取 PDF 的页数、元数据与页面尺寸统计"
+ },
+ {
+  "name": "PDF 转纯文本",
+  "slug": "pdf-zhuan-chun-wen-ben",
+  "cat": "文档处理",
+  "desc": "逐页抽取 PDF 文字层并保留页分隔标记"
+ },
+ {
+  "name": "NE555 无稳态振荡器",
+  "slug": "ne555-wu-wen-tai-zhen-dang-qi",
+  "cat": "计算转换",
+  "desc": "R1/R2/C 求频率、周期、占空比与高低电平时间"
+ },
+ {
+  "name": "RC 低通截止频率",
+  "slug": "rc-di-tong-jie-zhi-pin-l",
+  "cat": "计算转换",
+  "desc": "f=1/(2πRC)，附截止点 −3dB、−45° 与频响表"
+ },
+ {
+  "name": "RL 转角频率计算",
+  "slug": "rl-zhuan-jiao-pin-l-ji-suan",
+  "cat": "计算转换",
+  "desc": "R/L 求 f=R/(2πL)、时间常数与阻抗"
+ },
+ {
+  "name": "PCB 走线载流估算",
+  "slug": "pcb-zou-xian-zai-liu-gu-suan",
+  "cat": "计算转换",
+  "desc": "IPC-2221 公式算走线能过多少电流或反推最小线宽"
+ },
+ {
+  "name": "电感电容串并联储能",
+  "slug": "dian-gan-dian-rong-chuan-bing-lian-chu-neng",
+  "cat": "计算转换",
+  "desc": "串并联等效值与 ½LI²、½CV² 储能"
+ },
+ {
+  "name": "交流有效值功率因数",
+  "slug": "jiao-liu-you-xiao-zhi-gong-l-yin-shu",
+  "cat": "计算转换",
+  "desc": "波形→有效值，P=VIcosφ 与功率三角形、补偿电容"
+ },
+ {
+  "name": "串口波特率与帧时间",
+  "slug": "chuan-kou-bo-te-l-yu-zhen-shi-jian",
+  "cat": "计算转换",
+  "desc": "8N1 之类帧格式算吞吐、耗时、时钟误差与分频"
+ },
+ {
+  "name": "罗马数字中文互转",
+  "slug": "luo-ma-shu-zi-zhong-wen-hu-zhuan",
+  "cat": "生活工具",
+  "desc": "阿拉伯数字、罗马数字、中文小写三向互转与校验"
+ },
+ {
+  "name": "Base58 编解码",
+  "slug": "base58-bian-jie-ma",
+  "cat": "开发工具",
+  "desc": "比特币字母表 Base58，剔除易混字符"
+ },
+ {
+  "name": "二进制 ASCII 互转",
+  "slug": "er-jin-zhi-ascii-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "文本与二进制、十六进制、Base64、字节互转"
+ },
+ {
+  "name": "MD5 哈希",
+  "slug": "md5-ha-xi",
+  "cat": "开发工具",
+  "desc": "MD5 摘要与 HMAC-MD5，仅校验用途勿存密码"
+ },
+ {
+  "name": "SHA 哈希族",
+  "slug": "sha-ha-xi-zu",
+  "cat": "开发工具",
+  "desc": "SHA-1/256/384/512 本地摘要，走浏览器 WebCrypto"
+ },
+ {
+  "name": "AES-GCM 加解密",
+  "slug": "aes-gcm-jia-jie-mi",
+  "cat": "开发工具",
+  "desc": "AES-256-GCM + PBKDF2 派生密钥，密钥不离开浏览器"
+ },
+ {
+  "name": "国密 SM2 SM3 SM4",
+  "slug": "guo-mi-sm2-sm3-sm4",
+  "cat": "开发工具",
+  "desc": "SM2 加签验签、SM3 摘要、SM4 对称加解密"
+ },
+ {
+  "name": "编码探测",
+  "slug": "bian-ma-tan-ce",
+  "cat": "开发工具",
+  "desc": "判断字符串是哪种编码或格式，并给出解码预览"
+ },
+ {
+  "name": "数据脱敏掩码",
+  "slug": "shu-ju-tuo-min-yan-ma",
+  "cat": "开发工具",
+  "desc": "手机号、身份证、银行卡、邮箱、姓名、IP 一键掩码"
+ },
+ {
+  "name": "URL 百分号转义",
+  "slug": "url-bai-fen-hao-zhuan-yi",
+  "cat": "开发工具",
+  "desc": "URL 组件、整串与 JS 字符串的转义与还原"
+ },
+ {
+  "name": "密码强度评估",
+  "slug": "mi-ma-qiang-du-ping-gu",
+  "cat": "开发工具",
+  "desc": "zxcvbn 离线评分，给出破解耗时与改进建议"
+ },
+ {
+  "name": "Excel 工作台",
+  "slug": "excel-gong-zuo-tai",
+  "cat": "办公工具",
+  "desc": "XLSX 多表预览与 JSON/CSV 互转，ExcelJS 本地读写，不上传"
+ },
+ {
+  "name": "代码格式化",
+  "slug": "dai-ma-ge-shi-hua",
+  "cat": "开发工具",
+  "desc": "12 种语言的本地排版，行宽缩进引号可控"
+ },
+ {
+  "name": "SVG 优化",
+  "slug": "svg-you-hua",
+  "cat": "设计工具",
+  "desc": "删注释与冗余属性、合并路径并报体积增减"
+ },
+ {
+  "name": "汇率换算",
+  "slug": "hui-l-huan-suan",
+  "cat": "计算转换",
+  "desc": "离线汇率表换算：CNY/USD/EUR/JPY 等多币种，汇率可编辑，不联网"
+ },
+ {
+  "name": "坐标投影转换",
+  "slug": "zuo-biao-tou-ying-zhuan-huan",
+  "cat": "开发工具",
+  "desc": "WGS84 经纬度 ↔ Web Mercator / UTM / 高斯-克吕格 CGCS2000 分带"
+ },
+ {
+  "name": "MAC 地址厂商查询",
+  "slug": "mac-di-zhi-chang-shang-cha-xun",
+  "cat": "开发工具",
+  "desc": "多种写法归一，查内置 OUI 节选表并解析 I/G、U/L 位与随机 MAC"
+ },
+ {
+  "name": "Unicode 码点查询",
+  "slug": "unicode-ma-dian-cha-xun",
+  "cat": "开发工具",
+  "desc": "逐码点给出 U+、字节数、实体与转义、区块与隐形字符提醒"
+ },
+ {
+  "name": "GeoJSON 多边形面积与质心",
+  "slug": "geojson-duo-bian-xing-mian-ji-yu-zhi-xin",
+  "cat": "计算转换",
+  "desc": "GeoJSON 面的球面面积/周长/净面积/质心与绕向体检，含平面口径对照"
+ },
+ {
+  "name": "GeoJSON 校验与坐标改写",
+  "slug": "geojson-jiao-yan-yu-zuo-biao-gai-xie",
+  "cat": "开发工具",
+  "desc": "GeoJSON 结构体检 + 逐点取整/换序/WGS84↔GCJ-02↔BD-09 改写"
+ },
+ {
+  "name": "地理面积与质心",
+  "slug": "di-li-mian-ji-yu-zhi-xin",
+  "cat": "计算转换",
+  "desc": "粘贴 GeoJSON 算球面面积（km²/公顷/亩/m²）、turf 质心、包围盒、顶点闭合与点在内；与「GeoJSON 多边形面积与质心」分工：它做多口径体检"
+ },
+ {
+  "name": "多图合成 GIF",
+  "slug": "duo-tu-he-cheng-gif",
+  "cat": "音视频处理",
+  "desc": "多张图片按顺序逐帧量化，本地编成 GIF89a 动图"
+ },
+ {
+  "name": "视频转 GIF",
+  "slug": "shi-pin-zhuan-gif",
+  "cat": "音视频处理",
+  "desc": "按起止秒逐帧定位取画面，本地编成 GIF 动图（无声）"
+ },
+ {
+  "name": "PaddleOCR 高精度 OCR",
+  "slug": "paddleocr-gao-jing-du-ocr",
+  "cat": "图像处理",
+  "desc": "PP-OCRv5 端侧识别：中文/英文印刷体，输出文字与坐标，图片不出本机"
+ },
+ {
+  "name": "节假日与调休",
+  "slug": "jie-jia-ri-yu-tiao-xiu",
+  "cat": "生活工具",
+  "desc": "某日放假 / 上班判定、区间节假日统计、下一个假期"
+ },
+ {
+  "name": "证件照尺寸",
+  "slug": "zheng-jian-zhao-chi-cun",
+  "cat": "图像处理",
+  "desc": "一寸/二寸/护照等固定毫米规格，按 300dpi 出精确像素，可换纯色底并排出 6 寸相纸"
+ },
+ {
+  "name": "ULID 生成器",
+  "slug": "ulid-sheng-cheng-qi",
+  "cat": "开发工具",
+  "desc": "26 字符 ULID：48bit 时间 + Crockford Base32，带解回自检"
+ },
+ {
+  "name": "雪花 ID 生成器",
+  "slug": "xue-hua-id-sheng-cheng-qi",
+  "cat": "开发工具",
+  "desc": "64bit 雪花（BigInt 全程）：41+10+12 位可反解，含三项自检"
+ },
+ {
+  "name": "图片尺寸批量查看",
+  "slug": "tu-pian-chi-cun-pi-liang-cha-kan",
+  "cat": "图像处理",
+  "desc": "批量读取图片宽高/格式/体积/比例，可导出 CSV，图片不上传"
+ },
+ {
+  "name": "JSON 结构对比",
+  "slug": "json-jie-gou-dui-bi",
+  "cat": "开发工具",
+  "desc": "JSON Diff：两份结构差异（新增/删除/修改/类型变化），数组顺序可选"
+ },
+ {
+  "name": "HTTP 状态码速查",
+  "slug": "http-zhuang-tai-ma-su-cha",
+  "cat": "开发工具",
+  "desc": "按数字或中文关键词查含义与排障提示"
+ },
+ {
+  "name": "文件类型识别",
+  "slug": "wen-jian-lei-xing-shi-bie",
+  "cat": "开发工具",
+  "desc": "读前 24 字节魔数判断真实类型，并核对扩展名"
+ },
+ {
+  "name": "Token 用量估算",
+  "slug": "token-yong-liang-gu-suan",
+  "cat": "开发工具",
+  "desc": "按所选 BPE 编码器精确计数（o200k / cl100k / r50k）并算成本"
+ },
+ {
+  "name": "MCP 配置生成",
+  "slug": "mcp-pei-zhi-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "填服务器名与启动参数，产出编辑器 mcpServers 片段"
+ },
+ {
+  "name": "数据集格式转换",
+  "slug": "shu-ju-ji-ge-shi-zhuan-huan",
+  "cat": "开发工具",
+  "desc": "OpenAI / ShareGPT / Alpaca / ChatML 四种训练格式互转"
+ },
+ {
+  "name": "JSONL 互转",
+  "slug": "jsonl-hu-zhuan",
+  "cat": "开发工具",
+  "desc": "JSON 数组与逐行 JSONL 互转，报错定位到行"
+ },
+ {
+  "name": "robots.txt 检查",
+  "slug": "robots-txt-jian-cha",
+  "cat": "开发工具",
+  "desc": "粘贴 robots 内容，判定某 URL 对某 UA 能否抓取"
+ },
+ {
+  "name": "PDF 加水印",
+  "slug": "pdf-jia-shui-yin",
+  "cat": "文档处理",
+  "desc": "逐页平铺文字水印，可调字号与透明度"
+ },
+ {
+  "name": "PDF 页面整理",
+  "slug": "pdf-ye-mian-zheng-li",
+  "cat": "文档处理",
+  "desc": "按页码序列抽页、重排、旋转，输出新 PDF"
+ },
+ {
+  "name": "文件 SHA-256 清单",
+  "slug": "wen-jian-sha-256-qing-dan",
+  "cat": "开发工具",
+  "desc": "批量算摘要与大小，产出可粘贴的校验清单"
+ },
+ {
+  "name": "浏览器 UA 解析",
+  "slug": "liu-lan-qi-ua-jie-xi",
+  "cat": "开发工具",
+  "desc": "拆出浏览器、内核、系统与设备类型"
+ },
+ {
+  "name": "JSON 转 Java",
+  "slug": "json-zhuan-java",
+  "cat": "开发工具",
+  "desc": "JSON 样本生成 Java 类或 record，逐字段附类型依据"
+ },
+ {
+  "name": "JSON 转 C#",
+  "slug": "json-zhuan-c",
+  "cat": "开发工具",
+  "desc": "JSON 样本生成 C# 类或 record，属性保留原 JSON 名"
+ },
+ {
+  "name": "语言代码查询",
+  "slug": "yu-yan-dai-ma-cha-xun",
+  "cat": "开发工具",
+  "desc": "ISO 639 语言代码 ⇄ 中文/英文名，附 BCP 47 常用地区组合"
+ },
+ {
+  "name": "AI 人像抠图",
+  "slug": "ai-ren-xiang-kou-tu",
+  "cat": "图像处理",
+  "desc": "MODNet 端侧人像抠图：发丝级 alpha、透明 PNG/换底色，图片不出本机"
+ },
+ {
+  "name": "图片拼图",
+  "slug": "tu-pian-pin-tu",
+  "cat": "图像处理",
+  "desc": "多张图片横向、纵向或网格拼接为一张 PNG"
+ },
+ {
+  "name": "图片切图",
+  "slug": "tu-pian-qie-tu",
+  "cat": "图像处理",
+  "desc": "把一张图等分为 M×N 小块，可逐张下载或打包 zip"
+ },
+ {
+  "name": "EXIF 清除",
+  "slug": "exif-qing-chu",
+  "cat": "图像处理",
+  "desc": "重绘图片以去掉 EXIF、GPS 与相机信息，保护隐私"
+ },
+ {
+  "name": "首字母头像",
+  "slug": "shou-zi-mu-tou-xiang",
+  "cat": "设计工具",
+  "desc": "用姓名生成等尺寸 PNG 头像，可自动配色"
+ },
+ {
+  "name": "田字格米字格字帖",
+  "slug": "tian-zi-ge-mi-zi-ge-zi-tie",
+  "cat": "文档处理",
+  "desc": "生成 A4 田字格、米字格练字纸并可放示范汉字"
+ },
+ {
+  "name": "空白表格纸",
+  "slug": "kong-bai-biao-ge-zhi",
+  "cat": "文档处理",
+  "desc": "自定义行列与表头，生成可打印的 A4 空白表格 PDF"
+ },
+ {
+  "name": "Data URL 转文件",
+  "slug": "data-url-zhuan-wen-jian",
+  "cat": "开发工具",
+  "desc": "粘贴 data: 字符串，本地解码预览并还原为文件"
+ },
+ {
+  "name": "关键词密度分析",
+  "slug": "guan-jian-ci-mi-du-fen-xi",
+  "cat": "办公工具",
+  "desc": "中英混排分词统计词频与密度，给出 SEO 参考"
+ },
+ {
+  "name": "Meta 标签生成",
+  "slug": "meta-biao-qian-sheng-cheng",
+  "cat": "开发工具",
+  "desc": "填标题描述即产出 title、description 与 Open Graph 片段"
+ },
+ {
+  "name": "JSON-LD 生成器",
+  "slug": "json-ld-sheng-cheng-qi",
+  "cat": "开发工具",
+  "desc": "按 schema.org 类型填字段，输出可校验的 JSON-LD"
+ },
+ {
+  "name": "hreflang 生成器",
+  "slug": "hreflang-sheng-cheng-qi",
+  "cat": "开发工具",
+  "desc": "按语言清单批量产出多语言 alternate 标注"
+ },
+ {
+  "name": "排序算法分步演示",
+  "slug": "pai-xu-suan-fa-fen-bu-yan-shi",
+  "cat": "计算转换",
+  "desc": "冒泡、插入、选择、快排的逐步过程与文字说明"
+ },
+ {
+  "name": "音频裁剪",
+  "slug": "yin-pin-cai-jian",
+  "cat": "音视频处理",
+  "desc": "按起止秒切出片段，重编码为 16bit PCM WAV"
+ },
+ {
+  "name": "音频合并",
+  "slug": "yin-pin-he-bing",
+  "cat": "音视频处理",
+  "desc": "多段音频按顺序首尾相接，输出单个 WAV"
+ },
+ {
+  "name": "音频转波形图",
+  "slug": "yin-pin-zhuan-bo-xing-tu",
+  "cat": "音视频处理",
+  "desc": "解码后逐列取峰值，导出 PNG 或 SVG 波形图"
+ },
+ {
+  "name": "变调变速",
+  "slug": "bian-diao-bian-su",
+  "cat": "音视频处理",
+  "desc": "重采样实现倍速与半音移调，输出 WAV"
+ },
+ {
+  "name": "视频截帧",
+  "slug": "shi-pin-jie-zhen",
+  "cat": "音视频处理",
+  "desc": "把视频定位到指定秒并抓取该帧为 PNG 或 JPEG"
+ },
+ {
+  "name": "摄像头拍照",
+  "slug": "she-xiang-tou-pai-zhao",
+  "cat": "音视频处理",
+  "desc": "授权后本地预览摄像头，抓一帧存为 PNG"
+ },
+ {
+  "name": "录音机",
+  "slug": "lu-yin-ji",
+  "cat": "音视频处理",
+  "desc": "录麦克风并显示时长，导出 webm/mp4 音频"
+ },
+ {
+  "name": "媒体信息读取",
+  "slug": "mei-ti-xin-xi-du-qu",
+  "cat": "音视频处理",
+  "desc": "读音频／视频的容器头与解码信息，分栏对比时长与采样率"
+ },
+ {
+  "name": "底色替换（色键）",
+  "slug": "di-se-ti-huan-se-jian",
+  "cat": "图像处理",
+  "desc": "按欧氏距离抠掉选定的底色，换成纯色或透明"
+ },
+ {
+  "name": "音频转 WebM/Opus",
+  "slug": "yin-pin-zhuan-webm-opus",
+  "cat": "音视频处理",
+  "desc": "浏览器实时录制转 WebM/Opus，输出与原文件体积对比"
+ },
+ {
+  "name": "3D 格式互转",
+  "slug": "3d-ge-shi-hu-zhuan",
+  "cat": "设计工具",
+  "desc": "GLB/glTF/OBJ/STL/FBX 本地互转，附面数核对与丢失清单"
+ },
+ {
+  "name": "3D 网格分割与分件导出",
+  "slug": "3d-wang-ge-fen-ge-yu-fen-jian-dao-chu",
+  "cat": "设计工具",
+  "desc": "按连通分量/子节点/包围盒等分拆件，逐件导出并可打 ZIP"
+ },
+ {
+  "name": "JS 压缩",
+  "slug": "js-ya-suo",
+  "cat": "开发工具",
+  "desc": "terser 本机压缩/混淆，三档力度与注释控制，报字节增减"
+ },
+ {
+  "name": "CSS 压缩",
+  "slug": "css-ya-suo",
+  "cat": "开发工具",
+  "desc": "csso 本机压缩，重排开关可控，报字节增减与风险"
+ },
+ {
+  "name": "二维码解码",
+  "slug": "er-wei-ma-jie-ma",
+  "cat": "图像处理",
+  "desc": "上传二维码图片，本地解析出原文内容"
+ },
+ {
+  "name": "bcrypt 哈希",
+  "slug": "bcrypt-ha-xi",
+  "cat": "开发工具",
+  "desc": "生成或校验 bcrypt 哈希，cost 可调并显示耗时"
+ },
+ {
+  "name": "国家代码查询",
+  "slug": "guo-jia-dai-ma-cha-xun",
+  "cat": "开发工具",
+  "desc": "中文名 ⇄ Alpha-2 / Alpha-3 / 数字码（ISO 3166-1）"
+ },
+ {
+  "name": "Cron 表达式解释",
+  "slug": "cron-biao-da-shi-jie-shi",
+  "cat": "开发工具",
+  "desc": "5/6 段 cron 逐字段中文解释并预测下几次触发"
+ },
+ {
+  "name": "尺码对照表",
+  "slug": "chi-ma-dui-zhao-biao",
+  "cat": "生活工具",
+  "desc": "鞋码 EU/US/UK/cm 与上衣 S–3XL 通用对照"
+ },
+ {
+  "name": "番茄钟",
+  "slug": "fan-qie-zhong",
+  "cat": "办公工具",
+  "desc": "工作/短休/长休轮次计时，标签页标题显示剩余"
+ },
+ {
+  "name": "CSS 渐变生成器",
+  "slug": "css-jian-bian-sheng-cheng-qi",
+  "cat": "设计工具",
+  "desc": "线性/径向/锥形渐变与多色标，直接出可粘贴 CSS"
+ },
+ {
+  "name": "盒阴影生成器",
+  "slug": "he-yin-ying-sheng-cheng-qi",
+  "cat": "设计工具",
+  "desc": "多层 box-shadow 参数化，实时预览并出 CSS"
+ },
+ {
+  "name": "响应式字号生成器",
+  "slug": "xiang-ying-shi-zi-hao-sheng-cheng-qi",
+  "cat": "设计工具",
+  "desc": "最小/最大字号与视口区间 → clamp() 流体字号"
+ },
+ {
+  "name": "占位图生成器",
+  "slug": "zhan-wei-tu-sheng-cheng-qi",
+  "cat": "设计工具",
+  "desc": "尺寸+底色+文字出图，Canvas 本地生成 PNG 下载"
+ },
+ {
+  "name": "Favicon 生成器",
+  "slug": "favicon-sheng-cheng-qi",
+  "cat": "设计工具",
+  "desc": "文字或 emoji + 底色，出 32/64/180 PNG"
+ },
+ {
+  "name": "HTTP 响应头模板",
+  "slug": "http-xiang-ying-tou-mu-ban",
+  "cat": "开发工具",
+  "desc": "安全头 / CORS / 缓存，出 Nginx 与中间件片段"
+ },
+ {
+  "name": "Markdown 目录提取",
+  "slug": "markdown-mu-lu-ti-qu",
+  "cat": "文档处理",
+  "desc": "标题层级 → 锚点目录，GitHub 风格 slug"
+ },
+ {
+  "name": "随机点名与抽签",
+  "slug": "sui-ji-dian-ming-yu-chou-qian",
+  "cat": "生活工具",
+  "desc": "内置词库或自定义名单，抽取/分组/掷骰，无偏随机"
+ },
+ {
+  "name": "测试数据生成器",
+  "slug": "ce-shi-shu-ju-sheng-cheng-qi",
+  "cat": "办公工具",
+  "desc": "按列定义造多行假数据，CSV/TSV/JSON/SQL/TS 五档输出"
+ },
+ {
+  "name": "SSE 流式调试",
+  "slug": "sse-liu-shi-tiao-shi",
+  "cat": "开发工具",
+  "desc": "原生 fetch＋ReadableStream 逐帧解析 SSE，看事件、间隔、截断与续传 id"
+ },
+ {
+  "name": "批量 URL 解析与拆分",
+  "slug": "pi-liang-url-jie-xi-yu-chai-fen",
+  "cat": "开发工具",
+  "desc": "一行一个 URL 批量拆解，含同源判定、IDN 双写法与参数原值/解码值"
+ },
+ {
+  "name": "分享短链（存到本站）",
+  "slug": "fen-xiang-duan-lian-cun-dao-ben-zhan",
+  "cat": "办公工具",
+  "desc": "把地址或结果存到本站换一个 8 位短码，也能按短码读回来"
+ },
+ {
+  "name": "IP 归属查询",
+  "slug": "ip-gui-shu-cha-xun",
+  "cat": "开发工具",
+  "desc": "查公网 IP 的属地、运营商与 ASN（由本站后端转发，支持留空查自己的出口 IP）"
+ },
+ {
+  "name": "WHOIS / RDAP 查询",
+  "slug": "whois-rdap-cha-xun",
+  "cat": "开发工具",
+  "desc": "查域名注册状态、到期时间与 DNS 服务器（RDAP，比 WHOIS 结构化）"
+ },
+ {
+  "name": "网页源码取回（指定 UA）",
+  "slug": "wang-ye-yuan-ma-qu-hui-zhi-ding-ua",
+  "cat": "开发工具",
+  "desc": "由本站服务器用你指定的 UA 发一次 GET，取回公网页面的源码与关键响应头"
+ },
+ {
+  "name": "图片 OCR 文字识别",
+  "slug": "tu-pian-ocr-wen-zi-shi-bie",
+  "cat": "图像处理",
+  "desc": "本地识别截图与照片文字，带预处理与逐行置信度"
+ },
+ {
+  "name": "PDF 扫描页 OCR",
+  "slug": "pdf-sao-miao-ye-ocr",
+  "cat": "文档处理",
+  "desc": "扫描版 PDF 优先取内嵌原图本地识别，取不到才渲染；有文字层默认直接抽取"
+ },
+ {
+  "name": "五线谱纸生成",
+  "slug": "wu-xian-pu-zhi-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "自定义谱表式样与间距，生成可打印的五线谱 / 六线谱空白谱纸 PDF"
+ },
+ {
+  "name": "课程表纸生成",
+  "slug": "ke-cheng-biao-zhi-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "星期列数、节次数、行高自定义，可预填课程或生成空白课程表 PDF"
+ },
+ {
+  "name": "中英文自动排版",
+  "slug": "zhong-ying-wen-zi-dong-pai-ban",
+  "cat": "办公工具",
+  "desc": "pangu 规则版：中西文加空格与标点规范，纯文本/HTML 双模式并给差异清单"
+ },
+ {
+  "name": "自定义屏蔽词检测",
+  "slug": "zi-ding-yi-ping-bi-ci-jian-ce",
+  "cat": "开发工具",
+  "desc": "自备词表做纯字符串命中统计，给出次数、位置与脱敏文本，不内置词库"
+ },
+ {
+  "name": "文本转 PDF",
+  "slug": "wen-ben-zhuan-pdf",
+  "cat": "文档处理",
+  "desc": "把任意文本按字号行距边距排成多页 PDF，中文可排"
+ },
+ {
+  "name": "文本转图片",
+  "slug": "wen-ben-zhuan-tu-pian",
+  "cat": "文档处理",
+  "desc": "把任意文本排成长图 PNG，或按 A4 比例切成多张"
+ },
+ {
+  "name": "PDF 提取图片",
+  "slug": "pdf-ti-qu-tu-pian",
+  "cat": "文档处理",
+  "desc": "取出 PDF 内嵌位图原图并逐张导出 PNG（pdf.js · 本机）"
+ },
+ {
+  "name": "英语音标速查",
+  "slug": "ying-yu-yin-biao-su-cha",
+  "cat": "生活工具",
+  "desc": "44 个英语音素的符号、例词、发音要点与常见拼写，可搜索可朗读"
+ },
+ {
+  "name": "拍照翻译",
+  "slug": "pai-zhao-fan-yi",
+  "cat": "AI 工具",
+  "desc": "图片 OCR + 端侧翻译：中英互译，图片与文本都不出本机"
+ },
+ {
+  "name": "随机语录",
+  "slug": "sui-ji-yu-lu",
+  "cat": "生活工具",
+  "desc": "古籍名言随机抽取：论语/道德经/史记/唐诗等 80 条，本地数据不联网"
+ },
+ {
+  "name": "MIME 类型速查",
+  "slug": "mime-lei-xing-su-cha",
+  "cat": "开发工具",
+  "desc": "按类型串、扩展名、通配或中文关键词查内置节选表，含 charset 与用法口径"
+ },
+ {
+  "name": "端口号速查",
+  "slug": "duan-kou-hao-su-cha",
+  "cat": "开发工具",
+  "desc": "按端口号、服务名、主机:端口或端口/协议查内置节选表，并给排查顺序"
+ },
+ {
+  "name": "UTM 链接构建器",
+  "slug": "utm-lian-jie-gou-jian-qi",
+  "cat": "办公工具",
+  "desc": "填来源/媒介/活动/词/内容拼跟踪链接，合并已有参数并查重"
+ },
+ {
+  "name": "SERP 标题与摘要预览",
+  "slug": "serp-biao-ti-yu-zhai-yao-yu-lan",
+  "cat": "办公工具",
+  "desc": "按近似像素宽度估算标题/摘要会不会被搜索结果截断并给改写"
+ },
+ {
+  "name": "长尾词矩阵",
+  "slug": "chang-wei-ci-ju-zhen",
+  "cat": "办公工具",
+  "desc": "种子词 × 修饰模板批量组合，可去重、可限条数"
+ },
+ {
+  "name": "深浅色主题变量生成",
+  "slug": "shen-qian-se-zhu-ti-bian-liang-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "一组基础色 → light/dark 两套 CSS 变量与切换片段"
+ },
+ {
+  "name": "响应式断点与容器查询生成",
+  "slug": "xiang-ying-shi-duan-dian-yu-rong-qi-cha-xun-sheng-cheng",
+  "cat": "设计工具",
+  "desc": "断点列表 → 移动优先 @media、@container 与 Tailwind 配置片段"
+ },
+ {
+  "name": "网页可读性评分",
+  "slug": "wang-ye-ke-du-xing-ping-fen",
+  "cat": "办公工具",
+  "desc": "句长、词长、长句占比等指标 + 简化阅读难度分与改写建议"
+ },
+ {
+  "name": "营销文案 A/B 变体生成",
+  "slug": "ying-xiao-wen-an-a-b-bian-ti-sheng-cheng",
+  "cat": "办公工具",
+  "desc": "按句式模板批量拼标题/卖点句/CTA 变体并去重（非 AI）"
+ },
+ {
+  "name": "sitemap 行生成器",
+  "slug": "sitemap-xing-sheng-cheng-qi",
+  "cat": "办公工具",
+  "desc": "URL 列表 → <url> 片段或完整 sitemap.xml，带绝对地址与上限校验"
+ },
+ {
+  "name": "AI 自动 SEO",
+  "slug": "ai-zi-dong-seo",
+  "cat": "开发工具",
+  "desc": "粘贴网页内容→AI 生成 title/meta/keywords/hreflang/JSON-LD；后端未实现时用 mock 演示完整管线"
+ },
+ {
+  "name": "短链分享",
+  "slug": "duan-lian-fen-xiang",
+  "cat": "开发工具",
+  "desc": "创建与查看短链接 vault，输出 updatedAt ISO 8601；后端路由/api/v1/portal/share/{code}PUT 已存在"
+ },
+ {
+  "name": "色轮取色",
+  "slug": "se-lun-qu-se",
+  "cat": "设计工具",
+  "desc": "HSL 色轮点选主色，出 HEX/RGB/HSL/HSV、配色方案与白底黑底对比度"
+ },
+ {
+  "name": "图片 Token 估算",
+  "slug": "tu-pian-token-gu-suan",
+  "cat": "开发工具",
+  "desc": "按宽高估一张图吃多少 token，含缩放与 tile 推导、单价换算与批量对照"
+ },
+ {
+  "name": "设计尺寸速查",
+  "slug": "she-ji-chi-cun-su-cha",
+  "cat": "设计工具",
+  "desc": "内置常见设计尺寸节选表，按 DPI 现算 px 并逐条标注出处"
+ },
+ {
+  "name": "网页 SEO 体检",
+  "slug": "wang-ye-seo-ti-jian",
+  "cat": "开发工具",
+  "desc": "服务端抓取一个页面，体检标题描述、OG、标题层级与图片 alt"
+ },
+ {
+  "name": "HTTP 响应检查",
+  "slug": "http-xiang-ying-jian-cha",
+  "cat": "开发工具",
+  "desc": "服务端发一次 GET，回状态行、全部响应头与耗时"
+ },
+ {
+  "name": "robots.txt 远程检查",
+  "slug": "robots-txt-yuan-cheng-jian-cha",
+  "cat": "开发工具",
+  "desc": "服务端拉取目标站 robots.txt，本地解析规则与通配生效结果"
+ },
+ {
+  "name": "DNS 记录查询",
+  "slug": "dns-ji-lu-cha-xun",
+  "cat": "开发工具",
+  "desc": "服务端解析主机名，按类型列出 A／AAAA／MX／TXT／NS／CNAME"
+ },
+ {
+  "name": "收藏与历史云同步（无账号）",
+  "slug": "shou-cang-yu-li-shi-yun-tong-bu-wu-zhang-hao",
+  "cat": "生活工具",
+  "desc": "把本机收藏/历史/便签存成一条云端快照，换设备用同步码取回（无账号）"
+ },
+ {
+  "name": "全角半角转换",
+  "slug": "quan-jiao-ban-jiao-zhuan-huan",
+  "cat": "办公工具",
+  "desc": "中日韩全角字符与 ASCII 半角互转"
+ },
+ {
+  "name": "词频统计",
+  "slug": "ci-pin-tong-ji",
+  "cat": "办公工具",
+  "desc": "中英混排分词并统计高频词与占比"
+ },
+ {
+  "name": "文本去重排序",
+  "slug": "wen-ben-qu-zhong-pai-xu",
+  "cat": "办公工具",
+  "desc": "按行去重并按字典序、拼音、数字序排列"
+ },
+ {
+  "name": "行首加序号",
+  "slug": "hang-shou-jia-xu-hao",
+  "cat": "办公工具",
+  "desc": "批量加行号或反向往行号，支持前缀与补零"
+ },
+ {
+  "name": "正则查找替换",
+  "slug": "zheng-ze-cha-zhao-ti-huan",
+  "cat": "开发工具",
+  "desc": "正则批量替换并预览命中数与结果"
+ },
+ {
+  "name": "文本转 HTML",
+  "slug": "wen-ben-zhuan-html",
+  "cat": "开发工具",
+  "desc": "纯文本智能分段转段落、换行与代码块"
+ },
+ {
+  "name": "Unicode 上下标",
+  "slug": "unicode-shang-xia-biao",
+  "cat": "办公工具",
+  "desc": "上标、下标、带圈数字与花体字母互转"
+ },
+ {
+  "name": "中西文自动空格",
+  "slug": "zhong-xi-wen-zi-dong-kong-ge",
+  "cat": "办公工具",
+  "desc": "零依赖正则版：中西文之间补空格（要 pangu 完整规则请用「中英文自动排版」）"
+ },
+ {
+  "name": "命名风格转换",
+  "slug": "ming-ming-feng-ge-zhuan-huan",
+  "cat": "开发工具",
+  "desc": "一个名称同时给出 12 种变量命名风格"
+ },
+ {
+  "name": "拼音变量名",
+  "slug": "pin-yin-bian-liang-ming",
+  "cat": "开发工具",
+  "desc": "中文词转拼音再生成多种变量命名风格"
+ },
+ {
+  "name": "汉字转拼音",
+  "slug": "han-zi-zhuan-pin-yin",
+  "cat": "办公工具",
+  "desc": "输出带声调、无声调与首字母三套拼音"
+ },
+ {
+  "name": "中英标点纠错",
+  "slug": "zhong-ying-biao-dian-jiu-cuo",
+  "cat": "办公工具",
+  "desc": "中文语境半角标点转全角，反向亦可并列出命中"
+ },
+ {
+  "name": "Emoji 符号速查",
+  "slug": "emoji-fu-hao-su-cha",
+  "cat": "生活工具",
+  "desc": "分类速查表，可搜索可点选可复制"
+ },
+ {
+  "name": "金额中文大写",
+  "slug": "jin-e-zhong-wen-da-xie",
+  "cat": "办公工具",
+  "desc": "阿拉伯金额转人民币大写，含角分与零的合并"
+ },
+ {
+  "name": "打字测速",
+  "slug": "da-zi-ce-su",
+  "cat": "生活工具",
+  "desc": "本地计时测输入速度与准确率，含 WPM 与字/分"
+ },
+ {
+  "name": "空白与空行清理",
+  "slug": "kong-bai-yu-kong-xing-qing-li",
+  "cat": "办公工具",
+  "desc": "去行尾空格、压缩空行、转 Tab 与 BOM"
+ },
+ {
+  "name": "文本反转",
+  "slug": "wen-ben-fan-zhuan",
+  "cat": "办公工具",
+  "desc": "按字符、词或行把文本倒过来"
+ },
+ {
+  "name": "待办勾选转换",
+  "slug": "dai-ban-gou-xuan-zhuan-huan",
+  "cat": "办公工具",
+  "desc": "普通清单转 Markdown 复选框，反向亦可"
+ },
+ {
+  "name": "本地翻译",
+  "slug": "ben-di-fan-yi",
+  "cat": "AI 工具",
+  "desc": "中英双向离线翻译：opus-mt 端侧模型，文本不出本机，长文按段翻译"
+ },
+ {
+  "name": "图片高清放大",
+  "slug": "tu-pian-gao-qing-fang-da",
+  "cat": "图像处理",
+  "desc": "2x/3x/4x 高质量放大 + 锐化（Canvas，非 AI 超分），图片不出本机"
+ },
+ {
+  "name": "本地语义检索",
+  "slug": "ben-di-yu-yi-jian-suo",
+  "cat": "AI 工具",
+  "desc": "端侧中文向量检索：文档切片 + BGE 小模型，数据不出本机"
+ },
+ {
+  "name": "视频压缩与剪切",
+  "slug": "shi-pin-ya-suo-yu-jian-qie",
+  "cat": "音视频处理",
+  "desc": "本地 WebM 压缩/剪切/缩放转码（MediaRecorder），视频不上传"
+ },
+ {
+  "name": "3D 模型查看",
+  "slug": "3d-mo-xing-cha-kan",
+  "cat": "设计工具",
+  "desc": "本地打开 GLB/glTF/OBJ/STL/FBX，转着看并读网格统计"
+ },
+ {
+  "name": "STL 网格体检与重量估算",
+  "slug": "stl-wang-ge-ti-jian-yu-zhong-liang-gu-suan",
+  "cat": "开发工具",
+  "desc": "查开口/非流形边、算体积与实心克重、估耗材长度"
+ },
+ {
+  "name": "CSV 透视与分组聚合",
+  "slug": "csv-tou-shi-yu-fen-zu-ju-he",
+  "cat": "办公工具",
+  "desc": "按列分组做求和/计数/平均等聚合，导出可粘进 Excel 的 TSV"
+ },
+ {
+  "name": "数据清洗与去重",
+  "slug": "shu-ju-qing-xi-yu-qu-zhong",
+  "cat": "办公工具",
+  "desc": "CSV/TSV 按规则清洗并给可核对的逐条命中统计"
+ },
+ {
+  "name": "我的数据导出（收藏 / 历史 / 便签）",
+  "slug": "wo-de-shu-ju-dao-chu-shou-cang-li-shi-bian-qian",
+  "cat": "生活工具",
+  "desc": "查看本机收藏/历史/输入缓存/便签并导出，便签可增删"
+ },
+ {
+  "name": "五笔编码查询",
+  "slug": "wu-bi-bian-ma-cha-xun",
+  "cat": "开发工具",
+  "desc": "汉字/词组 ⇄ 五笔86 编码，135k 词库本地 WASM，含简码与反查"
+ }
+]

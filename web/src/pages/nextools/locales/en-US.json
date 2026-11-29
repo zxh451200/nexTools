@@ -1,0 +1,38 @@
+{
+  "nextools": {
+    "menu": "Tool Management",
+    "description": "Manage NexTools online platform tools",
+    "searchPlaceholder": "Search tool name or function...",
+    "empty": "No data",
+    "action": {
+      "add": "Add Tool",
+      "edit": "Edit Tool",
+      "export": "Export CSV",
+      "previewPortal": "Preview Portal"
+    },
+    "field": {
+      "name": "Tool Name",
+      "category": "Category",
+      "icon": "Icon",
+      "description": "Description",
+      "sort": "Sort",
+      "status": "Status",
+      "useCount": "Usage"
+    },
+    "validation": {
+      "nameRequired": "Tool name is required"
+    },
+    "stats": {
+      "title": "Usage",
+      "totalTools": "Total tools",
+      "enabled": "Enabled",
+      "totalUses": "Total uses",
+      "byCategory": "By category",
+      "top": "Top 10",
+      "daily": "Last 14 days",
+      "empty": "No stats yet",
+      "uses": "uses",
+      "tools": "tools"
+    }
+  }
+}
